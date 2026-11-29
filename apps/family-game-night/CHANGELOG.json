@@ -2,6 +2,14 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "478757",
+   "date": "2026-11-29",
+   "title": "Build 478757 (23f41c5)",
+   "notes": [
+    "Update check now says Couldn't check, with Check again, when it cannot reach the update feed"
+   ]
+  },
+  {
    "version": "478198",
    "date": "2026-11-29",
    "title": "Build 478198 (ceab98d)",
