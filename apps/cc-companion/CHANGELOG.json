@@ -2,6 +2,16 @@
  "app": "cc-companion",
  "entries": [
   {
+   "version": "1.14.0",
+   "date": "2026-12-03",
+   "title": "Tailscale built in",
+   "notes": [
+    "The app can now reach the Dell on its own, without the Tailscale app. Touch and hold the app icon, choose Connection, switch on Built-in Tailscale and sign in once.",
+    "It is off until you switch it on, so nothing changes by itself. The app appears in your Tailscale admin console as its own device, claude-control-phone.",
+    "When the Dell cannot be reached, the error page offers to switch it on."
+   ]
+  },
+  {
    "version": "1.13.3",
    "date": "2026-11-27",
    "title": "CC is the launcher icon",
