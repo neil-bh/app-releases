@@ -12,3 +12,4 @@ Newest at the bottom. Only the owner session writes here.
 - 2026-11-21: Migrated to project baseline 0.64.0.
 - 2026-11-28: Logos are refreshed from each app's source icon when it changes (`tools/logo`); wording says Claude Control, not "the board".
 - 2026-11-28: CC Companion was merged into the main Android app (Neil): one app, id `claude-control-android`, "Claude Control for Android". `cc-companion` stays as a mirrored legacy feed (`mirror`/`superseded_by`) so installed copies can still update; it is not listed. Home table cut to three columns (logo 112 px, app, latest).
+- 2026-12-02: Updated to project baseline 0.65.0.

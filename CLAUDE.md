@@ -87,6 +87,8 @@ Built apps only, never source; binaries are GitHub Release assets, never committ
 ## This host
 
 Headless Ubuntu on the Dell, reached over SSH (Europe/London time). See web pages with `rbv render <url>`.
+A page that blocks you (Reddit, a bot check): the `sharp-search` MCP tools (`fetch`, `search`), then `rbv
+fetch <url>`; public pages only, never past a login or paywall.
 Long unattended jobs: `sudo dell-keepawake on <hours>` first, `off` after. Toolchains and big caches go on
 `/data`, not `$HOME`. Every session on the Dell shows in **Claude Control** (say that name to Neil, never "the
 board"): its main page is the **Overview**, https://nbh-dell.tail18eb02.ts.net/; in a terminal,
