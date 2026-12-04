@@ -2,6 +2,15 @@
  "app": "rbv-control",
  "entries": [
   {
+   "version": "1.5.0",
+   "date": "2026-12-03",
+   "title": "Tidier docked Logs and Tabs",
+   "notes": [
+    "Docked, the Logs page keeps its filters on one scrolling row, puts search beside the level, and fits its buttons on one line, so more of the log shows.",
+    "On the Tabs page the console box says what to do (pick a tab) or that nothing has come in yet, instead of staying blank."
+   ]
+  },
+  {
    "version": "1.4.0",
    "date": "2026-11-18",
    "title": "Updates from GitHub",
