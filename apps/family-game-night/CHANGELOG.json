@@ -2,6 +2,14 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "486551",
+   "date": "2026-12-04",
+   "title": "Build 486551 (37a3967)",
+   "notes": [
+    "Small tidy-up: the web game now hides its testing tools. The installed app keeps them in Settings > Testing."
+   ]
+  },
+  {
    "version": "486382",
    "date": "2026-12-04",
    "title": "Build 486382 (5655106)",
