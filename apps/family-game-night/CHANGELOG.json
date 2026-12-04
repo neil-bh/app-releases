@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "486382",
+   "date": "2026-12-04",
+   "title": "Build 486382 (5655106)",
+   "notes": [
+    "Clearer Hold to peek, Hold to undo and Exit game buttons",
+    "Tidier text sizes across the game"
+   ]
+  },
+  {
    "version": "478757",
    "date": "2026-11-29",
    "title": "Build 478757 (23f41c5)",
