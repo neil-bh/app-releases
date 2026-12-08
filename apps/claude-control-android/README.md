@@ -13,7 +13,7 @@ Android Auto. One app. (It was "CC Companion" until 1.0.0, and installs over it,
 | For the app's updater | [latest.json](latest.json) (`https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/claude-control-android/latest.json`) |
 
 <!-- latest:start (tools/publish writes this line) -->
-**Latest:** [Claude Control for Android 1.14.0](https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.0/ClaudeControlAndroid-1.14.0.apk) (2026-12-03, 28.3 MB, SHA-256 `0cd9f0db76bb1e999a9bb320ab36336aee71b2418c9fd3c70bedf907475864fe`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=claude-control-android&expanded=true)
+**Latest:** [Claude Control for Android 1.14.1](https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.1/ClaudeControlAndroid-1.14.1.apk) (2026-12-08, 25.5 MB, SHA-256 `7adbc7a7214f6b509cae1885535dcbd23ed92385453d56b7a2ab8102db3741ab`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=claude-control-android&expanded=true)
 <!-- latest:end -->
 
 **Install:** on the Android phone, download the `.apk` from the latest release and open it (allow your browser to

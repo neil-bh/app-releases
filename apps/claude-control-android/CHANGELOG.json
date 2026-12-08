@@ -2,6 +2,14 @@
  "app": "claude-control-android",
  "entries": [
   {
+   "version": "1.14.1",
+   "date": "2026-12-08",
+   "title": "Connection in the menu",
+   "notes": [
+    "The app's menu now has a Connection row. It opens the screen where you switch on Built-in Tailscale and sign in, so you no longer need to touch and hold the app icon."
+   ]
+  },
+  {
    "version": "1.14.0",
    "date": "2026-12-03",
    "title": "Tailscale built in",
