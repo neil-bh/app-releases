@@ -2,6 +2,14 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "492586",
+   "date": "2026-12-09",
+   "title": "Build 492586 (c3d0c66)",
+   "notes": [
+    "Behind the scenes: if you have agreed to anonymous counts, the game now also counts how each card goes (cracked, passed, out of time) by card number only, to find cards that are too hard or too easy."
+   ]
+  },
+  {
    "version": "492484",
    "date": "2026-12-09",
    "title": "Build 492484 (5a4ac99)",
