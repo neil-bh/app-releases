@@ -2,6 +2,14 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "492484",
+   "date": "2026-12-09",
+   "title": "Build 492484 (5a4ac99)",
+   "notes": [
+    "Christmas cards: 138 new family cards in the Christmas pack and 47 Naughty List cards (18+). The Twelve Days of Christmas: a bonus card each day from 13 to 24 December."
+   ]
+  },
+  {
    "version": "486551",
    "date": "2026-12-04",
    "title": "Build 486551 (37a3967)",
