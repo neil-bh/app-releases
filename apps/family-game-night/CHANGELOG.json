@@ -2,6 +2,14 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "492623",
+   "date": "2026-12-09",
+   "title": "Build 492623 (e008527)",
+   "notes": [
+    "Behind the scenes, for players who agreed to anonymous counts: topics chosen, settings changed, joining online and a few more gameplay counts. No names, words or room codes are ever sent."
+   ]
+  },
+  {
    "version": "492586",
    "date": "2026-12-09",
    "title": "Build 492586 (c3d0c66)",
