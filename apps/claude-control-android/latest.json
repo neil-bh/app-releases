@@ -1,12 +1,12 @@
 {
  "app": "claude-control-android",
- "version": "1.14.1",
- "tag": "claude-control-android-v1.14.1",
- "asset": "ClaudeControlAndroid-1.14.1.apk",
- "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.1/ClaudeControlAndroid-1.14.1.apk",
- "sha256": "7adbc7a7214f6b509cae1885535dcbd23ed92385453d56b7a2ab8102db3741ab",
+ "version": "1.14.2",
+ "tag": "claude-control-android-v1.14.2",
+ "asset": "ClaudeControlAndroid-1.14.2.apk",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.2/ClaudeControlAndroid-1.14.2.apk",
+ "sha256": "7522096228b3ae2f0594e15025472f6691e691df27c80dcc45c4184a9900d78f",
  "size": 26767400,
- "date": "2026-12-08",
- "notes_title": "Connection in the menu",
+ "date": "2026-12-09",
+ "notes_title": "Built-in Tailscale rests when you are not using it",
  "min_os": "Android 10"
 }

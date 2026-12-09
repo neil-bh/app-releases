@@ -2,6 +2,14 @@
  "app": "claude-control-android",
  "entries": [
   {
+   "version": "1.14.2",
+   "date": "2026-12-09",
+   "title": "Built-in Tailscale rests when you are not using it",
+   "notes": [
+    "With Built-in Tailscale on, the app's connection now switches itself off five minutes after you leave the app, instead of staying up in the background. A widget or Android Auto starts it again when it needs it."
+   ]
+  },
+  {
    "version": "1.14.1",
    "date": "2026-12-08",
    "title": "Connection in the menu",
