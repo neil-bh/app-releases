@@ -2,6 +2,14 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "495044",
+   "date": "2026-12-10",
+   "title": "Build 495044 (5f05e2a)",
+   "notes": [
+    "Fix: opted-in play is now counted on Android (it never was before)"
+   ]
+  },
+  {
    "version": "493155",
    "date": "2026-12-09",
    "title": "Build 493155 (f63f767)",
