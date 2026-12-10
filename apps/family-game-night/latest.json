@@ -1,11 +1,11 @@
 {
  "app": "family-game-night",
- "version": "493155",
- "tag": "family-game-night-v493155",
- "asset": "FamilyGameNight-493155.apk",
- "url": "https://github.com/neil-bh/app-releases/releases/download/family-game-night-v493155/FamilyGameNight-493155.apk",
- "sha256": "478fd85d2f1d5204f56d84174f6b0a337bfbfea92295aeb25584e0388c326b6b",
- "size": 27623290,
- "date": "2026-12-09",
- "notes_title": "Build 493155 (f63f767)"
+ "version": "495044",
+ "tag": "family-game-night-v495044",
+ "asset": "FamilyGameNight-495044.apk",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/family-game-night-v495044/FamilyGameNight-495044.apk",
+ "sha256": "0f8710ea5c674aaffaea2a17e805fd507dc87a36a0e17a884f26d282ce3ff240",
+ "size": 27630618,
+ "date": "2026-12-10",
+ "notes_title": "Build 495044 (5f05e2a)"
 }
