@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "495324",
+   "date": "2026-12-10",
+   "title": "Build 495324 (b120052)",
+   "notes": [
+    "New home screen: three simple ways to play",
+    "Hold to undo now works, and is bigger"
+   ]
+  },
+  {
    "version": "495044",
    "date": "2026-12-10",
    "title": "Build 495044 (5f05e2a)",
