@@ -2,6 +2,14 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "495403",
+   "date": "2026-12-11",
+   "title": "Build 495403 (8409e3a)",
+   "notes": [
+    "Home screen now fits your phone without scrolling"
+   ]
+  },
+  {
    "version": "495324",
    "date": "2026-12-10",
    "title": "Build 495324 (b120052)",
