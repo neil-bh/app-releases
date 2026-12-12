@@ -2,6 +2,18 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "497352",
+   "date": "2026-12-12",
+   "title": "Build 497352 (ae6dfd3)",
+   "notes": [
+    "Livelier background music.",
+    "Undo now also brings back a passed card.",
+    "Team names read \"Team Big Talkers is ready\".",
+    "Calmer Scores page.",
+    "Exit game removed from Settings; testing options hidden (tap the version 7 times)."
+   ]
+  },
+  {
    "version": "496871",
    "date": "2026-12-12",
    "title": "Build 496871 (ac5d411)",
