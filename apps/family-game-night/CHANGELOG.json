@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "498168",
+   "date": "2026-12-12",
+   "title": "Fixes and improvements",
+   "notes": [
+    "A fresh new look: new logo and artwork",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "498119",
    "date": "2026-12-12",
    "title": "Fixes and improvements",
