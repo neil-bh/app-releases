@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "498224",
+   "date": "2026-12-12",
+   "title": "Fixes and improvements",
+   "notes": [
+    "Quieter game volume",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "498199",
    "date": "2026-12-12",
    "title": "Fixes and improvements",
