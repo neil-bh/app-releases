@@ -2,6 +2,18 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "497469",
+   "date": "2026-12-12",
+   "title": "Build 497469 (df30263)",
+   "notes": [
+    "Scores page is now a trophy board, with a Brag button.",
+    "Sound effects are evenly loud.",
+    "New suspense music before play.",
+    "The 3, 2, 1 countdown covers the whole screen.",
+    "Developer options message no longer sticks."
+   ]
+  },
+  {
    "version": "497352",
    "date": "2026-12-12",
    "title": "Build 497352 (ae6dfd3)",
