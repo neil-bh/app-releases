@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "496871",
+   "date": "2026-12-12",
+   "title": "Build 496871 (ac5d411)",
+   "notes": [
+    "Warmer, more modern background music.",
+    "The \"Daily Nonsense is ready\" label now fits on narrow phones."
+   ]
+  },
+  {
    "version": "495403",
    "date": "2026-12-11",
    "title": "Build 495403 (8409e3a)",
