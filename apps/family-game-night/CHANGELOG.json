@@ -2,6 +2,14 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "497489",
+   "date": "2026-12-12",
+   "title": "Fixes and improvements",
+   "notes": [
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "497469",
    "date": "2026-12-12",
    "title": "Build 497469 (df30263)",
