@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "498119",
+   "date": "2026-12-12",
+   "title": "Fixes and improvements",
+   "notes": [
+    "New rock, paper, scissors artwork",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "498003",
    "date": "2026-12-12",
    "title": "Fixes and improvements",
