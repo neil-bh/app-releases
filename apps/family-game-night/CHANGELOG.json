@@ -2,6 +2,16 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "499494",
+   "date": "2026-12-13",
+   "title": "Fixes and improvements",
+   "notes": [
+    "Remove or report a player in online games",
+    "Delete my data, in Settings",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "498886",
    "date": "2026-12-13",
    "title": "Fixes and improvements",
