@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "498886",
+   "date": "2026-12-13",
+   "title": "Fixes and improvements",
+   "notes": [
+    "A smoother opening screen",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "498241",
    "date": "2026-12-13",
    "title": "Fixes and improvements",
