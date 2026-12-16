@@ -12,7 +12,7 @@ A party phrase game for the family: test builds for Android.
 | For the app's updater | [latest.json](latest.json) (`https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/family-game-night/latest.json`) |
 
 <!-- latest:start (tools/publish writes this line) -->
-**Latest:** [Family Game Night 503612](https://github.com/neil-bh/app-releases/releases/download/family-game-night-v503612/FamilyGameNight-503612.apk) (2026-12-16, 35.7 MB, SHA-256 `9634e25818d98a029787ccb4b9f8b185c20c648d93457edc54e0bd2cfc078190`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=family-game-night&expanded=true)
+**Latest:** [Family Game Night 503936](https://github.com/neil-bh/app-releases/releases/download/family-game-night-v503936/FamilyGameNight-503936.apk) (2026-12-16, 35.7 MB, SHA-256 `6523ad3040a73988bf7ed825ef2572af1a54341bc69e28d6bb1bc6fe4701ce08`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=family-game-night&expanded=true)
 <!-- latest:end -->
 
 **Install:** on an Android phone, download the `.apk` from the latest release and open it.
