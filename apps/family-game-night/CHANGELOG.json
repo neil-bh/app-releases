@@ -2,6 +2,16 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "503612",
+   "date": "2026-12-16",
+   "title": "Fixes and improvements",
+   "notes": [
+    "Christmas card pack, free from 1 to 31 December",
+    "See your Google Play Games connection in Settings",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "503171",
    "date": "2026-12-16",
    "title": "Fixes and improvements",
