@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "503171",
+   "date": "2026-12-16",
+   "title": "Fixes and improvements",
+   "notes": [
+    "Connect Google Play Games for achievements and a Sprint leaderboard",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "499639",
    "date": "2026-12-13",
    "title": "Fixes and improvements",
