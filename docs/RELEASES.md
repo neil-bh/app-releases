@@ -21,7 +21,7 @@ README.md         index of the apps; its table is written by tools/publish
 
 Binaries are **GitHub Release assets**, never committed (`tools/check` fails if one is). Each release is tagged
 `<app-id>-v<version>` and its one asset is named `<asset_name>-<version>.<ext>` (e.g. `tunnel-control-v1.7.1` /
-`TunnelControl-1.7.1.exe`). An app may use another scheme through `tag`/`asset` templates in its `app.json`; none does now (Family Game Night
+`TunnelControl-1.7.1.exe`). An app may use another scheme through `tag`/`asset` templates in its `app.json`; none does now (Neil's Nonsense
 moved to the uniform scheme with build numbers as versions, ADR-0020 in its project).
 
 | App id | App | Platform |
@@ -31,7 +31,7 @@ moved to the uniform scheme with build numbers as versions, ADR-0020 in its proj
 | `cc-companion` | old feed of the above, not listed (`superseded_by`) | Android |
 | `tunnel-control` | Tunnel Control | Windows |
 | `rbv-control` | RBV Control | Windows |
-| `family-game-night` | Family Game Night | Android |
+| `family-game-night` | Neil's Nonsense | Android |
 
 ## Renamed apps: `mirror` and `superseded_by`
 
@@ -90,7 +90,7 @@ once the push lands. A version is never re-published: publish a new version inst
 
 `tools/check` validates every app folder offline; `tools/test` tests both tools with a fake `gh` (never GitHub).
 
-Family Game Night still publishes with its own `scripts/release_apk.sh` and lists `api.github.com/.../releases?per_page=50`
+Neil's Nonsense still publishes with its own `scripts/release_apk.sh` and lists `api.github.com/.../releases?per_page=50`
 filtered by its tag prefix; it does not read `latest.json` yet. Its folder here is kept for the index and changelog.
 Because that list is shared by every app, once this repo has more than about 45 other releases newer than the
 game's latest, the game would stop seeing its own: moving it to `latest.json` removes that limit.
