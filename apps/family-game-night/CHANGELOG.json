@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "504866",
+   "date": "2026-12-17",
+   "title": "Fixes and improvements",
+   "notes": [
+    "New: optional announcements, and a gentle come-back reminder if you have not played for a few days (both in Settings).",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "503936",
    "date": "2026-12-16",
    "title": "Fixes and improvements",
