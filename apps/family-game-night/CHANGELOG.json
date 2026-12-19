@@ -2,6 +2,16 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "508177",
+   "date": "2026-12-19",
+   "title": "Fixes and improvements",
+   "notes": [
+    "Notifications can now be on from the start (you choose when asked)",
+    "Settings shows which edition you have",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "506861",
    "date": "2026-12-18",
    "title": "Fixes and improvements",
