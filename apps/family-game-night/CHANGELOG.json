@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "511205",
+   "date": "2026-12-22",
+   "title": "Fixes and improvements",
+   "notes": [
+    "Streak countdown on Android 16: see the time left to play today's Daily",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "508253",
    "date": "2026-12-19",
    "title": "Fixes and improvements",
