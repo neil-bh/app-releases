@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "511320",
+   "date": "2026-12-22",
+   "title": "Fixes and improvements",
+   "notes": [
+    "A bigger, clearer streak countdown on newer Android phones",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "511205",
    "date": "2026-12-22",
    "title": "Fixes and improvements",
