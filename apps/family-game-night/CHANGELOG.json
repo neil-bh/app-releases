@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "511899",
+   "date": "2026-12-22",
+   "title": "Fixes and improvements",
+   "notes": [
+    "Streak countdown: now appears only in the last 6 hours of the day",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "511320",
    "date": "2026-12-22",
    "title": "Fixes and improvements",
