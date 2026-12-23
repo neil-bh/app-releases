@@ -2,6 +2,16 @@
  "app": "rbv-control",
  "entries": [
   {
+   "version": "1.6.0",
+   "date": "2026-12-23",
+   "title": "Built from the shared core",
+   "notes": [
+    "RBV Control is now built from the open core with this setup's own settings laid over it. It should look and work as before.",
+    "When the link is down, the hints point to RBV Control first; the manual SSH forward is marked as having no permission prompt.",
+    "The journey's password note says what really happens: sign-in forms are checked in memory on this laptop and never stored or sent."
+   ]
+  },
+  {
    "version": "1.5.0",
    "date": "2026-12-03",
    "title": "Tidier docked Logs and Tabs",
