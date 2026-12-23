@@ -23,9 +23,7 @@ up a first install.**
 Apps that update themselves need one stable place to ask "is there a newer build?" and one place to download it from.
 This repository is both, for every app listed below. It holds **built apps only**: the builds are
 [GitHub Release](https://github.com/neil-bh/app-releases/releases) assets, nothing binary is committed, and each app's
-`latest.json` says which release an installed copy should offer. Two of the apps have a public source project
-([Tunnel Control](https://github.com/neil-bh/ssh-tunnel-control) and
-[Remote Browser View](https://github.com/neil-bh/remote-browser-view)); the others keep their source private.
+`latest.json` says which release an installed copy should offer. Two of the apps have a public source project (see [Our public projects](#our-public-projects)); the others keep their source private.
 
 ## The apps
 
@@ -41,6 +39,19 @@ This repository is both, for every app listed below. It holds **built apps only*
 
 *Click an app's name for what it does, how to install it and its full release notes. Each download is checked by the app
 itself (size and SHA-256) before it installs; the fingerprint is on the app's page if you want to check it by hand.*
+
+## Our public projects
+
+The apps above are builds. These are the projects whose source is public, each with its own repository (and website where it has one).
+
+| | Project | Links |
+|:-:|---|---|
+| <img src="docs/images/projects/ssh-tunnel-control.png" width="64" alt=""> | **Tunnel Control**<br>A Windows tray app that keeps your SSH port forwards running, checks each one really works, and shows their traffic. MIT. | [GitHub](https://github.com/neil-bh/ssh-tunnel-control) · its build is in the table above |
+| <img src="docs/images/projects/remote-browser-view.png" width="64" alt=""> | **Remote Browser View**<br>Let a coding agent on a remote server see the web: headless screenshots and readable text, plus your own browser behind a permission gate. MIT. | [GitHub](https://github.com/neil-bh/remote-browser-view) · its Windows app, RBV Control, is in the table above |
+| <img src="docs/images/projects/guardiantube.png" width="64" alt=""> | **GuardianTube**<br>Parental controls for YouTube: block the channels, videos and words you choose, with a profile for each child. GPL-3.0. | [GitHub](https://github.com/neil-bh/guardiantube) · [Website](https://guardiantube.onedev-uk.workers.dev/) |
+| <img src="docs/images/projects/guardiansupportblock.png" width="64" alt=""> | **GuardianSupportBlock**<br>A free, community-reviewed block list that YouTube apps can share, so a parent's careful "no" helps every family. AGPL-3.0. | [GitHub](https://github.com/neil-bh/guardiansupportblock) · [Website](https://guardiansupportblock.onedev-uk.workers.dev/) |
+| <img src="docs/images/projects/jamf-smart-group-renamer.png" width="64" alt=""> | **Jamf Smart Group Renamer**<br>Renames a Jamf Pro smart computer group and repairs everything that referenced it, without leaving any group without its criteria. MIT. | [GitHub](https://github.com/neil-bh/jamf-smart-group-renamer) |
+| <img src="docs/images/projects/apple-bingo.png" width="64" alt=""> | **Apple Event Bingo**<br>An interactive bingo game for the Apple keynote: 24 predictions, live marking and shareable results. An independent fan project. | [GitHub](https://github.com/neil-bh/apple-bingo) · [Play](https://neil-bh.github.io/apple-bingo/) |
 
 ## Install and update
 
