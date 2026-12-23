@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.svg">
-  <img src="docs/images/banner-light.svg" alt="App Releases: a download arrow landing in a tray, and the words Downloads and the update feed for self-updating apps" width="880">
+  <img src="docs/images/banner-light.svg" alt="App Releases: a green download arrow on a tray beside the name, and a card listing the latest releases, each verified" width="880">
 </picture>
 
 **Downloads and the update feed for our self-updating apps: where each app looks for a new version, and where you pick
