@@ -12,7 +12,7 @@ Keeps the SSH forwards from a Windows PC to the Dell up (Rojo, Studio MCP and fr
 | For the app's updater | [latest.json](latest.json) (`https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/tunnel-control/latest.json`) |
 
 <!-- latest:start (tools/publish writes this line) -->
-**Latest:** [Tunnel Control 1.9.0](https://github.com/neil-bh/app-releases/releases/download/tunnel-control-v1.9.0/TunnelControl-1.9.0.exe) (2026-12-23, 12.0 MB, SHA-256 `a3699ebe0822f46dea1159056e5b1180b97a40ee1cf2c784c7225a27fb5f8b24`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=tunnel-control&expanded=true)
+**Latest:** [Tunnel Control 1.9.1](https://github.com/neil-bh/app-releases/releases/download/tunnel-control-v1.9.1/TunnelControl-1.9.1.exe) (2026-12-23, 12.0 MB, SHA-256 `39a453d9ffb55cc258db7e2b6c54fffbf3c6e0debec33dd3d4c3170d08e8463d`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=tunnel-control&expanded=true)
 <!-- latest:end -->
 
 **Install:** download the `.exe` from the latest release and run it: it installs itself like a normal Windows app.
