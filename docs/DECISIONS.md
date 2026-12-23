@@ -14,3 +14,4 @@ Newest at the bottom. Only the owner session writes here.
 - 2026-11-28: CC Companion was merged into the main Android app (Neil): one app, id `claude-control-android`, "Claude Control for Android". `cc-companion` stays as a mirrored legacy feed (`mirror`/`superseded_by`) so installed copies can still update; it is not listed. Home table cut to three columns (logo 112 px, app, latest).
 - 2026-12-02: Updated to project baseline 0.65.0.
 - 2026-12-17: Family Game Night renamed Neil's Nonsense (display name only; id, tag prefix, asset_name unchanged). Existing release titles retitled with gh release edit --title; tags and assets untouched.
+- 2026-12-23: Repo brought in line with the other public repos (MIT for repo files only, community files, .github, banner, settings). Branch protection not enabled: tools/publish pushes to main.

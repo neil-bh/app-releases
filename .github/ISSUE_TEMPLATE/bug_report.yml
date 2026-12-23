@@ -1,0 +1,37 @@
+name: Bug report
+description: A download, an update check or this repository's tools do not work as documented.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Remove private hostnames, IP addresses, user names, keys and tokens before you post,
+        including from logs. Security problems go through SECURITY.md, not here.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part
+      options:
+        - A download (install or checksum)
+        - An app's update check
+        - The page or an app's page
+        - tools/ (publish, check, test)
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App and version
+      description: For example Tunnel Control 1.9.1. Leave empty if it is not about one app.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce

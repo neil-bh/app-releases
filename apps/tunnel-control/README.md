@@ -20,5 +20,6 @@ Keeps the SSH forwards from a Windows PC to the Dell up (Rojo, Studio MCP and fr
 **Updates:** Help › *Check for updates* (and a check every few hours). See [docs/RELEASES.md](../../docs/RELEASES.md) for how
 an app checks this repo.
 
-Built apps only: the source is private. Check a download against the SHA-256 above (PowerShell:
+Built apps only here: this is a personal build of the public [Tunnel Control](https://github.com/neil-bh/ssh-tunnel-control) project (MIT), whose source and
+own releases live in that repository. Check a download against the SHA-256 above (PowerShell:
 `Get-FileHash <file>`; Linux: `sha256sum <file>`).

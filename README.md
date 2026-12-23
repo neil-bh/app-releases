@@ -1,9 +1,33 @@
-# app-releases
+<div align="center">
 
-**Download page and update feed for Neil's own apps.** Every app of ours that can update itself publishes here: this is
-where the apps look for a new version, and where you pick up a first install. Public, built apps only (APKs, Windows
-programs); the source stays in private repos and nothing binary is committed (builds are
-[GitHub Release](https://github.com/neil-bh/app-releases/releases) assets).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.svg">
+  <img src="docs/images/banner-light.svg" alt="App Releases: the logos of Claude Control for Android and Windows, RBV Control, Tunnel Control and Neil's Nonsense" width="880">
+</picture>
+
+**Downloads and the update feed for our self-updating apps: where each app looks for a new version, and where you pick
+up a first install.**
+
+**[Get an app](#the-apps)**
+
+[Install and update](#install-and-update) &nbsp;|&nbsp;
+[How it works](#how-it-works) &nbsp;|&nbsp;
+[Honest limits](#honest-limits) &nbsp;|&nbsp;
+[Publishing](#publishing) &nbsp;|&nbsp;
+[Contribute](#contributing-and-community)
+
+</div>
+
+## What it is, and why it exists
+
+Apps that update themselves need one stable place to ask "is there a newer build?" and one place to download it from.
+This repository is both, for every app listed below. It holds **built apps only**: the builds are
+[GitHub Release](https://github.com/neil-bh/app-releases/releases) assets, nothing binary is committed, and each app's
+`latest.json` says which release an installed copy should offer. Two of the apps have a public source project
+([Tunnel Control](https://github.com/neil-bh/ssh-tunnel-control) and
+[Remote Browser View](https://github.com/neil-bh/remote-browser-view)); the others keep their source private.
+
+## The apps
 
 <!-- index:start (tools/publish writes this table) -->
 | App | Latest |
@@ -25,26 +49,56 @@ itself (size and SHA-256) before it installs; the fingerprint is on the app's pa
 | **Windows** | Download the `.exe` from the table, run it. | The app checks here itself and offers the update. |
 | **Android** | Download the `.apk` on the phone, open it, allow your browser to install apps when asked. | The app checks here itself and hands the new APK to Android's installer (Android asks you to confirm). |
 
-All the apps read `https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/<app-id>/latest.json`, and fall back
-to their old source (the Dell, over Tailscale) only when GitHub cannot be reached. How it works, the `latest.json`
-format and the rules for publishing: [docs/RELEASES.md](docs/RELEASES.md).
+## How it works
+
+- Each app reads `https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/<app-id>/latest.json`: the version, the
+  release asset's URL, its size and its SHA-256.
+- The app downloads that asset over https and checks the size and SHA-256 **before** it installs anything; a mismatch
+  installs nothing.
+- Some apps fall back to an older source (a private server, over Tailscale) only when GitHub cannot be reached.
+- The format of `latest.json`, the tag and asset naming, and the rules for publishing are the contract:
+  [docs/RELEASES.md](docs/RELEASES.md).
+
+## Honest limits
+
+- **Builds are unsigned.** Windows SmartScreen and Android's installer may warn you. The size and SHA-256 check protects
+  against a damaged or swapped download, but it is only as trustworthy as this repository.
+- **The apps are not part of the MIT licence.** The licence covers this repository's own files (`tools/`, `docs/`, the page
+  text). Each app's page says what it is and under what terms it is offered.
+- **A small project, looked after in spare time.** Answers may take a few days.
+- Windows apps are 64-bit Windows 10/11 only; the Android apps need Android 10 or newer (see each app's page).
 
 ## What is in here
 
 ```
 apps/<app-id>/   app.json · logo.png · README.md · CHANGELOG.json · latest.json   (one folder per app)
 docs/RELEASES.md the contract: layout, latest.json, how an app checks, how to publish
+docs/images/     the banner and social preview
 tools/           publish · check · test   (Python, standard library only)
 ```
 
-## Publishing (from the Dell, by the owner)
+## Publishing
+
+For the owner, from the Dell. Nothing here is edited by hand: `tools/publish` writes the release, `latest.json`, the app's
+"Latest" line and the table above.
 
 ```
 tools/publish <app-id> <version> <file> --changelog <the app's CHANGELOG.json> --notes-from-changelog   # --dry-run first
-tools/check     # validates every app folder and this table
+tools/check     # validates every app folder and the table above
 tools/test      # tests the tools
 ```
 
-`tools/publish` secret-scans the file, creates the release, writes `latest.json`, the app's "Latest" line and the table
-above. **Adding an app:** a folder `apps/<app-id>/` with `app.json`, `CHANGELOG.json`, a `README.md` and a 128 px
-`logo.png`, then publish its first release.
+It secret-scans the file first and refuses on a hit. **Adding an app:** a folder `apps/<app-id>/` with `app.json`,
+`CHANGELOG.json`, a `README.md` and a 128 px `logo.png`, then publish its first release.
+
+## Contributing and community
+
+Fixes to the docs and the tools are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Questions and ideas go to
+[Discussions](https://github.com/neil-bh/app-releases/discussions), bugs to
+[Issues](https://github.com/neil-bh/app-releases/issues/new/choose), and security problems to
+[SECURITY.md](SECURITY.md). Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md); [SUPPORT.md](SUPPORT.md)
+says where to get help.
+
+## Licence
+
+[MIT](LICENSE), for this repository's own files; the apps are separate (see [Honest limits](#honest-limits)).
