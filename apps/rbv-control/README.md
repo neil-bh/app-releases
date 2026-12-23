@@ -12,7 +12,7 @@ Remote Browser View: lets Claude on the Dell see and drive a browser on the lapt
 | For the app's updater | [latest.json](latest.json) (`https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/rbv-control/latest.json`) |
 
 <!-- latest:start (tools/publish writes this line) -->
-**Latest:** [RBV Control 1.6.0](https://github.com/neil-bh/app-releases/releases/download/rbv-control-v1.6.0/RBVControl-1.6.0.exe) (2026-12-23, 12.9 MB, SHA-256 `c8322ccbce4fee15870428fd8f4f2ea4257dcdb0ef1716157c84216cb7a5220e`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=rbv-control&expanded=true)
+**Latest:** [RBV Control 1.6.1](https://github.com/neil-bh/app-releases/releases/download/rbv-control-v1.6.1/RBVControl-1.6.1.exe) (2026-12-23, 12.8 MB, SHA-256 `421ed246684d6f9baef4487a307d9a1cf785ad2bd0965d1fcc27542ce4e75514`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=rbv-control&expanded=true)
 <!-- latest:end -->
 
 **Install:** download the `.exe` from the latest release and run it: it installs itself and starts in the notification area.

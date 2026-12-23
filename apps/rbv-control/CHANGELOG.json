@@ -2,6 +2,15 @@
  "app": "rbv-control",
  "entries": [
   {
+   "version": "1.6.1",
+   "date": "2026-12-23",
+   "title": "New app icon",
+   "notes": [
+    "The app icon is now the orange browser window with an eye, the same mark as the project's public page. It replaces the blue window with a lens.",
+    "In small places (the taskbar at normal size, the tray) the icon is the eye alone, so it stays clear. The tray's status dot is unchanged."
+   ]
+  },
+  {
    "version": "1.6.0",
    "date": "2026-12-23",
    "title": "Built from the shared core",
