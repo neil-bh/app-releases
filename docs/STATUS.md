@@ -15,7 +15,7 @@ _Updated 2026-12-23._
 4. When an app's icon changes, refresh its logo with `tools/logo` in the same push as its release, (the banner and social preview in `docs/images/` are generic and need no change).
 
 ## Waiting on others
-- RBV Control 1.6.1 (orange-eye icon, remote-browser session, waits for Neil's go): when it tells us it is released, refresh `apps/rbv-control/logo.png` and `docs/images/projects/remote-browser-view.png` with `tools/logo` from the new `appicon.svg`. Not before.
+- (done 23 Dec) RBV Control 1.6.1 shipped with the orange-eye icon; page logo and project row refreshed.
 - Claude Control for Windows and Android: new separate icons (masters in `~/projects/_handoff/files/cc-icon-variants-2026-12-23/`) are for the claude-control session to build in and release; the page already shows them.
 
 ## Known issues
