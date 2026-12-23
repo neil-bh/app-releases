@@ -2,6 +2,16 @@
  "app": "tunnel-control",
  "entries": [
   {
+   "version": "1.9.0",
+   "date": "2026-12-23",
+   "title": "Built from the public Tunnel Control",
+   "notes": [
+    "Now built from the open-source Tunnel Control, with this PC's settings laid on top: nothing changes in how it looks or works.",
+    "Turning updates off now shows 'Updates are off' instead of an error.",
+    "Refuses to install over a newer copy unless you run it with -force."
+   ]
+  },
+  {
    "version": "1.8.0",
    "date": "2026-11-18",
    "title": "Updates from GitHub",
