@@ -248,7 +248,7 @@ class Publish(unittest.TestCase):
         self.assertEqual((m["app"], m["version"], m["tag"]), ("tunnel-control", "9.0.0", "rbv-control-v9.0.0"))
         self.assertEqual(m["sha256"], r.json("apps/rbv-control/latest.json")["sha256"])
         with open(os.path.join(r.root, "README.md")) as f:
-            self.assertEqual(f.read().count("Tunnel Control"), 0)   # a superseded feed is not listed
+            self.assertEqual(f.read().count("apps/tunnel-control/"), 0)   # a superseded feed is not listed (no table row)
         self.assertEqual(r.run("check").returncode, 0)
         p = r.run("publish", "tunnel-control", "9.0.1", r.file("t.exe", EXE), "--changelog", r.changelog("t", ["9.0.1"]), "--dry-run")
         self.assertNotEqual(p.returncode, 0)
