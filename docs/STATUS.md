@@ -12,7 +12,7 @@ _Updated 2026-12-23._
 1. Template is at 0.65.0 (committed 3 Dec).
 2. Upload `docs/images/social-preview.png` as the repo's social preview (GitHub has no API for it): Settings > General > Social preview.
 3. Branch protection was left off on purpose: `tools/publish` pushes straight to `main`.
-4. When an app's icon changes, refresh its logo with `tools/logo` in the same push as its release, and re-render the banner (`docs/images/`).
+4. When an app's icon changes, refresh its logo with `tools/logo` in the same push as its release, (the banner and social preview in `docs/images/` are generic and need no change).
 
 ## Known issues
 - Neil still has to confirm in Google Cloud that the Firebase key is restricted to the app's package name and signing SHA-1 (the allowlist assumes it).
