@@ -1,12 +1,12 @@
 {
  "app": "tunnel-control",
- "version": "1.9.0",
- "tag": "tunnel-control-v1.9.0",
- "asset": "TunnelControl-1.9.0.exe",
- "url": "https://github.com/neil-bh/app-releases/releases/download/tunnel-control-v1.9.0/TunnelControl-1.9.0.exe",
- "sha256": "a3699ebe0822f46dea1159056e5b1180b97a40ee1cf2c784c7225a27fb5f8b24",
- "size": 12574208,
+ "version": "1.9.1",
+ "tag": "tunnel-control-v1.9.1",
+ "asset": "TunnelControl-1.9.1.exe",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/tunnel-control-v1.9.1/TunnelControl-1.9.1.exe",
+ "sha256": "39a453d9ffb55cc258db7e2b6c54fffbf3c6e0debec33dd3d4c3170d08e8463d",
+ "size": 12574720,
  "date": "2026-12-23",
- "notes_title": "Built from the public Tunnel Control",
+ "notes_title": "Kept in step with the public Tunnel Control",
  "min_os": "Windows 10"
 }

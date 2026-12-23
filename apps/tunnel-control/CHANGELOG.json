@@ -2,6 +2,15 @@
  "app": "tunnel-control",
  "entries": [
   {
+   "version": "1.9.1",
+   "date": "2026-12-23",
+   "title": "Kept in step with the public Tunnel Control",
+   "notes": [
+    "Built from the latest public Tunnel Control, with an updated Windows system library.",
+    "Nothing changes in how it looks or works."
+   ]
+  },
+  {
    "version": "1.9.0",
    "date": "2026-12-23",
    "title": "Built from the public Tunnel Control",
