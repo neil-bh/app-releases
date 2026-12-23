@@ -1,12 +1,12 @@
 {
  "app": "rbv-control",
- "version": "1.6.0",
- "tag": "rbv-control-v1.6.0",
- "asset": "RBVControl-1.6.0.exe",
- "url": "https://github.com/neil-bh/app-releases/releases/download/rbv-control-v1.6.0/RBVControl-1.6.0.exe",
- "sha256": "c8322ccbce4fee15870428fd8f4f2ea4257dcdb0ef1716157c84216cb7a5220e",
- "size": 13498368,
+ "version": "1.6.1",
+ "tag": "rbv-control-v1.6.1",
+ "asset": "RBVControl-1.6.1.exe",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/rbv-control-v1.6.1/RBVControl-1.6.1.exe",
+ "sha256": "421ed246684d6f9baef4487a307d9a1cf785ad2bd0965d1fcc27542ce4e75514",
+ "size": 13468160,
  "date": "2026-12-23",
- "notes_title": "Built from the shared core",
+ "notes_title": "New app icon",
  "min_os": "Windows 10"
 }
