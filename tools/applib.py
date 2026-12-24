@@ -303,6 +303,13 @@ def index_table(root=ROOT):
     esc = lambda s: html.escape(s, quote=False)
     rows = []
 
+    def link(url, label, icon=None):
+        """A link with its small icon in front (docs/images/icons/<icon>.svg, by default the one named after the label)."""
+        icon = icon or label.lower()
+        pic = (f'<img src="docs/images/icons/{icon}.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;'
+               if os.path.isfile(os.path.join(root, "docs", "images", "icons", icon + ".svg")) else "")
+        return f'<a href="{url}">{pic}{esc(label)}</a>'
+
     def row(img, name, kind, body):
         rows.append(f'<tr>\n<td width="112" align="center" valign="middle">{img}</td>\n'
                     f'<td width="220" valign="middle">{name}<br>{esc(kind)}</td>\n<td valign="middle">{body}</td>\n</tr>')
@@ -321,16 +328,16 @@ def index_table(root=ROOT):
         name = f'<b><a href="apps/{app_id}/README.md">{esc(a["name"])}</a></b>'
         if l:
             body = (f'{esc(a["summary"])}<br><br><b>{esc(l["version"])}</b> · {esc(l["date"])}<br>'
-                    f'<a href="{l["url"]}">Download .{esc(a["ext"])}</a> ({l["size"] / 1048576:.1f} MB) · '
-                    f'<a href="apps/{app_id}/CHANGELOG.json">What\'s new</a>')
+                    f'{link(l["url"], "Download ." + a["ext"], "download")} ({l["size"] / 1048576:.1f} MB) · '
+                    f'{link(f"apps/{app_id}/CHANGELOG.json", "What\'s new", "whats-new")}')
         else:
             body = f'{esc(a["summary"])}<br><br>not published yet'
         for x in a.get("links", []):
-            body += f' · <a href="{x["url"]}">{esc(x["label"])}</a>'
+            body += f' · {link(x["url"], x["label"])}'
         row(img, name, a["platform"], body)
     for x in load_projects(root):
         img = f'<img src="{x["logo"]}" width="96" alt="">' if x.get("logo") else ""
-        links = " · ".join(f'<a href="{k["url"]}">{esc(k["label"])}</a>' for k in x["links"])
+        links = " · ".join(link(k["url"], k["label"]) for k in x["links"])
         row(img, f"<b>{esc(x['name'])}</b>", x["kind"], f"{esc(x['summary'])}<br><br>{links}")
     return ("<table>\n<thead><tr><th></th><th align=\"left\">Name</th><th align=\"left\">What it is, and where to get it</th></tr></thead>\n"
             "<tbody>\n" + "\n".join(rows) + "\n</tbody>\n</table>")

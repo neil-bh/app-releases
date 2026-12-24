@@ -1,10 +1,11 @@
 # Status: app-releases
 
-_Updated 2026-12-23._
+_Updated 2026-12-24._
 
 ## Where it is
-- All 5 self-updating apps are published and match their sources (E1, 23 Dec: each `latest.json` version equals the source project's newest version): Claude Control for Android 1.14.2 (id `claude-control-android`; `cc-companion` is its mirrored legacy feed), Claude Control for Windows 1.7.10, RBV Control 1.6.0, Tunnel Control 1.9.1, Neil's Nonsense (id `family-game-night`, renamed 17 Dec, id/tag/asset unchanged) build 512114.
+- All 5 self-updating apps are published and match their sources (E1, 23 Dec: each `latest.json` version equals the source project's newest version): Claude Control for Android 1.14.2 (id `claude-control-android`; `cc-companion` is its mirrored legacy feed), Claude Control for Windows 1.7.10, RBV Control 1.6.1, Tunnel Control 1.9.1, Neil's Nonsense (id `family-game-night`, renamed 17 Dec, id/tag/asset unchanged) build 512114.
 - `README.md` is the home page, in the same style as the other public repos (banner, nav, honest limits, community links); the table between its `index` markers is written by `tools/publish`, and `tools/check` fails if it is stale.
+- Table links carry small icons (24 Dec): `docs/images/icons/<name>.svg`, picked by `index_table` from the link label in lower case (`github`, `website`, `play`), plus `download` and `whats-new`; a label with no icon file shows plain text. The two apps with a public repo label it "GitHub", like the projects. Not committed or pushed yet.
 - Public-repo parity (23 Dec): MIT `LICENSE` (repo files only, not the apps), `SECURITY.md`, `SUPPORT.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `.editorconfig`, `.github/` (issue forms, PR template, CODEOWNERS, FUNDING, dependabot, `check` workflow), `docs/images/` banner and social preview. Repo settings matched to ssh-tunnel-control (description, topics, Discussions on, wiki off, vulnerability reporting and alerts).
 - `tools/publish` secret-scans every build; one exact public Firebase key is allowed for Neil's Nonsense only (`tools/scan-allow.json`).
 
