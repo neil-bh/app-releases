@@ -1,12 +1,12 @@
 {
  "app": "cc-companion",
- "version": "1.14.3",
- "tag": "claude-control-android-v1.14.3",
- "asset": "ClaudeControlAndroid-1.14.3.apk",
- "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.3/ClaudeControlAndroid-1.14.3.apk",
- "sha256": "52a670d0a4c2d7c20c101c21ec1622167bc838998528fd73ee71d3436a73e3f1",
- "size": 26777334,
- "date": "2026-12-24",
- "notes_title": "Its own icon",
+ "version": "1.14.4",
+ "tag": "claude-control-android-v1.14.4",
+ "asset": "ClaudeControlAndroid-1.14.4.apk",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.4/ClaudeControlAndroid-1.14.4.apk",
+ "sha256": "c516d32b076ae79c2a284566cd8e3e9410f00722a2148b69074a6f34e8033fc5",
+ "size": 26796794,
+ "date": "2026-12-25",
+ "notes_title": "Wake your Dell",
  "min_os": "Android 10"
 }
