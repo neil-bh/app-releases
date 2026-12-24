@@ -39,7 +39,7 @@ This repository is both, for every app listed below, all of them made and mainta
 <tr>
 <td width="112" align="center" valign="middle"><a href="apps/claude-control-windows/README.md"><img src="apps/claude-control-windows/logo.png" width="96" alt=""></a></td>
 <td width="220" valign="middle"><b><a href="apps/claude-control-windows/README.md">Claude Control for Windows</a></b><br>Windows 10/11 (64-bit)</td>
-<td valign="middle">Claude Control in a window of its own, with your Claude usage in the Windows notification area.<br><br><b>1.7.11</b> · 2026-12-24 · 13.5 MB<br><a href="https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.11/ClaudeControl-1.7.11.exe"><img src="docs/images/icons/download.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Download .exe</a> · <a href="apps/claude-control-windows/CHANGELOG.json"><img src="docs/images/icons/whats-new.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;What's new</a></td>
+<td valign="middle">Claude Control in a window of its own, with your Claude usage in the Windows notification area.<br><br><b>1.7.12</b> · 2026-12-25 · 13.5 MB<br><a href="https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.12/ClaudeControl-1.7.12.exe"><img src="docs/images/icons/download.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Download .exe</a> · <a href="apps/claude-control-windows/CHANGELOG.json"><img src="docs/images/icons/whats-new.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;What's new</a></td>
 </tr>
 <tr>
 <td width="112" align="center" valign="middle"><a href="apps/family-game-night/README.md"><img src="apps/family-game-night/logo.png" width="96" alt=""></a></td>

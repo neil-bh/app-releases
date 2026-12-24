@@ -1,12 +1,12 @@
 {
  "app": "claude-control-windows",
- "version": "1.7.11",
- "tag": "claude-control-windows-v1.7.11",
- "asset": "ClaudeControl-1.7.11.exe",
- "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.11/ClaudeControl-1.7.11.exe",
- "sha256": "619cb338fe92b6ca7a26b44ecfcd63a1a3bca4b720442a556d347259d71e5864",
- "size": 14167552,
- "date": "2026-12-24",
- "notes_title": "Its own icon",
+ "version": "1.7.12",
+ "tag": "claude-control-windows-v1.7.12",
+ "asset": "ClaudeControl-1.7.12.exe",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.12/ClaudeControl-1.7.12.exe",
+ "sha256": "56d8f7a00a3a30f7890a0baff94545a48eb43b7d6dbf42f9c7196c659d906e29",
+ "size": 14197760,
+ "date": "2026-12-25",
+ "notes_title": "Wake your Dell",
  "min_os": "Windows 10"
 }
