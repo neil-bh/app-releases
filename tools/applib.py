@@ -28,6 +28,7 @@ NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,60}")
 DEFAULT_TAG = "{id}-v{version}"
 DEFAULT_ASSET = "{asset_name}-{version}.{ext}"
 LATEST_KEYS = ("app", "version", "tag", "asset", "url", "sha256", "size", "date", "notes_title")
+SPACER = "docs/images/spacer.png"
 INDEX_START, INDEX_END = "<!-- index:start (tools/publish writes this table) -->", "<!-- index:end -->"
 LATEST_START, LATEST_END = "<!-- latest:start (tools/publish writes this line) -->", "<!-- latest:end -->"
 MAX_SIZE = 500 * 1048576
@@ -296,9 +297,10 @@ def logo_path(app_id, root=ROOT):
 
 
 def index_table(root=ROOT):
-    """One table for the apps (with their latest build) and the public projects (with their links). Three columns: the logo alone (a column holding only an image is as wide as the image, so GitHub cannot shrink it),
+    """One table for the apps (with their latest build) and the public projects (with their links). Three columns: the logo alone (a spacer in the header keeps the column wide),
     the name with its platform or kind, then what it is, the latest build and the links."""
-    rows = ["| | Name | What it is, and where to get it |", "|:-:|---|---|"]
+    # The header cell holds a 104 px transparent spacer: without it GitHub squeezes the logo column to a sliver.
+    rows = [f'| <img src="{SPACER}" width="104" height="1" alt=""> | Name | What it is, and where to get it |', "|:-:|---|---|"]
     for app_id in app_ids(root):
         try:
             a = load_app(app_id, root)
