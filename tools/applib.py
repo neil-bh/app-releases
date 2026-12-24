@@ -296,10 +296,9 @@ def logo_path(app_id, root=ROOT):
 
 
 def index_table(root=ROOT):
-    """One table for the apps (with their latest build) and the public projects (with their links). Two columns, so the logo can be big: GitHub shrinks an image in a narrow column to nothing, so the logo sits
-    above the name in a column that is as wide as the name, and everything else (what it is, latest, download) is the
-    second column."""
-    rows = ["| Project | What it is, and where to get it |", "|:-:|---|"]
+    """One table for the apps (with their latest build) and the public projects (with their links). Three columns: the logo alone (a column holding only an image is as wide as the image, so GitHub cannot shrink it),
+    the name with its platform or kind, then what it is, the latest build and the links."""
+    rows = ["| | Name | What it is, and where to get it |", "|:-:|---|---|"]
     for app_id in app_ids(root):
         try:
             a = load_app(app_id, root)
@@ -310,8 +309,8 @@ def index_table(root=ROOT):
         lp = os.path.join(app_dir(app_id, root), "latest.json")
         l = read_json(lp) if os.path.exists(lp) else None
         logo = logo_path(app_id, root)
-        img = f'<a href="apps/{app_id}/README.md"><img src="{logo}" width="112" alt=""></a><br>' if logo else ""
-        who = f"{img}**[{a['name']}](apps/{app_id}/README.md)**<br>{a['platform']}"
+        img = f'<a href="apps/{app_id}/README.md"><img src="{logo}" width="96" alt=""></a>' if logo else ""
+        who = f"**[{a['name']}](apps/{app_id}/README.md)**<br>{a['platform']}"
         if l:
             latest = (f"{a['summary']}<br><br>**{l['version']}** · {l['date']}<br>[Download .{a['ext']}]({l['url']}) "
                       f"({l['size'] / 1048576:.1f} MB) · [What's new](apps/{app_id}/CHANGELOG.json)")
@@ -319,11 +318,11 @@ def index_table(root=ROOT):
             latest = f"{a['summary']}<br><br>not published yet"
         for x in a.get("links", []):
             latest += f" · [{x['label']}]({x['url']})"
-        rows.append(f"| {who} | {latest} |")
+        rows.append(f"| {img} | {who} | {latest} |")
     for x in load_projects(root):
-        img = f'<img src="{x["logo"]}" width="112" alt=""><br>' if x.get("logo") else ""
+        img = f'<img src="{x["logo"]}" width="96" alt="">' if x.get("logo") else ""
         links = " · ".join(f"[{k['label']}]({k['url']})" for k in x["links"])
-        rows.append(f"| {img}**{x['name']}**<br>{x['kind']} | {x['summary']}<br><br>{links} |")
+        rows.append(f"| {img} | **{x['name']}**<br>{x['kind']} | {x['summary']}<br><br>{links} |")
     return "\n".join(rows)
 
 
