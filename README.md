@@ -28,17 +28,56 @@ This repository is both, for every app listed below, all of them made and mainta
 ## The apps and projects
 
 <!-- index:start (tools/publish writes this table) -->
-| <img src="docs/images/spacer.png" width="104" height="1" alt=""> | Name | What it is, and where to get it |
-|:-:|---|---|
-| <a href="apps/claude-control-android/README.md"><img src="apps/claude-control-android/logo.png" width="96" alt=""></a> | **[Claude Control for Android](apps/claude-control-android/README.md)**<br>Android 10+ | Claude Control on your Android phone: your sessions, usage, widgets and approvals, and Claude Control in Android Auto.<br><br>**1.14.2** · 2026-12-09<br>[Download .apk](https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.2/ClaudeControlAndroid-1.14.2.apk) (25.5 MB) · [What's new](apps/claude-control-android/CHANGELOG.json) |
-| <a href="apps/claude-control-windows/README.md"><img src="apps/claude-control-windows/logo.png" width="96" alt=""></a> | **[Claude Control for Windows](apps/claude-control-windows/README.md)**<br>Windows 10/11 (64-bit) | Claude Control in a window of its own, with your Claude usage in the Windows notification area.<br><br>**1.7.10** · 2026-11-27<br>[Download .exe](https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.10/ClaudeControl-1.7.10.exe) (13.5 MB) · [What's new](apps/claude-control-windows/CHANGELOG.json) |
-| <a href="apps/family-game-night/README.md"><img src="apps/family-game-night/logo.png" width="96" alt=""></a> | **[Neil's Nonsense](apps/family-game-night/README.md)**<br>Android (arm64) | A party phrase game for the family: test builds for Android.<br><br>**512114** · 2026-12-22<br>[Download .apk](https://github.com/neil-bh/app-releases/releases/download/family-game-night-v512114/FamilyGameNight-512114.apk) (35.6 MB) · [What's new](apps/family-game-night/CHANGELOG.json) |
-| <a href="apps/rbv-control/README.md"><img src="apps/rbv-control/logo.png" width="96" alt=""></a> | **[RBV Control](apps/rbv-control/README.md)**<br>Windows 10/11 (64-bit) | Remote Browser View: lets Claude on the Dell see and drive a browser on the laptop, with the owner's permission.<br><br>**1.6.1** · 2026-12-23<br>[Download .exe](https://github.com/neil-bh/app-releases/releases/download/rbv-control-v1.6.1/RBVControl-1.6.1.exe) (12.8 MB) · [What's new](apps/rbv-control/CHANGELOG.json) · [Source](https://github.com/neil-bh/remote-browser-view) |
-| <a href="apps/tunnel-control/README.md"><img src="apps/tunnel-control/logo.png" width="96" alt=""></a> | **[Tunnel Control](apps/tunnel-control/README.md)**<br>Windows 10/11 (64-bit) | Keeps the SSH forwards from a Windows PC to the Dell up (Rojo, Studio MCP and friends), from the notification area.<br><br>**1.9.1** · 2026-12-23<br>[Download .exe](https://github.com/neil-bh/app-releases/releases/download/tunnel-control-v1.9.1/TunnelControl-1.9.1.exe) (12.0 MB) · [What's new](apps/tunnel-control/CHANGELOG.json) · [Source](https://github.com/neil-bh/ssh-tunnel-control) |
-| <img src="docs/images/projects/guardiantube.png" width="96" alt=""> | **GuardianTube**<br>Smart TV apps and website | Parental controls for YouTube: block the channels, videos and words you choose, with a profile for each child. GPL-3.0.<br><br>[GitHub](https://github.com/neil-bh/guardiantube) · [Website](https://guardiantube.onedev-uk.workers.dev/) |
-| <img src="docs/images/projects/guardiansupportblock.png" width="96" alt=""> | **GuardianSupportBlock**<br>Web service and open data | A free, community-reviewed block list that YouTube apps can share, so a parent's careful "no" helps every family. AGPL-3.0.<br><br>[GitHub](https://github.com/neil-bh/guardiansupportblock) · [Website](https://guardiansupportblock.onedev-uk.workers.dev/) |
-| <img src="docs/images/projects/jamf-smart-group-renamer.png" width="96" alt=""> | **Jamf Smart Group Renamer**<br>Python 3 script for Jamf Pro | Renames a Jamf Pro smart computer group and repairs everything that referenced it, without leaving any group without its criteria. MIT.<br><br>[GitHub](https://github.com/neil-bh/jamf-smart-group-renamer) |
-| <img src="docs/images/projects/apple-bingo.png" width="96" alt=""> | **Apple Event Bingo**<br>Web game | An interactive bingo game for the Apple keynote: 24 predictions, live marking and shareable results. An independent fan project.<br><br>[GitHub](https://github.com/neil-bh/apple-bingo) · [Play](https://neil-bh.github.io/apple-bingo/) |
+<table>
+<thead><tr><th></th><th align="left">Name</th><th align="left">What it is, and where to get it</th></tr></thead>
+<tbody>
+<tr>
+<td width="112" align="center" valign="middle"><a href="apps/claude-control-android/README.md"><img src="apps/claude-control-android/logo.png" width="96" alt=""></a></td>
+<td width="220" valign="middle"><b><a href="apps/claude-control-android/README.md">Claude Control for Android</a></b><br>Android 10+</td>
+<td valign="middle">Claude Control on your Android phone: your sessions, usage, widgets and approvals, and Claude Control in Android Auto.<br><br><b>1.14.2</b> · 2026-12-09<br><a href="https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.2/ClaudeControlAndroid-1.14.2.apk">Download .apk</a> (25.5 MB) · <a href="apps/claude-control-android/CHANGELOG.json">What's new</a></td>
+</tr>
+<tr>
+<td width="112" align="center" valign="middle"><a href="apps/claude-control-windows/README.md"><img src="apps/claude-control-windows/logo.png" width="96" alt=""></a></td>
+<td width="220" valign="middle"><b><a href="apps/claude-control-windows/README.md">Claude Control for Windows</a></b><br>Windows 10/11 (64-bit)</td>
+<td valign="middle">Claude Control in a window of its own, with your Claude usage in the Windows notification area.<br><br><b>1.7.10</b> · 2026-11-27<br><a href="https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.10/ClaudeControl-1.7.10.exe">Download .exe</a> (13.5 MB) · <a href="apps/claude-control-windows/CHANGELOG.json">What's new</a></td>
+</tr>
+<tr>
+<td width="112" align="center" valign="middle"><a href="apps/family-game-night/README.md"><img src="apps/family-game-night/logo.png" width="96" alt=""></a></td>
+<td width="220" valign="middle"><b><a href="apps/family-game-night/README.md">Neil's Nonsense</a></b><br>Android (arm64)</td>
+<td valign="middle">A party phrase game for the family: test builds for Android.<br><br><b>512114</b> · 2026-12-22<br><a href="https://github.com/neil-bh/app-releases/releases/download/family-game-night-v512114/FamilyGameNight-512114.apk">Download .apk</a> (35.6 MB) · <a href="apps/family-game-night/CHANGELOG.json">What's new</a></td>
+</tr>
+<tr>
+<td width="112" align="center" valign="middle"><a href="apps/rbv-control/README.md"><img src="apps/rbv-control/logo.png" width="96" alt=""></a></td>
+<td width="220" valign="middle"><b><a href="apps/rbv-control/README.md">RBV Control</a></b><br>Windows 10/11 (64-bit)</td>
+<td valign="middle">Remote Browser View: lets Claude on the Dell see and drive a browser on the laptop, with the owner's permission.<br><br><b>1.6.1</b> · 2026-12-23<br><a href="https://github.com/neil-bh/app-releases/releases/download/rbv-control-v1.6.1/RBVControl-1.6.1.exe">Download .exe</a> (12.8 MB) · <a href="apps/rbv-control/CHANGELOG.json">What's new</a> · <a href="https://github.com/neil-bh/remote-browser-view">Source</a></td>
+</tr>
+<tr>
+<td width="112" align="center" valign="middle"><a href="apps/tunnel-control/README.md"><img src="apps/tunnel-control/logo.png" width="96" alt=""></a></td>
+<td width="220" valign="middle"><b><a href="apps/tunnel-control/README.md">Tunnel Control</a></b><br>Windows 10/11 (64-bit)</td>
+<td valign="middle">Keeps the SSH forwards from a Windows PC to the Dell up (Rojo, Studio MCP and friends), from the notification area.<br><br><b>1.9.1</b> · 2026-12-23<br><a href="https://github.com/neil-bh/app-releases/releases/download/tunnel-control-v1.9.1/TunnelControl-1.9.1.exe">Download .exe</a> (12.0 MB) · <a href="apps/tunnel-control/CHANGELOG.json">What's new</a> · <a href="https://github.com/neil-bh/ssh-tunnel-control">Source</a></td>
+</tr>
+<tr>
+<td width="112" align="center" valign="middle"><img src="docs/images/projects/guardiantube.png" width="96" alt=""></td>
+<td width="220" valign="middle"><b>GuardianTube</b><br>Smart TV apps and website</td>
+<td valign="middle">Parental controls for YouTube: block the channels, videos and words you choose, with a profile for each child. GPL-3.0.<br><br><a href="https://github.com/neil-bh/guardiantube">GitHub</a> · <a href="https://guardiantube.onedev-uk.workers.dev/">Website</a></td>
+</tr>
+<tr>
+<td width="112" align="center" valign="middle"><img src="docs/images/projects/guardiansupportblock.png" width="96" alt=""></td>
+<td width="220" valign="middle"><b>GuardianSupportBlock</b><br>Web service and open data</td>
+<td valign="middle">A free, community-reviewed block list that YouTube apps can share, so a parent's careful "no" helps every family. AGPL-3.0.<br><br><a href="https://github.com/neil-bh/guardiansupportblock">GitHub</a> · <a href="https://guardiansupportblock.onedev-uk.workers.dev/">Website</a></td>
+</tr>
+<tr>
+<td width="112" align="center" valign="middle"><img src="docs/images/projects/jamf-smart-group-renamer.png" width="96" alt=""></td>
+<td width="220" valign="middle"><b>Jamf Smart Group Renamer</b><br>Python 3 script for Jamf Pro</td>
+<td valign="middle">Renames a Jamf Pro smart computer group and repairs everything that referenced it, without leaving any group without its criteria. MIT.<br><br><a href="https://github.com/neil-bh/jamf-smart-group-renamer">GitHub</a></td>
+</tr>
+<tr>
+<td width="112" align="center" valign="middle"><img src="docs/images/projects/apple-bingo.png" width="96" alt=""></td>
+<td width="220" valign="middle"><b>Apple Event Bingo</b><br>Web game</td>
+<td valign="middle">An interactive bingo game for the Apple keynote: 24 predictions, live marking and shareable results. An independent fan project.<br><br><a href="https://github.com/neil-bh/apple-bingo">GitHub</a> · <a href="https://neil-bh.github.io/apple-bingo/">Play</a></td>
+</tr>
+</tbody>
+</table>
 <!-- index:end -->
 
 *Click an app's name for what it does, how to install it and its full release notes. Each download is checked by the app
