@@ -10,6 +10,7 @@ The binaries themselves are GitHub Release assets, never committed.
 import datetime
 import hashlib
 import json
+import html
 import os
 import re
 import shutil
@@ -28,7 +29,6 @@ NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,60}")
 DEFAULT_TAG = "{id}-v{version}"
 DEFAULT_ASSET = "{asset_name}-{version}.{ext}"
 LATEST_KEYS = ("app", "version", "tag", "asset", "url", "sha256", "size", "date", "notes_title")
-SPACER = "docs/images/spacer.png"
 INDEX_START, INDEX_END = "<!-- index:start (tools/publish writes this table) -->", "<!-- index:end -->"
 LATEST_START, LATEST_END = "<!-- latest:start (tools/publish writes this line) -->", "<!-- latest:end -->"
 MAX_SIZE = 500 * 1048576
@@ -297,10 +297,16 @@ def logo_path(app_id, root=ROOT):
 
 
 def index_table(root=ROOT):
-    """One table for the apps (with their latest build) and the public projects (with their links). Three columns: the logo alone (a spacer in the header keeps the column wide),
-    the name with its platform or kind, then what it is, the latest build and the links."""
-    # The header cell holds a 104 px transparent spacer: without it GitHub squeezes the logo column to a sliver.
-    rows = [f'| <img src="{SPACER}" width="104" height="1" alt=""> | Name | What it is, and where to get it |', "|:-:|---|---|"]
+    """One table for the apps (with their latest build) and the public projects (with their links), as an HTML table:
+    GitHub squeezes the logo of a Markdown table's narrow first column to a sliver, but honours a td width. Columns:
+    the logo alone, the name with its platform or kind, then what it is, the latest build and the links."""
+    esc = lambda s: html.escape(s, quote=False)
+    rows = []
+
+    def row(img, name, kind, body):
+        rows.append(f'<tr>\n<td width="112" align="center" valign="middle">{img}</td>\n'
+                    f'<td width="220" valign="middle">{name}<br>{esc(kind)}</td>\n<td valign="middle">{body}</td>\n</tr>')
+
     for app_id in app_ids(root):
         try:
             a = load_app(app_id, root)
@@ -312,20 +318,22 @@ def index_table(root=ROOT):
         l = read_json(lp) if os.path.exists(lp) else None
         logo = logo_path(app_id, root)
         img = f'<a href="apps/{app_id}/README.md"><img src="{logo}" width="96" alt=""></a>' if logo else ""
-        who = f"**[{a['name']}](apps/{app_id}/README.md)**<br>{a['platform']}"
+        name = f'<b><a href="apps/{app_id}/README.md">{esc(a["name"])}</a></b>'
         if l:
-            latest = (f"{a['summary']}<br><br>**{l['version']}** · {l['date']}<br>[Download .{a['ext']}]({l['url']}) "
-                      f"({l['size'] / 1048576:.1f} MB) · [What's new](apps/{app_id}/CHANGELOG.json)")
+            body = (f'{esc(a["summary"])}<br><br><b>{esc(l["version"])}</b> · {esc(l["date"])}<br>'
+                    f'<a href="{l["url"]}">Download .{esc(a["ext"])}</a> ({l["size"] / 1048576:.1f} MB) · '
+                    f'<a href="apps/{app_id}/CHANGELOG.json">What\'s new</a>')
         else:
-            latest = f"{a['summary']}<br><br>not published yet"
+            body = f'{esc(a["summary"])}<br><br>not published yet'
         for x in a.get("links", []):
-            latest += f" · [{x['label']}]({x['url']})"
-        rows.append(f"| {img} | {who} | {latest} |")
+            body += f' · <a href="{x["url"]}">{esc(x["label"])}</a>'
+        row(img, name, a["platform"], body)
     for x in load_projects(root):
         img = f'<img src="{x["logo"]}" width="96" alt="">' if x.get("logo") else ""
-        links = " · ".join(f"[{k['label']}]({k['url']})" for k in x["links"])
-        rows.append(f"| {img} | **{x['name']}**<br>{x['kind']} | {x['summary']}<br><br>{links} |")
-    return "\n".join(rows)
+        links = " · ".join(f'<a href="{k["url"]}">{esc(k["label"])}</a>' for k in x["links"])
+        row(img, f"<b>{esc(x['name'])}</b>", x["kind"], f"{esc(x['summary'])}<br><br>{links}")
+    return ("<table>\n<thead><tr><th></th><th align=\"left\">Name</th><th align=\"left\">What it is, and where to get it</th></tr></thead>\n"
+            "<tbody>\n" + "\n".join(rows) + "\n</tbody>\n</table>")
 
 
 def root_readme(text, root=ROOT):
