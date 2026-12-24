@@ -8,7 +8,7 @@
  "summary": "Keeps the SSH forwards from a Windows PC to the Dell up (Rojo, Studio MCP and friends), from the notification area.",
  "links": [
   {
-   "label": "Source",
+   "label": "GitHub",
    "url": "https://github.com/neil-bh/ssh-tunnel-control"
   }
  ]

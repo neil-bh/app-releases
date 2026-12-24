@@ -8,7 +8,7 @@
  "summary": "Remote Browser View: lets Claude on the Dell see and drive a browser on the laptop, with the owner's permission.",
  "links": [
   {
-   "label": "Source",
+   "label": "GitHub",
    "url": "https://github.com/neil-bh/remote-browser-view"
   }
  ]
