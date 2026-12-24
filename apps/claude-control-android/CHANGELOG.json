@@ -2,6 +2,14 @@
  "app": "claude-control-android",
  "entries": [
   {
+   "version": "1.14.3",
+   "date": "2026-12-24",
+   "title": "Its own icon",
+   "notes": [
+    "Claude Control for Android now has its own icon: CC on a green ground with a phone badge, and a matching themed icon on Android 13 and later, so it is easy to tell apart from the Windows app."
+   ]
+  },
+  {
    "version": "1.14.2",
    "date": "2026-12-09",
    "title": "Built-in Tailscale rests when you are not using it",
