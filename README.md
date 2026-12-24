@@ -28,7 +28,7 @@ This repository is both, for every app listed below, all of them made and mainta
 ## The apps and projects
 
 <!-- index:start (tools/publish writes this table) -->
-| | Name | What it is, and where to get it |
+| <img src="docs/images/spacer.png" width="104" height="1" alt=""> | Name | What it is, and where to get it |
 |:-:|---|---|
 | <a href="apps/claude-control-android/README.md"><img src="apps/claude-control-android/logo.png" width="96" alt=""></a> | **[Claude Control for Android](apps/claude-control-android/README.md)**<br>Android 10+ | Claude Control on your Android phone: your sessions, usage, widgets and approvals, and Claude Control in Android Auto.<br><br>**1.14.2** · 2026-12-09<br>[Download .apk](https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.2/ClaudeControlAndroid-1.14.2.apk) (25.5 MB) · [What's new](apps/claude-control-android/CHANGELOG.json) |
 | <a href="apps/claude-control-windows/README.md"><img src="apps/claude-control-windows/logo.png" width="96" alt=""></a> | **[Claude Control for Windows](apps/claude-control-windows/README.md)**<br>Windows 10/11 (64-bit) | Claude Control in a window of its own, with your Claude usage in the Windows notification area.<br><br>**1.7.10** · 2026-11-27<br>[Download .exe](https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.10/ClaudeControl-1.7.10.exe) (13.5 MB) · [What's new](apps/claude-control-windows/CHANGELOG.json) |
