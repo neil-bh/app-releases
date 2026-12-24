@@ -2,6 +2,14 @@
  "app": "claude-control-android",
  "entries": [
   {
+   "version": "1.14.4",
+   "date": "2026-12-25",
+   "title": "Wake your Dell",
+   "notes": [
+    "When Claude Control cannot be reached, the app now offers a Wake button. It sends the wake signal over your home Wi-Fi, and through Home Assistant when you are away if that is set up. Connect once at home first so the app learns how to wake it."
+   ]
+  },
+  {
    "version": "1.14.3",
    "date": "2026-12-24",
    "title": "Its own icon",
