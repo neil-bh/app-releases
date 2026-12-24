@@ -62,9 +62,17 @@ def main(argv=None):
         print(f"  {'FAIL' if errs else 'PASS'} {app_id}" + "".join(f"\n       - {e}" for e in errs))
     if not argv:
         try:
+            L.load_projects(root)
+            print("  PASS docs/projects.json")
+            projects_ok = True
+        except L.Problem as e:
+            print(f"  FAIL {e}")
+            projects_ok = False
+            bad += 1
+        try:
             with open(os.path.join(root, "README.md"), encoding="utf-8") as f:
                 text = f.read()
-            ok = L.root_readme(text, root) == text
+            ok = projects_ok and L.root_readme(text, root) == text
         except OSError:
             ok = False
         bad += not ok
