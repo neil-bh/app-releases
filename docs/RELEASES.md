@@ -8,7 +8,7 @@ a build must contain nothing secret: `tools/publish` refuses a file with secret-
 
 ```
 apps/<app-id>/
-  app.json        who the app is: id, name, platform, ext, asset_name, summary, min_os?, tag?, asset?
+  app.json        who the app is: id, name, platform, ext, asset_name, summary, min_os?, links?, tag?, asset?
   logo.png        128 px logo, shown in the root README's table and on the app's page
   README.md       what it is, how to install and update it; its "Latest" line is written by tools/publish
   CHANGELOG.json  {app: <app-id>, entries: [{version, date, title, notes[]}]}, newest first

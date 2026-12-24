@@ -1,0 +1,66 @@
+[
+ {
+  "id": "guardiantube",
+  "name": "GuardianTube",
+  "kind": "Smart TV apps and website",
+  "logo": "docs/images/projects/guardiantube.png",
+  "summary": "Parental controls for YouTube: block the channels, videos and words you choose, with a profile for each child. GPL-3.0.",
+  "links": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/neil-bh/guardiantube"
+   },
+   {
+    "label": "Website",
+    "url": "https://guardiantube.onedev-uk.workers.dev/"
+   }
+  ]
+ },
+ {
+  "id": "guardiansupportblock",
+  "name": "GuardianSupportBlock",
+  "kind": "Web service and open data",
+  "logo": "docs/images/projects/guardiansupportblock.png",
+  "summary": "A free, community-reviewed block list that YouTube apps can share, so a parent's careful \"no\" helps every family. AGPL-3.0.",
+  "links": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/neil-bh/guardiansupportblock"
+   },
+   {
+    "label": "Website",
+    "url": "https://guardiansupportblock.onedev-uk.workers.dev/"
+   }
+  ]
+ },
+ {
+  "id": "jamf-smart-group-renamer",
+  "name": "Jamf Smart Group Renamer",
+  "kind": "Python 3 script for Jamf Pro",
+  "logo": "docs/images/projects/jamf-smart-group-renamer.png",
+  "summary": "Renames a Jamf Pro smart computer group and repairs everything that referenced it, without leaving any group without its criteria. MIT.",
+  "links": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/neil-bh/jamf-smart-group-renamer"
+   }
+  ]
+ },
+ {
+  "id": "apple-bingo",
+  "name": "Apple Event Bingo",
+  "kind": "Web game",
+  "logo": "docs/images/projects/apple-bingo.png",
+  "summary": "An interactive bingo game for the Apple keynote: 24 predictions, live marking and shareable results. An independent fan project.",
+  "links": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/neil-bh/apple-bingo"
+   },
+   {
+    "label": "Play",
+    "url": "https://neil-bh.github.io/apple-bingo/"
+   }
+  ]
+ }
+]

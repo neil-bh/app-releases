@@ -8,7 +8,7 @@
 **Downloads and the update feed for our self-updating apps: where each app looks for a new version, and where you pick
 up a first install.**
 
-**[Get an app](#the-apps)**
+**[Get an app](#the-apps-and-projects)**
 
 [Install and update](#install-and-update) &nbsp;|&nbsp;
 [How it works](#how-it-works) &nbsp;|&nbsp;
@@ -23,35 +23,26 @@ up a first install.**
 Apps that update themselves need one stable place to ask "is there a newer build?" and one place to download it from.
 This repository is both, for every app listed below. It holds **built apps only**: the builds are
 [GitHub Release](https://github.com/neil-bh/app-releases/releases) assets, nothing binary is committed, and each app's
-`latest.json` says which release an installed copy should offer. Two of the apps have a public source project (see [Our public projects](#our-public-projects)); the others keep their source private.
+`latest.json` says which release an installed copy should offer. The table below also lists our other public projects, which have no releases here, with their links. Two of the apps have a public source project (their row links to it); the others keep their source private.
 
-## The apps
+## The apps and projects
 
 <!-- index:start (tools/publish writes this table) -->
-| App | Latest |
+| Project | What it is, and where to get it |
 |:-:|---|
 | <a href="apps/claude-control-android/README.md"><img src="apps/claude-control-android/logo.png" width="112" alt=""></a><br>**[Claude Control for Android](apps/claude-control-android/README.md)**<br>Android 10+ | Claude Control on your Android phone: your sessions, usage, widgets and approvals, and Claude Control in Android Auto.<br><br>**1.14.2** · 2026-12-09<br>[Download .apk](https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.2/ClaudeControlAndroid-1.14.2.apk) (25.5 MB) · [What's new](apps/claude-control-android/CHANGELOG.json) |
 | <a href="apps/claude-control-windows/README.md"><img src="apps/claude-control-windows/logo.png" width="112" alt=""></a><br>**[Claude Control for Windows](apps/claude-control-windows/README.md)**<br>Windows 10/11 (64-bit) | Claude Control in a window of its own, with your Claude usage in the Windows notification area.<br><br>**1.7.10** · 2026-11-27<br>[Download .exe](https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.10/ClaudeControl-1.7.10.exe) (13.5 MB) · [What's new](apps/claude-control-windows/CHANGELOG.json) |
 | <a href="apps/family-game-night/README.md"><img src="apps/family-game-night/logo.png" width="112" alt=""></a><br>**[Neil's Nonsense](apps/family-game-night/README.md)**<br>Android (arm64) | A party phrase game for the family: test builds for Android.<br><br>**512114** · 2026-12-22<br>[Download .apk](https://github.com/neil-bh/app-releases/releases/download/family-game-night-v512114/FamilyGameNight-512114.apk) (35.6 MB) · [What's new](apps/family-game-night/CHANGELOG.json) |
-| <a href="apps/rbv-control/README.md"><img src="apps/rbv-control/logo.png" width="112" alt=""></a><br>**[RBV Control](apps/rbv-control/README.md)**<br>Windows 10/11 (64-bit) | Remote Browser View: lets Claude on the Dell see and drive a browser on the laptop, with the owner's permission.<br><br>**1.6.1** · 2026-12-23<br>[Download .exe](https://github.com/neil-bh/app-releases/releases/download/rbv-control-v1.6.1/RBVControl-1.6.1.exe) (12.8 MB) · [What's new](apps/rbv-control/CHANGELOG.json) |
-| <a href="apps/tunnel-control/README.md"><img src="apps/tunnel-control/logo.png" width="112" alt=""></a><br>**[Tunnel Control](apps/tunnel-control/README.md)**<br>Windows 10/11 (64-bit) | Keeps the SSH forwards from a Windows PC to the Dell up (Rojo, Studio MCP and friends), from the notification area.<br><br>**1.9.1** · 2026-12-23<br>[Download .exe](https://github.com/neil-bh/app-releases/releases/download/tunnel-control-v1.9.1/TunnelControl-1.9.1.exe) (12.0 MB) · [What's new](apps/tunnel-control/CHANGELOG.json) |
+| <a href="apps/rbv-control/README.md"><img src="apps/rbv-control/logo.png" width="112" alt=""></a><br>**[RBV Control](apps/rbv-control/README.md)**<br>Windows 10/11 (64-bit) | Remote Browser View: lets Claude on the Dell see and drive a browser on the laptop, with the owner's permission.<br><br>**1.6.1** · 2026-12-23<br>[Download .exe](https://github.com/neil-bh/app-releases/releases/download/rbv-control-v1.6.1/RBVControl-1.6.1.exe) (12.8 MB) · [What's new](apps/rbv-control/CHANGELOG.json) · [Source](https://github.com/neil-bh/remote-browser-view) |
+| <a href="apps/tunnel-control/README.md"><img src="apps/tunnel-control/logo.png" width="112" alt=""></a><br>**[Tunnel Control](apps/tunnel-control/README.md)**<br>Windows 10/11 (64-bit) | Keeps the SSH forwards from a Windows PC to the Dell up (Rojo, Studio MCP and friends), from the notification area.<br><br>**1.9.1** · 2026-12-23<br>[Download .exe](https://github.com/neil-bh/app-releases/releases/download/tunnel-control-v1.9.1/TunnelControl-1.9.1.exe) (12.0 MB) · [What's new](apps/tunnel-control/CHANGELOG.json) · [Source](https://github.com/neil-bh/ssh-tunnel-control) |
+| <img src="docs/images/projects/guardiantube.png" width="112" alt=""><br>**GuardianTube**<br>Smart TV apps and website | Parental controls for YouTube: block the channels, videos and words you choose, with a profile for each child. GPL-3.0.<br><br>[GitHub](https://github.com/neil-bh/guardiantube) · [Website](https://guardiantube.onedev-uk.workers.dev/) |
+| <img src="docs/images/projects/guardiansupportblock.png" width="112" alt=""><br>**GuardianSupportBlock**<br>Web service and open data | A free, community-reviewed block list that YouTube apps can share, so a parent's careful "no" helps every family. AGPL-3.0.<br><br>[GitHub](https://github.com/neil-bh/guardiansupportblock) · [Website](https://guardiansupportblock.onedev-uk.workers.dev/) |
+| <img src="docs/images/projects/jamf-smart-group-renamer.png" width="112" alt=""><br>**Jamf Smart Group Renamer**<br>Python 3 script for Jamf Pro | Renames a Jamf Pro smart computer group and repairs everything that referenced it, without leaving any group without its criteria. MIT.<br><br>[GitHub](https://github.com/neil-bh/jamf-smart-group-renamer) |
+| <img src="docs/images/projects/apple-bingo.png" width="112" alt=""><br>**Apple Event Bingo**<br>Web game | An interactive bingo game for the Apple keynote: 24 predictions, live marking and shareable results. An independent fan project.<br><br>[GitHub](https://github.com/neil-bh/apple-bingo) · [Play](https://neil-bh.github.io/apple-bingo/) |
 <!-- index:end -->
 
 *Click an app's name for what it does, how to install it and its full release notes. Each download is checked by the app
 itself (size and SHA-256) before it installs; the fingerprint is on the app's page if you want to check it by hand.*
-
-## Our public projects
-
-The apps above are builds. These are the projects whose source is public, each with its own repository (and website where it has one).
-
-| | Project | Links |
-|:-:|---|---|
-| <img src="docs/images/projects/ssh-tunnel-control.png" width="64" alt=""> | **Tunnel Control**<br>A Windows tray app that keeps your SSH port forwards running, checks each one really works, and shows their traffic. MIT. | [GitHub](https://github.com/neil-bh/ssh-tunnel-control) · its build is in the table above |
-| <img src="docs/images/projects/remote-browser-view.png" width="64" alt=""> | **Remote Browser View**<br>Let a coding agent on a remote server see the web: headless screenshots and readable text, plus your own browser behind a permission gate. MIT. | [GitHub](https://github.com/neil-bh/remote-browser-view) · its Windows app, RBV Control, is in the table above |
-| <img src="docs/images/projects/guardiantube.png" width="64" alt=""> | **GuardianTube**<br>Parental controls for YouTube: block the channels, videos and words you choose, with a profile for each child. GPL-3.0. | [GitHub](https://github.com/neil-bh/guardiantube) · [Website](https://guardiantube.onedev-uk.workers.dev/) |
-| <img src="docs/images/projects/guardiansupportblock.png" width="64" alt=""> | **GuardianSupportBlock**<br>A free, community-reviewed block list that YouTube apps can share, so a parent's careful "no" helps every family. AGPL-3.0. | [GitHub](https://github.com/neil-bh/guardiansupportblock) · [Website](https://guardiansupportblock.onedev-uk.workers.dev/) |
-| <img src="docs/images/projects/jamf-smart-group-renamer.png" width="64" alt=""> | **Jamf Smart Group Renamer**<br>Renames a Jamf Pro smart computer group and repairs everything that referenced it, without leaving any group without its criteria. MIT. | [GitHub](https://github.com/neil-bh/jamf-smart-group-renamer) |
-| <img src="docs/images/projects/apple-bingo.png" width="64" alt=""> | **Apple Event Bingo**<br>An interactive bingo game for the Apple keynote: 24 predictions, live marking and shareable results. An independent fan project. | [GitHub](https://github.com/neil-bh/apple-bingo) · [Play](https://neil-bh.github.io/apple-bingo/) |
 
 ## Install and update
 

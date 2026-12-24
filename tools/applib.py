@@ -108,6 +108,7 @@ def check_app(a, app_id):
     m = a.get("mirror", [])
     if not isinstance(m, list) or not all(isinstance(x, str) and ID_RE.fullmatch(x) and x != app_id for x in m):
         errs.append("mirror must be a list of other app ids")
+    errs += check_links(a.get("links", []), "links")
     if "superseded_by" in a and (not isinstance(a["superseded_by"], str) or not ID_RE.fullmatch(a["superseded_by"])):
         errs.append("superseded_by must be an app id")
     return errs
@@ -243,16 +244,62 @@ def app_readme(text, a, l):
     return with_block(text, LATEST_START, LATEST_END, latest_line(a, l))
 
 
+def check_links(links, where):
+    """[{label, url}] with https urls: the extra links an app's or project's row shows."""
+    if not isinstance(links, list):
+        return [f"{where} must be a list of {{label, url}}"]
+    errs = []
+    for x in links:
+        if not (isinstance(x, dict) and isinstance(x.get("label"), str) and x["label"].strip()
+                and isinstance(x.get("url"), str) and x["url"].startswith("https://")):
+            errs.append(f"{where}: each link needs a label and an https url")
+    return errs
+
+
+def load_projects(root=ROOT):
+    """docs/projects.json: public projects that are not self-updating apps (no releases here), listed in the same
+    table. [] when the file is absent. Raises Problem when it is wrong."""
+    p = os.path.join(root, "docs", "projects.json")
+    if not os.path.exists(p):
+        return []
+    try:
+        data = read_json(p)
+    except (OSError, ValueError) as e:
+        raise Problem(f"docs/projects.json is not JSON: {e}")
+    errs, seen = [], set()
+    if not isinstance(data, list):
+        raise Problem("docs/projects.json must be a list")
+    for i, x in enumerate(data):
+        if not isinstance(x, dict):
+            errs.append(f"entry {i} is not an object"); continue
+        pid = x.get("id", f"#{i}")
+        if not ID_RE.fullmatch(str(x.get("id", ""))) or x["id"] in seen:
+            errs.append(f"{pid}: id must be a unique lower-case id")
+        seen.add(x.get("id"))
+        for k in ("name", "kind", "summary"):
+            if not isinstance(x.get(k), str) or not x[k].strip():
+                errs.append(f"{pid}: {k} must be a non-empty string")
+        lg = x.get("logo")
+        if lg is not None and not (isinstance(lg, str) and os.path.isfile(os.path.join(root, lg))):
+            errs.append(f"{pid}: logo {lg!r} is not a file in the repo")
+        errs += [f"{pid}: {e}" for e in check_links(x.get("links", []), "links")]
+        if not x.get("links"):
+            errs.append(f"{pid}: needs at least one link")
+    if errs:
+        raise Problem("docs/projects.json: " + "; ".join(errs))
+    return data
+
+
 def logo_path(app_id, root=ROOT):
     """apps/<id>/logo.png relative to the repo, or None when the app has no logo."""
     return f"apps/{app_id}/logo.png" if os.path.isfile(os.path.join(app_dir(app_id, root), "logo.png")) else None
 
 
 def index_table(root=ROOT):
-    """Two columns, so the logo can be big: GitHub shrinks an image in a narrow column to nothing, so the logo sits
+    """One table for the apps (with their latest build) and the public projects (with their links). Two columns, so the logo can be big: GitHub shrinks an image in a narrow column to nothing, so the logo sits
     above the name in a column that is as wide as the name, and everything else (what it is, latest, download) is the
     second column."""
-    rows = ["| App | Latest |", "|:-:|---|"]
+    rows = ["| Project | What it is, and where to get it |", "|:-:|---|"]
     for app_id in app_ids(root):
         try:
             a = load_app(app_id, root)
@@ -270,7 +317,13 @@ def index_table(root=ROOT):
                       f"({l['size'] / 1048576:.1f} MB) · [What's new](apps/{app_id}/CHANGELOG.json)")
         else:
             latest = f"{a['summary']}<br><br>not published yet"
+        for x in a.get("links", []):
+            latest += f" · [{x['label']}]({x['url']})"
         rows.append(f"| {who} | {latest} |")
+    for x in load_projects(root):
+        img = f'<img src="{x["logo"]}" width="112" alt=""><br>' if x.get("logo") else ""
+        links = " · ".join(f"[{k['label']}]({k['url']})" for k in x["links"])
+        rows.append(f"| {img}**{x['name']}**<br>{x['kind']} | {x['summary']}<br><br>{links} |")
     return "\n".join(rows)
 
 
