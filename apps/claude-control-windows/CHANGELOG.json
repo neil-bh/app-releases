@@ -2,6 +2,14 @@
  "app": "claude-control-windows",
  "entries": [
   {
+   "version": "1.7.11",
+   "date": "2026-12-24",
+   "title": "Its own icon",
+   "notes": [
+    "Claude Control for Windows now has its own icon: CC on a blue ground with a window badge, so it is easy to tell apart from the Android app."
+   ]
+  },
+  {
    "version": "1.7.10",
    "date": "2026-11-27",
    "title": "CC is the app icon",
