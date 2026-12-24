@@ -327,8 +327,8 @@ def index_table(root=ROOT):
         img = f'<a href="apps/{app_id}/README.md"><img src="{logo}" width="96" alt=""></a>' if logo else ""
         name = f'<b><a href="apps/{app_id}/README.md">{esc(a["name"])}</a></b>'
         if l:
-            body = (f'{esc(a["summary"])}<br><br><b>{esc(l["version"])}</b> · {esc(l["date"])}<br>'
-                    f'{link(l["url"], "Download ." + a["ext"], "download")} ({l["size"] / 1048576:.1f} MB) · '
+            body = (f'{esc(a["summary"])}<br><br><b>{esc(l["version"])}</b> · {esc(l["date"])} · '
+                    f'{l["size"] / 1048576:.1f} MB<br>{link(l["url"], "Download ." + a["ext"], "download")} · '
                     f'{link(f"apps/{app_id}/CHANGELOG.json", "What\'s new", "whats-new")}')
         else:
             body = f'{esc(a["summary"])}<br><br>not published yet'
