@@ -332,8 +332,8 @@ def index_table(root=ROOT):
                     f'{link(f"apps/{app_id}/CHANGELOG.json", "What\'s new", "whats-new")}')
         else:
             body = f'{esc(a["summary"])}<br><br>not published yet'
-        for x in a.get("links", []):
-            body += f' · {link(x["url"], x["label"])}'
+        if a.get("links"):  # on a line of their own: a wrapped line leaves an icon behind without its label
+            body += ("<br>" if l else " · ") + " · ".join(link(x["url"], x["label"]) for x in a["links"])
         row(img, name, a["platform"], body)
     for x in load_projects(root):
         img = f'<img src="{x["logo"]}" width="96" alt="">' if x.get("logo") else ""
