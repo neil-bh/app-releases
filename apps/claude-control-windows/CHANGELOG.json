@@ -2,6 +2,14 @@
  "app": "claude-control-windows",
  "entries": [
   {
+   "version": "1.7.13",
+   "date": "2026-12-25",
+   "title": "A shorter tray menu",
+   "notes": [
+    "The tray menu is shorter: sign-in, Tunnel Control, RBV Control, Check for updates and About now sit under More (was Settings), \"Shared with you\" is just Files, and the sessions-waiting line only shows when more sessions wait than have their own row."
+   ]
+  },
+  {
    "version": "1.7.12",
    "date": "2026-12-25",
    "title": "Wake your Dell",
