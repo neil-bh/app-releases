@@ -92,4 +92,4 @@ fetch <url>`; public pages only, never past a login or paywall.
 Long unattended jobs: `sudo autosleep-hold on <hours>` first, `off` after. Toolchains and big caches go on
 `/data`, not `$HOME`. Every session on the Dell shows in **Claude Control** (say that name to Neil, never "the
 board"): its main page is the **Overview**, https://nbh-dell.tail18eb02.ts.net/; in a terminal,
-`claude-board --watch`. Its work belongs to the `claude-control` session (`handoff claude-control "…"`).
+`claude-board --watch`. Its work belongs to the `claude-control-overlay` session (`handoff claude-control-overlay "…"`).
