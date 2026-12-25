@@ -1,12 +1,12 @@
 {
  "app": "claude-control-windows",
- "version": "1.7.12",
- "tag": "claude-control-windows-v1.7.12",
- "asset": "ClaudeControl-1.7.12.exe",
- "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.12/ClaudeControl-1.7.12.exe",
- "sha256": "56d8f7a00a3a30f7890a0baff94545a48eb43b7d6dbf42f9c7196c659d906e29",
- "size": 14197760,
+ "version": "1.7.13",
+ "tag": "claude-control-windows-v1.7.13",
+ "asset": "ClaudeControl-1.7.13.exe",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.13/ClaudeControl-1.7.13.exe",
+ "sha256": "976242f0649a03b44df02349937cbed6f79be73df1c2f8bbb7ee1802e785209d",
+ "size": 14196736,
  "date": "2026-12-25",
- "notes_title": "Wake your Dell",
+ "notes_title": "A shorter tray menu",
  "min_os": "Windows 10"
 }
