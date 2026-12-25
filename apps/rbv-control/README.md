@@ -19,6 +19,6 @@ Remote Browser View: lets Claude on the Dell see and drive a browser on the lapt
 
 **Updates:** Settings › *Updates*. See [docs/RELEASES.md](../../docs/RELEASES.md) for how an app checks this repo.
 
-Built apps only here: this is a personal build of the public [Remote Browser View](https://github.com/neil-bh/remote-browser-view) project (MIT), whose source and
-own releases live in that repository. Project page: https://github.com/neil-bh/remote-browser-view Check a download against the SHA-256 above (PowerShell:
+Built apps only here: this is a personal build of the public [Remote Browser View](https://github.com/neil-bh/remote-browser-core) project (MIT), whose source and
+own releases live in that repository. Project page: https://github.com/neil-bh/remote-browser-core Check a download against the SHA-256 above (PowerShell:
 `Get-FileHash <file>`; Linux: `sha256sum <file>`).
