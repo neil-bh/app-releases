@@ -24,5 +24,5 @@ Control on the Dell.
 hands it to Android's installer (Android asks you to confirm). When GitHub cannot be reached it falls back to Claude
 Control on the Dell. Older copies of the app read the `cc-companion` feed, which every release here also updates.
 
-Built apps only: the source is private. Check a download against the SHA-256 above (PowerShell:
+Built apps here; the source is the public [Claude Control](https://github.com/neil-bh/claude-control-core) project (MIT), which has the server, this app and the Android app. These builds are the maintainer's own. Check a download against the SHA-256 above (PowerShell:
 `Get-FileHash <file>`; Linux: `sha256sum <file>`).

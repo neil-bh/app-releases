@@ -23,5 +23,5 @@ warn that it is unrecognised: **More info › Run anyway**. It needs Tailscale s
 `latest.json` here, downloads the release asset, and installs it only when its size and SHA-256 match; when GitHub
 cannot be reached it asks Claude Control on the Dell instead.
 
-Built apps only: the source is private. Check a download against the SHA-256 above (PowerShell:
+Built apps here; the source is the public [Claude Control](https://github.com/neil-bh/claude-control-core) project (MIT), which has the server, this app and the Android app. These builds are the maintainer's own. Check a download against the SHA-256 above (PowerShell:
 `Get-FileHash <file>`; Linux: `sha256sum <file>`).
