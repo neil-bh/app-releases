@@ -23,7 +23,7 @@ up a first install.**
 Apps that update themselves need one stable place to ask "is there a newer build?" and one place to download it from.
 This repository is both, for every app listed below, all of them made and maintained by One Development. It holds **built apps only**: the builds are
 [GitHub Release](https://github.com/neil-bh/app-releases/releases) assets, nothing binary is committed, and each app's
-`latest.json` says which release an installed copy should offer. The table below also lists our other public projects, which have no releases here, with their links. Two of the apps have a public source project (their row links to it); the others keep their source private.
+`latest.json` says which release an installed copy should offer. The table below also lists our other public projects, which have no releases here, with their links. Most of the apps have a public source project (their row links to it).
 
 ## The apps and projects
 
@@ -34,12 +34,12 @@ This repository is both, for every app listed below, all of them made and mainta
 <tr>
 <td width="112" align="center" valign="middle"><a href="apps/claude-control-android/README.md"><img src="apps/claude-control-android/logo.png" width="96" alt=""></a></td>
 <td width="220" valign="middle"><b><a href="apps/claude-control-android/README.md">Claude Control for Android</a></b><br>Android 10+</td>
-<td valign="middle">Claude Control on your Android phone: your sessions, usage, widgets and approvals, and Claude Control in Android Auto.<br><br><b>1.14.4</b> · 2026-12-25 · 25.6 MB<br><a href="https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.4/ClaudeControlAndroid-1.14.4.apk"><img src="docs/images/icons/download.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Download .apk</a> · <a href="apps/claude-control-android/CHANGELOG.json"><img src="docs/images/icons/whats-new.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;What's new</a></td>
+<td valign="middle">Claude Control on your Android phone: your sessions, usage, widgets and approvals, and Claude Control in Android Auto.<br><br><b>1.14.4</b> · 2026-12-25 · 25.6 MB<br><a href="https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.4/ClaudeControlAndroid-1.14.4.apk"><img src="docs/images/icons/download.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Download .apk</a> · <a href="apps/claude-control-android/CHANGELOG.json"><img src="docs/images/icons/whats-new.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;What's new</a> · <a href="https://github.com/neil-bh/claude-control-core"><img src="docs/images/icons/github.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GitHub</a></td>
 </tr>
 <tr>
 <td width="112" align="center" valign="middle"><a href="apps/claude-control-windows/README.md"><img src="apps/claude-control-windows/logo.png" width="96" alt=""></a></td>
 <td width="220" valign="middle"><b><a href="apps/claude-control-windows/README.md">Claude Control for Windows</a></b><br>Windows 10/11 (64-bit)</td>
-<td valign="middle">Claude Control in a window of its own, with your Claude usage in the Windows notification area.<br><br><b>1.7.13</b> · 2026-12-25 · 13.5 MB<br><a href="https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.13/ClaudeControl-1.7.13.exe"><img src="docs/images/icons/download.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Download .exe</a> · <a href="apps/claude-control-windows/CHANGELOG.json"><img src="docs/images/icons/whats-new.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;What's new</a></td>
+<td valign="middle">Claude Control in a window of its own, with your Claude usage in the Windows notification area.<br><br><b>1.7.13</b> · 2026-12-25 · 13.5 MB<br><a href="https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.13/ClaudeControl-1.7.13.exe"><img src="docs/images/icons/download.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Download .exe</a> · <a href="apps/claude-control-windows/CHANGELOG.json"><img src="docs/images/icons/whats-new.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;What's new</a> · <a href="https://github.com/neil-bh/claude-control-core"><img src="docs/images/icons/github.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GitHub</a></td>
 </tr>
 <tr>
 <td width="112" align="center" valign="middle"><a href="apps/family-game-night/README.md"><img src="apps/family-game-night/logo.png" width="96" alt=""></a></td>

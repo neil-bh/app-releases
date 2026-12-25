@@ -5,5 +5,11 @@
  "ext": "exe",
  "asset_name": "ClaudeControl",
  "min_os": "Windows 10",
- "summary": "Claude Control in a window of its own, with your Claude usage in the Windows notification area."
+ "summary": "Claude Control in a window of its own, with your Claude usage in the Windows notification area.",
+ "links": [
+  {
+   "label": "GitHub",
+   "url": "https://github.com/neil-bh/claude-control-core"
+  }
+ ]
 }
