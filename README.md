@@ -44,7 +44,7 @@ This repository is both, for every app listed below, all of them made and mainta
 <tr>
 <td width="112" align="center" valign="middle"><a href="apps/family-game-night/README.md"><img src="apps/family-game-night/logo.png" width="96" alt=""></a></td>
 <td width="220" valign="middle"><b><a href="apps/family-game-night/README.md">Neil's Nonsense</a></b><br>Android (arm64)</td>
-<td valign="middle">A party phrase game for the family: test builds for Android.<br><br><b>517016</b> · 2026-12-26 · 35.7 MB<br><a href="https://github.com/neil-bh/app-releases/releases/download/family-game-night-v517016/FamilyGameNight-517016.apk"><img src="docs/images/icons/download.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Download .apk</a> · <a href="apps/family-game-night/CHANGELOG.json"><img src="docs/images/icons/whats-new.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;What's new</a></td>
+<td valign="middle">A party phrase game for the family: test builds for Android.<br><br><b>517032</b> · 2026-12-26 · 35.7 MB<br><a href="https://github.com/neil-bh/app-releases/releases/download/family-game-night-v517032/FamilyGameNight-517032.apk"><img src="docs/images/icons/download.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Download .apk</a> · <a href="apps/family-game-night/CHANGELOG.json"><img src="docs/images/icons/whats-new.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;What's new</a></td>
 </tr>
 <tr>
 <td width="112" align="center" valign="middle"><a href="apps/rbv-control/README.md"><img src="apps/rbv-control/logo.png" width="96" alt=""></a></td>
