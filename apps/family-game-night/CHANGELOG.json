@@ -2,6 +2,17 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "517016",
+   "date": "2026-12-26",
+   "title": "Fixes and improvements",
+   "notes": [
+    "Open invite links straight in the app on Android",
+    "Pass the host role to another player, and the game carries on when the host leaves",
+    "Better layouts with large text sizes",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "512114",
    "date": "2026-12-22",
    "title": "Fixes and improvements",
