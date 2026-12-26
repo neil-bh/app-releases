@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "518139",
+   "date": "2026-12-26",
+   "title": "Fixes and improvements",
+   "notes": [
+    "Tapping a reminder or the streak countdown now opens the Daily Nonsense.",
+    "Fixes and improvements."
+   ]
+  },
+  {
    "version": "517528",
    "date": "2026-12-26",
    "title": "Fixes and improvements",
