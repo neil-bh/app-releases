@@ -1,6 +1,6 @@
 # Status: app-releases
 
-_Updated 2026-12-24._
+_Updated 2026-12-26._
 
 ## Where it is
 - All 5 self-updating apps are published and match their sources (E1, 23 Dec: each `latest.json` version equals the source project's newest version): Claude Control for Android 1.14.2 (id `claude-control-android`; `cc-companion` is its mirrored legacy feed), Claude Control for Windows 1.7.10, RBV Control 1.6.1, Tunnel Control 1.9.1, Neil's Nonsense (id `family-game-night`, renamed 17 Dec, id/tag/asset unchanged) build 512114.
@@ -10,7 +10,9 @@ _Updated 2026-12-24._
 - `tools/publish` secret-scans every build; one exact public Firebase key is allowed for Neil's Nonsense only (`tools/scan-allow.json`).
 
 ## Next
-1. Template is at 0.65.0 (committed 3 Dec).
+1. Template is at 0.66.6 (committed locally 26 Dec as 9d1aa7f, not pushed).
+1a. Server Auto Sleep added to `docs/projects.json` with its logo (26 Dec, asked by the server-autosleep-overlay session as a relay of Neil's house-style order; gate passes, E3). Committed locally, NOT pushed: the push to the public page waits for Neil's yes.
+1b. `public-repo check ~/projects/app-releases --quiet` (26 Dec): 1 FAIL, 6 WARN, 54 ok. FAIL = default branch not protected (deliberate, see 3). WARNs seen: workflow actions not pinned to a commit SHA (2), README nav has no Sponsor link, no `Quick start` section, no VERSION file. Not acted on yet; settings changes and public pushes need Neil's yes.
 2. Upload `docs/images/social-preview.png` as the repo's social preview (GitHub has no API for it): Settings > General > Social preview.
 3. Branch protection was left off on purpose: `tools/publish` pushes straight to `main`.
 4. When an app's icon changes, refresh its logo with `tools/logo` in the same push as its release, (the banner and social preview in `docs/images/` are generic and need no change).

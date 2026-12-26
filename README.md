@@ -67,6 +67,11 @@ This repository is both, for every app listed below, all of them made and mainta
 <td valign="middle">A free, community-reviewed block list that YouTube apps can share, so a parent's careful "no" helps every family. AGPL-3.0.<br><br><a href="https://github.com/neil-bh/guardiansupportblock"><img src="docs/images/icons/github.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GitHub</a> · <a href="https://guardiansupportblock.onedev-uk.workers.dev/"><img src="docs/images/icons/website.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Website</a></td>
 </tr>
 <tr>
+<td width="112" align="center" valign="middle"><img src="docs/images/projects/server-autosleep-core.png" width="96" alt=""></td>
+<td width="220" valign="middle"><b>Server Auto Sleep</b><br>Linux service</td>
+<td valign="middle">Suspends an idle Linux server, powers it off if it stays idle, and wakes it on LAN. Installs log-only, with add-ons for Jellyfin, Home Assistant, Uptime Kuma and Claude Code. MIT.<br><br><a href="https://github.com/neil-bh/server-autosleep-core"><img src="docs/images/icons/github.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GitHub</a></td>
+</tr>
+<tr>
 <td width="112" align="center" valign="middle"><img src="docs/images/projects/jamf-smart-group-renamer.png" width="96" alt=""></td>
 <td width="220" valign="middle"><b>Jamf Smart Group Renamer</b><br>Python 3 script for Jamf Pro</td>
 <td valign="middle">Renames a Jamf Pro smart computer group and repairs everything that referenced it, without leaving any group without its criteria. MIT.<br><br><a href="https://github.com/neil-bh/jamf-smart-group-renamer"><img src="docs/images/icons/github.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GitHub</a></td>
