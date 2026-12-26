@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "517528",
+   "date": "2026-12-26",
+   "title": "Fixes and improvements",
+   "notes": [
+    "Teams can now be different sizes, so nobody has to sit out.",
+    "Fixes and improvements."
+   ]
+  },
+  {
    "version": "517032",
    "date": "2026-12-26",
    "title": "Fixes and improvements",
