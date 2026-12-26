@@ -34,6 +34,19 @@
   ]
  },
  {
+  "id": "server-autosleep-core",
+  "name": "Server Auto Sleep",
+  "kind": "Linux service",
+  "logo": "docs/images/projects/server-autosleep-core.png",
+  "summary": "Suspends an idle Linux server, powers it off if it stays idle, and wakes it on LAN. Installs log-only, with add-ons for Jellyfin, Home Assistant, Uptime Kuma and Claude Code. MIT.",
+  "links": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/neil-bh/server-autosleep-core"
+   }
+  ]
+ },
+ {
   "id": "jamf-smart-group-renamer",
   "name": "Jamf Smart Group Renamer",
   "kind": "Python 3 script for Jamf Pro",
