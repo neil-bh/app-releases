@@ -15,7 +15,7 @@ up a first install.**
 [Honest limits](#honest-limits) &nbsp;|&nbsp;
 [Publishing](#publishing) &nbsp;|&nbsp;
 [Contribute](#contributing-and-community) &nbsp;|&nbsp;
-[Sponsor](https://github.com/sponsors/neil-bh)
+[Sponsor](https://buymeacoffee.com/one.development)
 
 </div>
 
