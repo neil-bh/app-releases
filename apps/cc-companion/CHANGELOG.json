@@ -2,9 +2,17 @@
  "app": "cc-companion",
  "entries": [
   {
+   "version": "1.14.5",
+   "date": "2026-12-27",
+   "title": "Maintenance update",
+   "notes": [
+    "The parts the app is built from are brought up to date. Nothing looks or works differently: if you notice a change on the phone or in the car, that is a fault worth reporting."
+   ]
+  },
+  {
    "version": "1.14.4",
    "date": "2026-12-25",
-   "title": "Wake your Dell",
+   "title": "Wake your server",
    "notes": [
     "When Claude Control cannot be reached, the app now offers a Wake button. It sends the wake signal over your home Wi-Fi, and through Home Assistant when you are away if that is set up. Connect once at home first so the app learns how to wake it."
    ]
@@ -38,9 +46,9 @@
    "date": "2026-12-03",
    "title": "Tailscale built in",
    "notes": [
-    "The app can now reach the Dell on its own, without the Tailscale app. Touch and hold the app icon, choose Connection, switch on Built-in Tailscale and sign in once.",
+    "The app can now reach the server on its own, without the Tailscale app. Touch and hold the app icon, choose Connection, switch on Built-in Tailscale and sign in once.",
     "It is off until you switch it on, so nothing changes by itself. The app appears in your Tailscale admin console as its own device, claude-control-phone.",
-    "When the Dell cannot be reached, the error page offers to switch it on."
+    "When the server cannot be reached, the error page offers to switch it on."
    ]
   },
   {
@@ -65,7 +73,7 @@
    "date": "2026-11-24",
    "title": "A shorter address",
    "notes": [
-    "A new install now opens Claude Control at cc.promotioncity.co.uk. If you already set an address, nothing changes."
+    "A new install now opens Claude Control at cc.example.com. If you already set an address, nothing changes."
    ]
   },
   {
@@ -146,7 +154,7 @@
     "Quick reply: one tap into the session that needs you, or the busiest one if nobody is waiting.",
     "Live feed: the last three things that happened, in plain words with the time. It never shows what was said.",
     "Usage strip: both usage rings in one thin bar, with each reset time and a countdown.",
-    "Dell: whether the Dell is held awake or sitting idle, how many sessions are busy, and whether your phone can reach Claude Control.",
+    "server: whether the server is held awake or sitting idle, how many sessions are busy, and whether your phone can reach Claude Control.",
     "They follow your light or dark theme, take your wallpaper's colour on Android 12 and later, and refresh together with the usage widgets, so they use no extra battery. Add them from the home screen: touch and hold, Widgets, Claude Control."
    ]
   },
@@ -205,7 +213,7 @@
     "The Device settings screen no longer holds its own copy of your options. Alerts, usage, the agents chip, buzz, voice, reading speed, the car and the microphone and notification permissions are now in Settings inside Claude Control, next to the Theme, Text size and Voice options, in one tidy list.",
     "The app's own address, sign-in and sign-out are in that Settings page too, under Connection. Changing the address or signing out always asks you in a window the page cannot press for you.",
     "Voice, reading speed and 'send straight after dictating' are now one setting each: change it in Settings and the car uses it too.",
-    "The old screen stays only as a short fallback for when Claude Control cannot be reached or the app is not linked yet: link to the Dell, sign in, check for updates, and a button that opens Settings.",
+    "The old screen stays only as a short fallback for when Claude Control cannot be reached or the app is not linked yet: link to the server, sign in, check for updates, and a button that opens Settings.",
     "The launcher icon's Settings shortcut and the gear now open Settings inside Claude Control."
    ]
   },
@@ -241,7 +249,7 @@
    "date": "2026-11-20",
    "title": "Safer sign-in",
    "notes": [
-    "The app now forgets this phone's sign-in only when the board says the sign-in was revoked. A hiccup on the Dell no longer signs the phone out: you see Can't confirm you right now, try again, and stay signed in.",
+    "The app now forgets this phone's sign-in only when the board says the sign-in was revoked. A hiccup on the server no longer signs the phone out: you see Can't confirm you right now, try again, and stay signed in.",
     "The sign-in token is never sent to another address if the board redirects a request, and downloads no longer carry it as a header.",
     "With sign-in switched off on the board, nothing changes."
    ]
@@ -251,7 +259,7 @@
    "date": "2026-11-20",
    "title": "Sign in this phone",
    "notes": [
-    "Claude Control can now ask this phone to sign in. When the board is set to require sign-in, the app shows a Sign in this phone screen with a short code; approve it from a signed-in device or on the Dell and the phone remembers it.",
+    "Claude Control can now ask this phone to sign in. When the board is set to require sign-in, the app shows a Sign in this phone screen with a short code; approve it from a signed-in device or on the server and the phone remembers it.",
     "The sign-in token is kept encrypted with a key held in the phone's secure hardware store, is never shown and never written to the log.",
     "Settings has a new Sign-in section: whether this phone is signed in, its name, and a button to sign out.",
     "The car's Ask and replies carry the sign-in too. If the phone is not signed in the car says so in one calm line, and if a code is needed the phone shows a Confirm it's you notice to type the 6-digit code (the car never asks for one).",
@@ -289,7 +297,7 @@
    "date": "2026-11-19",
    "title": "Device settings",
    "notes": [
-    "This screen is now called Device settings: it holds what belongs to this phone (the link to the Dell, alerts, the car, updates). The board's menu has a matching Device settings page for text size, haptics and alerts, and reaches this screen from its App options row.",
+    "This screen is now called Device settings: it holds what belongs to this phone (the link to the server, alerts, the car, updates). The board's menu has a matching Device settings page for text size, haptics and alerts, and reaches this screen from its App options row.",
     "The small settings button on the Claude Control for Android app page in the board is gone; Device settings in the board's menu replaces it."
    ]
   },
@@ -400,9 +408,9 @@
   {
    "version": "1.2.1",
    "date": "2026-11-19",
-   "title": "Family Game Night is no longer listed here",
+   "title": "A smaller Apps list",
    "notes": [
-    "The Apps screen no longer lists Family Game Night; it now shows Claude Control and the Windows apps only."
+    "The Apps screen now shows Claude Control and Claude Control for Windows only."
    ]
   },
   {
@@ -414,12 +422,12 @@
     "A session is now one glanceable pane: its state in words and colour, one line, a two-sentence summary of its last reply, and a big green Approve.",
     "New in the car: Ask Claude Control. Say what you want (for example an ETA, or to commit a project) and get one short answer; it tells you plainly if your board cannot do that yet.",
     "Offline in the car now keeps the last known list and says so on its first row.",
-    "A new Apps screen lists the Claude Control family from app-releases: Claude Control and Family Game Night install here; Windows-only apps say N/A.",
+    "A new Apps screen lists the Claude Control family from the update feed: Claude Control installs here; Windows-only apps say N/A.",
     "A small 'N agents working' chip over the board, with a buzz when agents finish or one needs you.",
     "Loading and offline screens with motion; the offline page retries by itself when the network returns; pull down from the top to reload.",
     "Settings regrouped into Board, Alerts and usage, Android Auto, Widgets and Advanced, with a first-run 'Get started' card.",
     "A session that needs you now also appears on the car screen as an alert that opens its pane.",
-    "Updates are found whichever name the Android app is published under in app-releases."
+    "Updates are found whichever name the Android app is published under in the update feed."
    ]
   },
   {
@@ -449,7 +457,7 @@
    "title": "Updates from GitHub, installed by the app",
    "notes": [
     "Get the update now downloads the new build itself, checks its size and SHA-256, and hands it to Android to install.",
-    "Updates come from app-releases on GitHub, so they arrive wherever the phone is; the board on the Dell is used when GitHub cannot be reached.",
+    "Updates come from the update feed on GitHub, so they arrive wherever the phone is; the board on the server is used when GitHub cannot be reached.",
     "The first time, Android asks you to allow CC Companion to install apps."
    ]
   },

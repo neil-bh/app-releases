@@ -1,12 +1,12 @@
 {
  "app": "claude-control-android",
- "version": "1.14.4",
- "tag": "claude-control-android-v1.14.4",
- "asset": "ClaudeControlAndroid-1.14.4.apk",
- "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.4/ClaudeControlAndroid-1.14.4.apk",
- "sha256": "c516d32b076ae79c2a284566cd8e3e9410f00722a2148b69074a6f34e8033fc5",
- "size": 26796794,
- "date": "2026-12-25",
- "notes_title": "Wake your Dell",
+ "version": "1.14.5",
+ "tag": "claude-control-android-v1.14.5",
+ "asset": "ClaudeControlAndroid-1.14.5.apk",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.5/ClaudeControlAndroid-1.14.5.apk",
+ "sha256": "a2dd3b5c65a8204a65c3cb0c645789cf69bc1c73813f198b985e19e0d34edf4b",
+ "size": 27000740,
+ "date": "2026-12-27",
+ "notes_title": "Maintenance update",
  "min_os": "Android 10"
 }
