@@ -2,6 +2,15 @@
  "app": "rbv-control",
  "entries": [
   {
+   "version": "1.6.2",
+   "date": "2026-12-27",
+   "title": "Tabs: no false error after a tab closes",
+   "notes": [
+    "Opening Tabs after a page was closed no longer leaves \"The console stream stopped: websocket upgrade refused\" at the bottom of the window. It was harmless: the app was looking at the closed tab for a moment.",
+    "If the tab you are watching is closed, the console moves to a tab that is open. A real fault is still shown."
+   ]
+  },
+  {
    "version": "1.6.1",
    "date": "2026-12-23",
    "title": "New app icon",
