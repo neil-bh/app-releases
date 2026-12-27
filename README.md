@@ -14,7 +14,8 @@ up a first install.**
 [How it works](#how-it-works) &nbsp;|&nbsp;
 [Honest limits](#honest-limits) &nbsp;|&nbsp;
 [Publishing](#publishing) &nbsp;|&nbsp;
-[Contribute](#contributing-and-community)
+[Contribute](#contributing-and-community) &nbsp;|&nbsp;
+[Sponsor](https://github.com/sponsors/neil-bh)
 
 </div>
 
