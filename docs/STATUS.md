@@ -1,6 +1,6 @@
 # Status: app-releases
 
-_Updated 2026-12-26._
+_Updated 2026-12-27._
 
 ## Where it is
 - All 5 self-updating apps are published and match their sources (E1, 23 Dec: each `latest.json` version equals the source project's newest version): Claude Control for Android 1.14.2 (id `claude-control-android`; `cc-companion` is its mirrored legacy feed), Claude Control for Windows 1.7.10, RBV Control 1.6.1, Tunnel Control 1.9.1, Neil's Nonsense (id `family-game-night`, renamed 17 Dec, id/tag/asset unchanged) build 512114.
@@ -12,9 +12,9 @@ _Updated 2026-12-26._
 ## Next
 1. Template is at 0.66.6 (pushed 26 Dec).
 1a. Server Auto Sleep added to `docs/projects.json` with its logo (26 Dec, asked by the server-autosleep-overlay session as a relay of Neil's house-style order; gate passes, E3). Pushed 26 Dec on Neil's yes; row seen on the live page (E4).
-1b. `public-repo check ~/projects/app-releases --quiet` (26 Dec): 1 FAIL, 6 WARN, 54 ok. FAIL = default branch not protected (deliberate, see 3). WARNs seen: workflow actions not pinned to a commit SHA (2), README nav has no Sponsor link, no `Quick start` section, no VERSION file. Not acted on yet; settings changes and public pushes need Neil's yes.
+1b. `public-repo check ~/projects/app-releases --quiet` (27 Dec, before the pin): 0 FAIL, 8 WARN, 56 ok. Done 27 Dec: actions pinned to a SHA. Recorded as exceptions in `docs/DECISIONS.md`: no Quick start, no VERSION, no root CHANGELOG.md. Still open, all Neil's call: a Sponsor link at the end of the README nav row; session files tracked in this public repo (`CLAUDE.md`, `.baseline`, `.claude/`, `docs/STATUS.md`, `docs/DECISIONS.md`, `docs/learnings.md`; house style keeps them local-only, removing them is a public commit); README is 151 lines against about 130; no real screenshot.
 2. Upload `docs/images/social-preview.png` as the repo's social preview (GitHub has no API for it): Settings > General > Social preview.
-3. Branch protection was left off on purpose: `tools/publish` pushes straight to `main`.
+3. Branch protection is on for `main` (required check `check`, admins not enforced), so `tools/publish` still pushes straight to `main`; see `docs/DECISIONS.md` 27 Dec.
 4. When an app's icon changes, refresh its logo with `tools/logo` in the same push as its release, (the banner and social preview in `docs/images/` are generic and need no change).
 
 ## Waiting on others
