@@ -2,6 +2,20 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "519029",
+   "date": "2026-12-27",
+   "title": "Fixes and improvements",
+   "notes": [
+    "New lobby for online games: three simple steps for the host and a calm screen for players",
+    "Teams are now made for you, so Start no longer gets stuck",
+    "Choose Light, Dark or match your device in Settings",
+    "Same-room games play music on the host's phone only",
+    "Protection against pressing Correct twice",
+    "Christmas is now called Seasonal",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "518349",
    "date": "2026-12-26",
    "title": "Fixes and improvements",
