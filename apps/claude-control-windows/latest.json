@@ -1,12 +1,12 @@
 {
  "app": "claude-control-windows",
- "version": "1.7.13",
- "tag": "claude-control-windows-v1.7.13",
- "asset": "ClaudeControl-1.7.13.exe",
- "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.13/ClaudeControl-1.7.13.exe",
- "sha256": "976242f0649a03b44df02349937cbed6f79be73df1c2f8bbb7ee1802e785209d",
- "size": 14196736,
- "date": "2026-12-25",
- "notes_title": "A shorter tray menu",
+ "version": "1.7.14",
+ "tag": "claude-control-windows-v1.7.14",
+ "asset": "ClaudeControl-1.7.14.exe",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.14/ClaudeControl-1.7.14.exe",
+ "sha256": "4bc92c3ab9a041010fcf8afbe437267c5d8e2b737f9ad51377950dd06da873e9",
+ "size": 14327296,
+ "date": "2026-12-27",
+ "notes_title": "Maintenance update",
  "min_os": "Windows 10"
 }

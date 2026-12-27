@@ -2,6 +2,14 @@
  "app": "claude-control-windows",
  "entries": [
   {
+   "version": "1.7.14",
+   "date": "2026-12-27",
+   "title": "Maintenance update",
+   "notes": [
+    "The parts the app is built from are brought up to date (the window toolkit, Wails, moves to 3.2.0). Nothing looks or works differently."
+   ]
+  },
+  {
    "version": "1.7.13",
    "date": "2026-12-25",
    "title": "A shorter tray menu",
@@ -12,7 +20,7 @@
   {
    "version": "1.7.12",
    "date": "2026-12-25",
-   "title": "Wake your Dell",
+   "title": "Wake your server",
    "notes": [
     "When Claude Control cannot be reached, the launcher page and the tray menu now offer Wake. It sends the wake signal over your home network, and through Home Assistant when you are away if that is set up. Connect once at home first so the app learns how to wake it."
    ]
@@ -78,7 +86,7 @@
    "date": "2026-11-24",
    "title": "A shorter address",
    "notes": [
-    "A new install now opens Claude Control at cc.promotioncity.co.uk. If you already set an address, nothing changes."
+    "A new install now opens Claude Control at cc.example.com. If you already set an address, nothing changes."
    ]
   },
   {
@@ -138,7 +146,7 @@
    "date": "2026-11-20",
    "title": "Safer sign-in",
    "notes": [
-    "The app now forgets this PC's sign-in only when Claude Control says it was revoked. A hiccup on the Dell no longer signs the PC out: you see a calm Can't confirm you right now, try again, and stay signed in.",
+    "The app now forgets this PC's sign-in only when Claude Control says it was revoked. A hiccup on the server no longer signs the PC out: you see a calm Can't confirm you right now, try again, and stay signed in.",
     "The sign-in is never sent to a different address if Claude Control redirects a request.",
     "Nothing changes while Claude Control's sign-in is off."
    ]
@@ -148,7 +156,7 @@
    "date": "2026-11-20",
    "title": "Signs in to Claude Control",
    "notes": [
-    "When Claude Control asks this PC to sign in, a small window opens. The first time it asks for the code from the Dell; after that it shows a short code to approve from a device that is already signed in.",
+    "When Claude Control asks this PC to sign in, a small window opens. The first time it asks for the code from the server; after that it shows a short code to approve from a device that is already signed in.",
     "The sign-in is kept safely for your Windows account only, and the tray menu shows when you are signed in, with Sign out.",
     "Things that need your authenticator code, like updating the app, now ask for the 6-digit code.",
     "Nothing changes while Claude Control's sign-in is off."
@@ -208,8 +216,8 @@
    "date": "2026-11-18",
    "title": "Tells the board which apps are running",
    "notes": [
-    "Claude Control now shows Tunnel Control as Running while it is open on this PC. Its SSH forwards leave nothing on the Dell to see, so this app tells the board instead.",
-    "RBV Control shows as running even when its tunnel to the Dell is down, and says so.",
+    "Claude Control now shows Tunnel Control as Running while it is open on this PC. Its SSH forwards leave nothing on the server to see, so this app tells the board instead.",
+    "RBV Control shows as running even when its tunnel to the server is down, and says so.",
     "The PC is checked every 2 minutes. While an app is open it is reported again every 5 minutes, so after the PC sleeps it stops showing as running within about 12 minutes."
    ]
   },
@@ -218,9 +226,9 @@
    "date": "2026-11-18",
    "title": "Updates from GitHub; tray numbers stay coloured",
    "notes": [
-    "Updates now come from app-releases on GitHub, so they arrive wherever the PC is, not only on the tailnet.",
+    "Updates now come from the release feed on GitHub, so they arrive wherever the PC is, not only on your own network.",
     "Each download's size and SHA-256 are checked before it replaces the app, as before.",
-    "When GitHub cannot be reached, it updates from the board on the Dell instead.",
+    "When GitHub cannot be reached, it updates from the board on the server instead.",
     "The tray numbers keep their colour when no Claude session has run for a while, or the board is out of reach; they used to turn grey. The tooltip says how old the figure is, and a limit whose reset time has passed shows 0%."
    ]
   },
