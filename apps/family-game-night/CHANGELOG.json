@@ -2,6 +2,19 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "519956",
+   "date": "2026-12-28",
+   "title": "Fixes and improvements",
+   "notes": [
+    "A whole new look",
+    "Neil's Nonsense has been redrawn from top to bottom: bolder cards, chunkier buttons, a bigger timer and a brand new character, Mumble, who cheers you on.",
+    "A new Dark look, and a neon one of its own for Mature 18+ games",
+    "New results, scores and a seasonal December scene",
+    "Tidier Settings, with a note from the developer",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "519859",
    "date": "2026-12-28",
    "title": "Fixes and improvements",
