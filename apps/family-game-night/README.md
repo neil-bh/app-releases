@@ -17,9 +17,7 @@ A party phrase game for the family: test builds for Android.
 
 **Watch the trailer:**
 
-[![Neil's Nonsense: watch the trailer on YouTube](https://img.youtube.com/vi/XjBASTuMDKQ/hqdefault.jpg)](https://youtu.be/XjBASTuMDKQ)
-
-Also as a [short (portrait) video](https://youtube.com/shorts/S9iaM1R0KfM).
+[![Neil's Nonsense: play the trailer on YouTube](trailer.jpg)](https://youtu.be/XjBASTuMDKQ)
 
 **Install:** on an Android phone, download the `.apk` from the latest release and open it.
 
