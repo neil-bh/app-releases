@@ -4,7 +4,7 @@
   "name": "GuardianTube",
   "kind": "Smart TV apps and website",
   "logo": "docs/images/projects/guardiantube.png",
-  "summary": "Parental controls for YouTube: block the channels, videos and words you choose, with a profile for each child. GPL-3.0.",
+  "summary": "Parental controls for YouTube: block the channels, videos and words you choose, with a profile for each child. For Samsung TVs from 2021. A separate version for 2017 to 2020 TVs is Untested: testers welcome. GPL-3.0.",
   "links": [
    {
     "label": "GitHub",
@@ -13,6 +13,10 @@
    {
     "label": "Website",
     "url": "https://guardiantube.onedev-uk.workers.dev/"
+   },
+   {
+    "label": "Report a test",
+    "url": "https://github.com/neil-bh/guardiantube/issues/new?template=device_support.yml"
    }
   ]
  },

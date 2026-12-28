@@ -60,7 +60,7 @@ This repository is both, for every app listed below, all of them made and mainta
 <tr>
 <td width="112" align="center" valign="middle"><img src="docs/images/projects/guardiantube.png" width="96" alt=""></td>
 <td width="220" valign="middle"><b>GuardianTube</b><br>Smart TV apps and website</td>
-<td valign="middle">Parental controls for YouTube: block the channels, videos and words you choose, with a profile for each child. GPL-3.0.<br><br><a href="https://github.com/neil-bh/guardiantube"><img src="docs/images/icons/github.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GitHub</a> · <a href="https://guardiantube.onedev-uk.workers.dev/"><img src="docs/images/icons/website.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Website</a></td>
+<td valign="middle">Parental controls for YouTube: block the channels, videos and words you choose, with a profile for each child. For Samsung TVs from 2021. A separate version for 2017 to 2020 TVs is Untested: testers welcome. GPL-3.0.<br><br><a href="https://github.com/neil-bh/guardiantube"><img src="docs/images/icons/github.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;GitHub</a> · <a href="https://guardiantube.onedev-uk.workers.dev/"><img src="docs/images/icons/website.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Website</a> · <a href="https://github.com/neil-bh/guardiantube/issues/new?template=device_support.yml">Report a test</a></td>
 </tr>
 <tr>
 <td width="112" align="center" valign="middle"><img src="docs/images/projects/guardiansupportblock.png" width="96" alt=""></td>
