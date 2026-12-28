@@ -15,6 +15,12 @@ A party phrase game for the family: test builds for Android.
 **Latest:** [Neil's Nonsense 519956](https://github.com/neil-bh/app-releases/releases/download/family-game-night-v519956/FamilyGameNight-519956.apk) (2026-12-28, 36.2 MB, SHA-256 `522158f847d1cabcf9936a1f2a36c81681954dbca66544225f6dd2dafb978c96`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=family-game-night&expanded=true)
 <!-- latest:end -->
 
+**Watch the trailer:**
+
+[![Neil's Nonsense: watch the trailer on YouTube](https://img.youtube.com/vi/XjBASTuMDKQ/hqdefault.jpg)](https://youtu.be/XjBASTuMDKQ)
+
+Also as a [short (portrait) video](https://youtube.com/shorts/S9iaM1R0KfM).
+
 **Install:** on an Android phone, download the `.apk` from the latest release and open it.
 
 **Updates:** the game reads `latest.json` here on start and offers *Update now*, after checking the download's size and
