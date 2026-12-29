@@ -2,6 +2,16 @@
  "app": "tunnel-control",
  "entries": [
   {
+   "version": "1.9.2",
+   "date": "2026-12-29",
+   "title": "No more blank Terminal windows",
+   "notes": [
+    "Fixes the blank Terminal windows that piled up while the Dell was asleep or off.",
+    "A tunnel shows as connected only once SSH has really logged in, not three seconds after it starts.",
+    "While the Dell is away, one tunnel checks for it instead of all of them; the others reconnect as soon as it answers."
+   ]
+  },
+  {
    "version": "1.9.1",
    "date": "2026-12-23",
    "title": "Kept in step with the public Tunnel Control",

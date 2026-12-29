@@ -1,12 +1,12 @@
 {
  "app": "tunnel-control",
- "version": "1.9.1",
- "tag": "tunnel-control-v1.9.1",
- "asset": "TunnelControl-1.9.1.exe",
- "url": "https://github.com/neil-bh/app-releases/releases/download/tunnel-control-v1.9.1/TunnelControl-1.9.1.exe",
- "sha256": "39a453d9ffb55cc258db7e2b6c54fffbf3c6e0debec33dd3d4c3170d08e8463d",
- "size": 12574720,
- "date": "2026-12-23",
- "notes_title": "Kept in step with the public Tunnel Control",
+ "version": "1.9.2",
+ "tag": "tunnel-control-v1.9.2",
+ "asset": "TunnelControl-1.9.2.exe",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/tunnel-control-v1.9.2/TunnelControl-1.9.2.exe",
+ "sha256": "4638e0525750197846de225a67642f3e9f109c44657cff92259943c5d7c9aaa3",
+ "size": 12590080,
+ "date": "2026-12-29",
+ "notes_title": "No more blank Terminal windows",
  "min_os": "Windows 10"
 }
