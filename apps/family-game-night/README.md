@@ -16,7 +16,7 @@ A party phrase game for family and friends, on Android, iPhone, iPad and [in the
 | For the app's updater | [latest.json](latest.json) (`https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/family-game-night/latest.json`) |
 
 <!-- latest:start (tools/publish writes this line) -->
-**Latest:** [Neil's Nonsense 519956](https://github.com/neil-bh/app-releases/releases/download/family-game-night-v519956/FamilyGameNight-519956.apk) (2026-12-28, 36.2 MB, SHA-256 `522158f847d1cabcf9936a1f2a36c81681954dbca66544225f6dd2dafb978c96`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=family-game-night&expanded=true)
+**Latest:** [Neil's Nonsense 522232](https://github.com/neil-bh/app-releases/releases/download/family-game-night-v522232/FamilyGameNight-522232.apk) (2026-12-29, 36.2 MB, SHA-256 `d0d1d9c7005b5efd6872758ca8d91fdf25c1f81694ea46ee76a96755b671909e`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=family-game-night&expanded=true)
 <!-- latest:end -->
 
 **Watch the trailer:**

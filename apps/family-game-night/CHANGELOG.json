@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "522232",
+   "date": "2026-12-29",
+   "title": "Fixes and improvements",
+   "notes": [
+    "Invite links open the right game, even if you are on another screen",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "519956",
    "date": "2026-12-28",
    "title": "Fixes and improvements",
