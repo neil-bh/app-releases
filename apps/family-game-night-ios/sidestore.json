@@ -17,6 +17,15 @@
    "category": "games",
    "versions": [
     {
+     "version": "2.4.0",
+     "buildVersion": "522702",
+     "date": "2026-12-29",
+     "localizedDescription": "The game now dresses up for 21 seasons and special days through the year, starting with New Year\nAnnouncements can show a picture\nFixes and improvements",
+     "downloadURL": "https://github.com/neil-bh/app-releases/releases/download/neils-nonsense-ios-v522702/NeilsNonsense-522702.ipa",
+     "size": 33444272,
+     "minOSVersion": "15.0"
+    },
+    {
      "version": "2.3.0",
      "buildVersion": "522375",
      "date": "2026-12-29",

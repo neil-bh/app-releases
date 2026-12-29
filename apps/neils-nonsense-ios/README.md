@@ -14,7 +14,7 @@ A party phrase game for family and friends. This is the iPhone and iPad version,
 | Announcements the app reads | [announcements.json](announcements.json) |
 
 <!-- latest:start (tools/publish writes this line) -->
-**Latest:** [Neil's Nonsense 522375](https://github.com/neil-bh/app-releases/releases/download/neils-nonsense-ios-v522375/NeilsNonsense-522375.ipa) (2026-12-29, 31.8 MB, SHA-256 `5931b0156f842f747a69c1da71e61f115dc49040293863350d963ab6682dcbf1`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=neils-nonsense-ios&expanded=true)
+**Latest:** [Neil's Nonsense 522702](https://github.com/neil-bh/app-releases/releases/download/neils-nonsense-ios-v522702/NeilsNonsense-522702.ipa) (2026-12-29, 31.9 MB, SHA-256 `57386d617277960a37c36e429aa2cd4fc9dbd60d20f38a60a42b613d296836c5`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=neils-nonsense-ios&expanded=true)
 <!-- latest:end -->
 
 The file is unsigned: the tool you install it with signs it with your own Apple Account. Android, Google Play and the
