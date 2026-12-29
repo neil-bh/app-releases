@@ -1,12 +1,12 @@
 {
  "app": "cc-companion",
- "version": "1.14.5",
- "tag": "claude-control-android-v1.14.5",
- "asset": "ClaudeControlAndroid-1.14.5.apk",
- "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.5/ClaudeControlAndroid-1.14.5.apk",
- "sha256": "a2dd3b5c65a8204a65c3cb0c645789cf69bc1c73813f198b985e19e0d34edf4b",
- "size": 27000740,
- "date": "2026-12-27",
- "notes_title": "Maintenance update",
+ "version": "1.14.6",
+ "tag": "claude-control-android-v1.14.6",
+ "asset": "ClaudeControlAndroid-1.14.6.apk",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.14.6/ClaudeControlAndroid-1.14.6.apk",
+ "sha256": "a9215b34f6d86174be53bcf01347c423dd64a030a261faa9de8e90548e19e6ef",
+ "size": 27006300,
+ "date": "2026-12-29",
+ "notes_title": "Send wake signal, and a Server widget",
  "min_os": "Android 10"
 }
