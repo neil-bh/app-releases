@@ -1,12 +1,12 @@
 {
  "app": "claude-control-windows",
- "version": "1.7.14",
- "tag": "claude-control-windows-v1.7.14",
- "asset": "ClaudeControl-1.7.14.exe",
- "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.14/ClaudeControl-1.7.14.exe",
- "sha256": "4bc92c3ab9a041010fcf8afbe437267c5d8e2b737f9ad51377950dd06da873e9",
+ "version": "1.7.15",
+ "tag": "claude-control-windows-v1.7.15",
+ "asset": "ClaudeControl-1.7.15.exe",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.15/ClaudeControl-1.7.15.exe",
+ "sha256": "48d487db59ccf4ba55b9a60a3957e8f09488a5f67e2521fc192d7b15f258360a",
  "size": 14327296,
- "date": "2026-12-27",
- "notes_title": "Maintenance update",
+ "date": "2026-12-29",
+ "notes_title": "Send wake signal",
  "min_os": "Windows 10"
 }

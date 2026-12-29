@@ -12,7 +12,7 @@ Claude Control in a window of its own, with your Claude usage in the Windows not
 | For the app's updater | [latest.json](latest.json) (`https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/claude-control-windows/latest.json`) |
 
 <!-- latest:start (tools/publish writes this line) -->
-**Latest:** [Claude Control for Windows 1.7.14](https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.14/ClaudeControl-1.7.14.exe) (2026-12-27, 13.7 MB, SHA-256 `4bc92c3ab9a041010fcf8afbe437267c5d8e2b737f9ad51377950dd06da873e9`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=claude-control-windows&expanded=true)
+**Latest:** [Claude Control for Windows 1.7.15](https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.15/ClaudeControl-1.7.15.exe) (2026-12-29, 13.7 MB, SHA-256 `48d487db59ccf4ba55b9a60a3957e8f09488a5f67e2521fc192d7b15f258360a`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=claude-control-windows&expanded=true)
 <!-- latest:end -->
 
 **Install:** download the `.exe` from the latest release and run it once: it installs itself for your Windows user
