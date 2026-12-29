@@ -113,10 +113,15 @@ def publish(a):
         raise L.Problem("the record would not pass tools/check: " + "; ".join(errs))
 
     ipa = L.read_ipa(a.file) if app.get("sidestore") else None
-    source = None
-    if ipa:
-        sp = os.path.join(d, "sidestore.json")
-        source = L.sidestore_source(app, latest, newest, ipa, L.read_json(sp) if os.path.exists(sp) else None)
+
+    def source_for(aid):
+        """The SideStore source of feed <aid> as its files are now: read again after the pull, which may bring news."""
+        sp, ap = (os.path.join(L.app_dir(aid), f) for f in ("sidestore.json", "announcements.json"))
+        out = L.sidestore_source(app, latest, newest, ipa, L.read_json(sp) if os.path.exists(sp) else None)
+        if os.path.exists(ap) and L.read_json(ap).get("until", "9999") < L.today():
+            out["news"] = []  # its last day is over
+        return out
+    source = source_for(app["id"]) if ipa else None
 
     # app.json "mirror": older feed ids that installed copies still read; they get the same release under their own id
     mirrors = []
@@ -130,8 +135,7 @@ def publish(a):
         mcl = L.normalise_changelog(cl, mid)
         msource = None
         if source and mapp.get("sidestore"):  # sources added under the old id go on working
-            mp = os.path.join(L.app_dir(mid), "sidestore.json")
-            msource = L.sidestore_source(app, latest, newest, ipa, L.read_json(mp) if os.path.exists(mp) else None)
+            msource = source_for(mid)
         mirrors.append((mid, mlatest, mcl, msource))
     rel = {p: os.path.join(L.ROOT, p) for p in (f"apps/{app['id']}/latest.json", f"apps/{app['id']}/CHANGELOG.json",
                                                  f"apps/{app['id']}/README.md", "README.md")}
@@ -186,7 +190,7 @@ def publish(a):
         new[f"apps/{app['id']}/latest.json"] = latest
         new[f"apps/{app['id']}/CHANGELOG.json"] = cl
         if source:
-            new[f"apps/{app['id']}/sidestore.json"] = source
+            new[f"apps/{app['id']}/sidestore.json"] = source_for(app["id"])
         with open(rel[f"apps/{app['id']}/README.md"], encoding="utf-8") as f:
             new[f"apps/{app['id']}/README.md"] = L.app_readme(f.read(), app, latest)
         if dry:
@@ -200,7 +204,7 @@ def publish(a):
             idx_root = L.ROOT
         for mid, mlatest, mcl, msource in mirrors:
             if msource:
-                new[f"apps/{mid}/sidestore.json"] = msource
+                new[f"apps/{mid}/sidestore.json"] = source_for(mid)
             new[f"apps/{mid}/latest.json"] = mlatest
             new[f"apps/{mid}/CHANGELOG.json"] = mcl
             if not dry:

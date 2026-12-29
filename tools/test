@@ -318,8 +318,32 @@ class Publish(unittest.TestCase):
         self.assertEqual(r.json(f"apps/{both[0]}/announcements.json"), {"id": before + 1, "title": "", "body": ""})
         self.assertEqual(r.json(f"apps/{both[1]}/sidestore.json")["news"], [])
 
+    def test_a_release_keeps_news_pushed_from_another_clone_and_drops_old_news(self):
+        r = self.r
+        app = "neils-nonsense-ios"
+        other = os.path.join(r.tmp, "other")
+        sh("git", "clone", "-q", r.origin, other)
+        path = os.path.join(other, "apps", app, "sidestore.json")
+        with open(path) as f:
+            src = json.load(f)
+        src["news"] = [{"title": "From elsewhere"}]
+        with open(path, "w") as f:
+            json.dump(src, f)
+        sh("git", "commit", "-qam", "news", cwd=other, env=r.env)
+        sh("git", "push", "-q", "origin", "main", cwd=other)
+        p = r.run("publish", app, "999999", self.ipa(), "--changelog", r.changelog("i", ["999999"]))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertEqual(r.json(f"apps/{app}/sidestore.json")["news"], [{"title": "From elsewhere"}])
+        for a in (app, "family-game-night-ios"):
+            with open(os.path.join(r.root, "apps", a, "announcements.json"), "w") as f:
+                json.dump({"id": 1, "title": "a", "body": "b", "until": "2020-01-01"}, f)
+        sh("git", "commit", "-qam", "old", cwd=r.root, env=r.env)
+        p = r.run("publish", app, "1000000", self.ipa(build="1000000"), "--changelog", r.changelog("i", ["1000000"]))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertEqual(r.json(f"apps/{app}/sidestore.json")["news"], [])
+
     def test_announce_refuses_a_message_that_would_not_show(self):
-        for args in (["neils-nonsense-ios", "Hello"], ["neils-nonsense-ios", "x" * 81, "b"],
+        for args in (["neils-nonsense-ios", "Hello"], ["neils-nonsense-ios", "x" * 41, "b"],
                      ["neils-nonsense-ios", "a", "b", "--until", "2020-01-01"], ["neils-nonsense-ios", "a", "b", "--until", "soon"],
                      ["neils-nonsense", "a", "b"], ["family-game-night-ios", "a", "b"]):
             self.assertNotEqual(self.r.run("announce", *args).returncode, 0, args)

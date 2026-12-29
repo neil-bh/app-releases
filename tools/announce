@@ -6,7 +6,8 @@
 
 Writes apps/<app-id>/announcements.json (its id goes up by one; the app shows it as a notification and a card) and
 the same words as a news item in sidestore.json, which SideStore shows as a notification. The app's mirror feeds get
-the same. --until is the last day (UTC) to show it, 14 days from now unless given. --clear withdraws the current one:
+the same. --until is the last day (UTC) to show it, 14 days from now unless given;
+SideStore has no end date, so there it stays until --clear, the next announcement or the next release after that day. --clear withdraws the current one:
 nothing more is shown, but a notification already seen cannot be taken back.
 Announcements go out only when the owner asks for that message: then commit the files it names and push.
 """
@@ -18,7 +19,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import applib as L  # noqa: E402
 
-TITLE_MAX, BODY_MAX = 80, 240  # the app cuts longer ones
+TITLE_MAX, BODY_MAX = 40, 140  # longer ones push the ways to play off a small screen (the app cuts at 80 and 240)
 
 
 def main():
