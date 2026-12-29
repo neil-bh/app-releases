@@ -13,6 +13,7 @@ apps/<app-id>/
   README.md       what it is, how to install and update it; its "Latest" line is written by tools/publish
   CHANGELOG.json  {app: <app-id>, entries: [{version, date, title, notes[]}]}, newest first
   latest.json     what an app reads to update itself (below); present once something is published
+  sidestore.json  an iPhone app's source for SideStore and AltStore (below), written by tools/publish
   ...             any other release document (install guide, screenshots, known issues) may sit beside these
 tools/            publish, check, test (Python standard library)
 docs/RELEASES.md  this file
@@ -32,6 +33,21 @@ moved to the uniform scheme with build numbers as versions, ADR-0020 in its proj
 | `tunnel-control` | Tunnel Control | Windows |
 | `rbv-control` | RBV Control | Windows |
 | `family-game-night` | Neil's Nonsense | Android |
+| `family-game-night-ios` | Neil's Nonsense, in the same table row | iPhone and iPad |
+
+## One app on several systems
+
+An app id has one kind of file, so an iPhone version is its own app id. Its `app.json` has `"listed_with": "<main id>"`: no
+row of its own, its download shows in the main app's row. `"download_label"` is the text of a download link, and
+`"download_links"` (`[{label, url, note?}]`) adds places that are not releases here, such as Google Play.
+
+`"sidestore": {bundle_id, developer, subtitle, description, tint, website}` makes `tools/publish` write `sidestore.json`,
+the source SideStore and AltStore Classic read, with the newest five versions. The version, build, oldest iOS and
+permission texts come from the `.ipa` itself, because those apps refuse a file that differs. `version` here is the build
+number (`CFBundleVersion`). Never add a `marketplaceID`: SideStore then refuses the source.
+
+`apps/family-game-night-ios/announcements.json` is written by hand, only when the owner sends an announcement:
+`{"id", "title", "body", "until"?}`. The iPhone app shows a message whose `id` is higher than the last one it saw.
 
 ## Renamed apps: `mirror` and `superseded_by`
 

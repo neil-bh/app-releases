@@ -14,7 +14,8 @@ Then, in this order (so latest.json never names an asset that is not there):
   1. gh release create <tag> with the file named <asset> (app.json templates; default <id>-v<version> and
      <asset_name>-<version>.<ext>), not marked as the repo's Latest (the repo is shared by several apps),
   2. reads the release back and checks the asset's name and size,
-  3. writes apps/<id>/latest.json, CHANGELOG.json, the README's Latest line and the root README's index,
+  3. writes apps/<id>/latest.json, CHANGELOG.json, the README's Latest line and the root README's index (and, for an
+     iPhone app with "sidestore" in its app.json, sidestore.json from what the .ipa says about itself),
   4. commits those paths (by name) and pushes to main.
 --dry-run does every check and prints the commands and the files it would write; it creates no release, writes
 nothing in the repo, commits nothing and pushes nothing. APP_RELEASES_REPO overrides the GitHub repo (tests).
@@ -111,6 +112,12 @@ def publish(a):
     if errs:
         raise L.Problem("the record would not pass tools/check: " + "; ".join(errs))
 
+    ipa = L.read_ipa(a.file) if app.get("sidestore") else None
+    source = None
+    if ipa:
+        sp = os.path.join(d, "sidestore.json")
+        source = L.sidestore_source(app, latest, newest, ipa, L.read_json(sp) if os.path.exists(sp) else None)
+
     # app.json "mirror": older feed ids that installed copies still read; they get the same release under their own id
     mirrors = []
     for mid in app.get("mirror", []):
@@ -124,6 +131,8 @@ def publish(a):
         mirrors.append((mid, mlatest, mcl))
     rel = {p: os.path.join(L.ROOT, p) for p in (f"apps/{app['id']}/latest.json", f"apps/{app['id']}/CHANGELOG.json",
                                                  f"apps/{app['id']}/README.md", "README.md")}
+    if source:
+        rel[f"apps/{app['id']}/sidestore.json"] = os.path.join(L.ROOT, f"apps/{app['id']}/sidestore.json")
     for mid, _l, _c in mirrors:
         for f in ("latest.json", "CHANGELOG.json"):
             rel[f"apps/{mid}/{f}"] = os.path.join(L.ROOT, f"apps/{mid}/{f}")
@@ -172,6 +181,8 @@ def publish(a):
         new = {}
         new[f"apps/{app['id']}/latest.json"] = latest
         new[f"apps/{app['id']}/CHANGELOG.json"] = cl
+        if source:
+            new[f"apps/{app['id']}/sidestore.json"] = source
         with open(rel[f"apps/{app['id']}/README.md"], encoding="utf-8") as f:
             new[f"apps/{app['id']}/README.md"] = L.app_readme(f.read(), app, latest)
         if dry:

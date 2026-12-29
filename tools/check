@@ -44,6 +44,14 @@ def check_one(app_id, root=L.ROOT):
             errs += [f"latest.json: {e}" for e in L.check_latest(L.read_json(lp), app, cl if isinstance(cl, dict) else None)]
         except ValueError as e:
             errs.append(f"latest.json is not JSON: {e}")
+    if app.get("listed_with") and app["listed_with"] not in L.app_ids(root):
+        errs.append(f"app.json: listed_with names an unknown app {app['listed_with']!r}")
+    if app.get("sidestore") and os.path.exists(lp):
+        try:
+            errs += [f"sidestore.json: {e}" for e in
+                     L.check_sidestore(L.read_json(os.path.join(d, "sidestore.json")), app, L.read_json(lp))]
+        except (OSError, ValueError) as e:
+            errs.append(f"sidestore.json cannot be read: {e}")
     for dp, _dn, fn in os.walk(d):
         for f in fn:
             if f.lower().endswith(BINARY_EXT):

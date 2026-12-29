@@ -254,6 +254,54 @@ class Publish(unittest.TestCase):
         self.assertNotEqual(p.returncode, 0)
         self.assertIn("publish rbv-control instead", p.stderr)
 
+    def ipa(self, name="i.ipa", bundle="app.onedevelopment.neilsnonsense", build="999999"):
+        import io
+        import plistlib
+        import zipfile
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("Payload/Runner.app/Info.plist", plistlib.dumps({
+                "CFBundleIdentifier": bundle, "CFBundleShortVersionString": "2.1.0", "CFBundleVersion": build,
+                "MinimumOSVersion": "15.0", "NSMicrophoneUsageDescription": "Mic."}))
+        return self.r.file(name, buf.getvalue())
+
+    def test_iphone_app_shares_a_row_and_gets_a_sidestore_source(self):
+        r = self.r
+        with open(os.path.join(r.root, "README.md")) as f:
+            t = f.read()
+        self.assertIn("Download for iOS/iPadOS (.ipa): coming soon", t)
+        self.assertNotIn('<b><a href="apps/family-game-night-ios/', t)
+        p = r.run("publish", "family-game-night-ios", "999999", self.ipa(), "--changelog", r.changelog("i", ["999999"]))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        with open(os.path.join(r.root, "README.md")) as f:
+            t = f.read()
+        at = [t.index(x) for x in ("Download for Android (.apk)</a>", "Download via Google Play</a>",
+                                   "Download for iOS/iPadOS (.ipa)</a>")]
+        self.assertEqual(at, sorted(at))
+        self.assertNotIn('<b><a href="apps/family-game-night-ios/', t)
+        l, s = r.json("apps/family-game-night-ios/latest.json"), r.json("apps/family-game-night-ios/sidestore.json")
+        app = s["apps"][0]
+        self.assertNotIn("marketplaceID", app)
+        self.assertEqual(app["appPermissions"], {"entitlements": [], "privacy": {"NSMicrophoneUsageDescription": "Mic."}})
+        v = app["versions"][0]
+        self.assertEqual((v["version"], v["buildVersion"], v["downloadURL"], v["size"], v["minOSVersion"]),
+                         ("2.1.0", "999999", l["url"], l["size"], "15.0"))
+        self.assertEqual(r.run("check").returncode, 0)
+        # the next version goes first and the last one stays
+        p = r.run("publish", "family-game-night-ios", "1000000", self.ipa(build="1000000"),
+                  "--changelog", r.changelog("i", ["1000000", "999999"]))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        got = [v["buildVersion"] for v in r.json("apps/family-game-night-ios/sidestore.json")["apps"][0]["versions"]]
+        self.assertEqual(got, ["1000000", "999999"])
+
+    def test_refuses_an_ipa_that_is_another_app_or_build(self):
+        r = self.r
+        for kw, said in (({"bundle": "com.example.other"}, "not app.onedevelopment.neilsnonsense"), ({"build": "5"}, "is build 5")):
+            p = r.run("publish", "family-game-night-ios", "999999", self.ipa(**kw), "--changelog", r.changelog("i", ["999999"]))
+            self.assertNotEqual(p.returncode, 0)
+            self.assertIn(said, p.stderr)
+        self.assertEqual(r.calls(), [])
+
     def test_wrong_kind_of_file(self):
         r = self.r
         p = r.run("publish", "claude-control-android", "9.0.0", r.file("c.exe", EXE), "--changelog", r.changelog("c", ["9.0.0"]), "--dry-run")

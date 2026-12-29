@@ -5,6 +5,7 @@ Every app lives in apps/<id>/:
   README.md       what it is and how to install it; its "Latest" line is written by tools/publish
   CHANGELOG.json  {app: <id>, entries: [{version, date, title, notes[]}]}, newest first
   latest.json     {app, version, tag, asset, url, sha256, size, date, notes_title, min_os?} once something is published
+  sidestore.json  an iPhone app's SideStore/AltStore source (app.json "sidestore"), written by tools/publish
 The binaries themselves are GitHub Release assets, never committed.
 """
 import datetime
@@ -12,6 +13,7 @@ import hashlib
 import json
 import html
 import os
+import plistlib
 import re
 import shutil
 import subprocess
@@ -32,6 +34,8 @@ LATEST_KEYS = ("app", "version", "tag", "asset", "url", "sha256", "size", "date"
 INDEX_START, INDEX_END = "<!-- index:start (tools/publish writes this table) -->", "<!-- index:end -->"
 LATEST_START, LATEST_END = "<!-- latest:start (tools/publish writes this line) -->", "<!-- latest:end -->"
 MAX_SIZE = 500 * 1048576
+SIDESTORE_KEYS = ("bundle_id", "developer", "subtitle", "description", "tint", "website")
+SIDESTORE_KEPT = 5  # versions kept in a source, so a player can go back
 
 
 class Problem(Exception):
@@ -110,6 +114,18 @@ def check_app(a, app_id):
     if not isinstance(m, list) or not all(isinstance(x, str) and ID_RE.fullmatch(x) and x != app_id for x in m):
         errs.append("mirror must be a list of other app ids")
     errs += check_links(a.get("links", []), "links")
+    errs += check_links(a.get("download_links", []), "download_links")
+    for k in ("download_label", "listed_with"):
+        if k in a and (not isinstance(a[k], str) or not a[k].strip()):
+            errs.append(f"{k} must be a non-empty string")
+    if a.get("listed_with") == app_id:
+        errs.append("listed_with must be another app's id")
+    if "sidestore" in a:
+        s = a["sidestore"]
+        if a.get("ext") != "ipa":
+            errs.append("sidestore is for .ipa apps only")
+        if not isinstance(s, dict) or not all(isinstance(s.get(k), str) and s[k].strip() for k in SIDESTORE_KEYS):
+            errs.append("sidestore needs " + ", ".join(SIDESTORE_KEYS))
     if "superseded_by" in a and (not isinstance(a["superseded_by"], str) or not ID_RE.fullmatch(a["superseded_by"])):
         errs.append("superseded_by must be an app id")
     return errs
@@ -224,6 +240,60 @@ def check_latest(l, a, changelog=None, repo=REPO):
     return errs
 
 
+# ------------------------------------------------------------------------------------------------ SideStore source
+def read_ipa(path):
+    """What a source must say about an .ipa, from its own Info.plist: SideStore refuses a file that differs."""
+    try:
+        with zipfile.ZipFile(path) as z:
+            names = [n for n in z.namelist() if re.fullmatch(r"Payload/[^/]+\.app/Info\.plist", n)]
+            if len(names) != 1:
+                raise Problem(f"{path} does not hold exactly one app")
+            info = plistlib.loads(z.read(names[0]))
+        return {"bundle_id": info["CFBundleIdentifier"], "version": info["CFBundleShortVersionString"],
+                "build": info["CFBundleVersion"], "min_os": info.get("MinimumOSVersion"),
+                "privacy": {k: v for k, v in sorted(info.items()) if k.endswith("UsageDescription")}}
+    except (zipfile.BadZipFile, OSError, KeyError, plistlib.InvalidFileException) as e:
+        raise Problem(f"cannot read the app inside {path}: {e!r}")
+
+
+def sidestore_source(a, latest, entry, ipa, old=None, repo=REPO):
+    """The source SideStore and AltStore read (https://faq.altstore.io/developers/make-a-source), with this version
+    first. No marketplaceID: that is for Apple-notarised apps, and SideStore refuses a source that has one."""
+    s = a["sidestore"]
+    if ipa["bundle_id"] != s["bundle_id"]:
+        raise Problem(f"the .ipa is {ipa['bundle_id']}, not {s['bundle_id']}")
+    if ipa["build"] != latest["version"]:
+        raise Problem(f"the .ipa is build {ipa['build']}, not {latest['version']}")
+    new = {"version": ipa["version"], "buildVersion": ipa["build"], "date": latest["date"],
+           "localizedDescription": "\n".join(entry["notes"]) or entry["title"],
+           "downloadURL": latest["url"], "size": latest["size"]}
+    if ipa["min_os"]:
+        new["minOSVersion"] = ipa["min_os"]
+    try:
+        kept = [v for v in old["apps"][0]["versions"] if v["buildVersion"] != new["buildVersion"]]
+    except (TypeError, KeyError, IndexError):
+        kept = []
+    icon = f"https://raw.githubusercontent.com/{repo}/{BRANCH}/apps/{a['id']}/logo.png"
+    return {"name": a["name"], "subtitle": s["subtitle"], "description": s["description"], "iconURL": icon,
+            "website": s["website"], "tintColor": s["tint"],
+            "apps": [{"name": a["name"], "bundleIdentifier": s["bundle_id"], "developerName": s["developer"],
+                      "subtitle": s["subtitle"], "localizedDescription": s["description"], "iconURL": icon,
+                      "tintColor": s["tint"], "category": "games", "versions": ([new] + kept)[:SIDESTORE_KEPT],
+                      "appPermissions": {"entitlements": [], "privacy": ipa["privacy"]}}],
+            "news": []}
+
+
+def check_sidestore(doc, a, latest):
+    try:
+        app = doc["apps"][0]
+        v = app["versions"][0]
+        got = (app["bundleIdentifier"], v["buildVersion"], v["downloadURL"], v["size"])
+    except (TypeError, KeyError, IndexError):
+        return ["not a SideStore source"]
+    want = (a["sidestore"]["bundle_id"], latest["version"], latest["url"], latest["size"])
+    return [] if got == want else ["does not match latest.json"]
+
+
 # ------------------------------------------------------------------------------------------------ READMEs
 def latest_line(a, l):
     if not l:
@@ -314,6 +384,7 @@ def index_table(root=ROOT):
         rows.append(f'<tr>\n<td width="112" align="center" valign="middle">{img}</td>\n'
                     f'<td width="220" valign="middle">{name}<br>{esc(kind)}</td>\n<td valign="middle">{body}</td>\n</tr>')
 
+    apps, partners = [], {}
     for app_id in app_ids(root):
         try:
             a = load_app(app_id, root)
@@ -321,15 +392,30 @@ def index_table(root=ROOT):
             continue
         if a.get("superseded_by"):
             continue  # an old feed kept only so installed copies can still update; not listed
+        if a.get("listed_with"):
+            partners.setdefault(a["listed_with"], []).append(a)  # the same app for another system: one row for both
+        else:
+            apps.append((app_id, a))
+
+    def latest_of(app_id):
         lp = os.path.join(app_dir(app_id, root), "latest.json")
-        l = read_json(lp) if os.path.exists(lp) else None
+        return read_json(lp) if os.path.exists(lp) else None
+
+    for app_id, a in apps:
+        l = latest_of(app_id)
         logo = logo_path(app_id, root)
         img = f'<a href="apps/{app_id}/README.md"><img src="{logo}" width="96" alt=""></a>' if logo else ""
         name = f'<b><a href="apps/{app_id}/README.md">{esc(a["name"])}</a></b>'
         if l:
             body = (f'{esc(a["summary"])}<br><br><b>{esc(l["version"])}</b> · {esc(l["date"])} · '
-                    f'{l["size"] / 1048576:.1f} MB<br>{link(l["url"], "Download ." + a["ext"], "download")} · '
-                    f'{link(f"apps/{app_id}/CHANGELOG.json", "What\'s new", "whats-new")}')
+                    f'{l["size"] / 1048576:.1f} MB<br>{link(l["url"], a.get("download_label", "Download ." + a["ext"]), "download")}')
+            for x in a.get("download_links", []):
+                body += f'<br>{link(x["url"], x["label"], "download")}' + (f' ({esc(x["note"])})' if x.get("note") else "")
+            for b in partners.get(app_id, []):
+                bl, label = latest_of(b["id"]), b.get("download_label", "Download ." + b["ext"])
+                body += "<br>" + (link(bl["url"], label, "download") if bl else f"{esc(label)}: coming soon")
+            body += ("<br>" if a.get("download_links") or partners.get(app_id) else " · ")
+            body += link(f"apps/{app_id}/CHANGELOG.json", "What's new", "whats-new")
         else:
             body = f'{esc(a["summary"])}<br><br>not published yet'
         for x in a.get("links", []):
