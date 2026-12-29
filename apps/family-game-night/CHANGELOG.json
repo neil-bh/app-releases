@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "522707",
+   "date": "2026-12-29",
+   "title": "Fixes and improvements",
+   "notes": [
+    "The game now dresses up for 21 seasons and special days through the year, starting with New Year",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "522377",
    "date": "2026-12-29",
    "title": "Fixes and improvements",
