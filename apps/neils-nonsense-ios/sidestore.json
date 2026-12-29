@@ -17,6 +17,15 @@
    "category": "games",
    "versions": [
     {
+     "version": "2.3.0",
+     "buildVersion": "522375",
+     "date": "2026-12-29",
+     "localizedDescription": "Our latest news now shows on the home screen\nThe game now tells you when a new version is out\nFixes and improvements",
+     "downloadURL": "https://github.com/neil-bh/app-releases/releases/download/neils-nonsense-ios-v522375/NeilsNonsense-522375.ipa",
+     "size": 33350933,
+     "minOSVersion": "15.0"
+    },
+    {
      "version": "2.1.0",
      "buildVersion": "521487",
      "date": "2026-12-29",
