@@ -1,8 +1,40 @@
 {
  "family-game-night": {
   "google_api_key": [
-   {"sha256": "3a7d9eabea3fb84f58d8ea10219fe88105a24e242c2a9b574bbe2db49e466ad2",
-    "why": "The Firebase client API key in the app's own config: public by design, in every earlier APK. Neil allowed it on 2026-11-20. It must stay restricted to the app's package and signing SHA-1 in Firebase."}
+   {
+    "sha256": "3a7d9eabea3fb84f58d8ea10219fe88105a24e242c2a9b574bbe2db49e466ad2",
+    "why": "The Firebase client API key in the app's own config: public by design, in every earlier APK. Neil allowed it on 2026-11-20. It must stay restricted to the app's package and signing SHA-1 in Firebase."
+   }
+  ]
+ },
+ "family-game-night-ios": {
+  "password_assignment": [
+   {
+    "sha256": "0dcd4858b3cc0d452263e6720561fa614a0b30fbe1ae8c983d28619b836d48ea",
+    "why": "Code text in the compiled iOS app (Runner), not a credential: checked against the project's private values, none inside. Neil allowed it on 2026-12-29."
+   },
+   {
+    "sha256": "1f10ffc57610ab1bd80ddb9c8d3517b6ba194bc549a03a4b6939ed063e2d3162",
+    "why": "Code text in the compiled iOS app (Runner), not a credential: checked against the project's private values, none inside. Neil allowed it on 2026-12-29."
+   },
+   {
+    "sha256": "6d984a9efd48ddf3288da69058a1ff6c03cb382df79e2865fdf7553159ce2454",
+    "why": "Code text in the compiled iOS app (Runner), not a credential: checked against the project's private values, none inside. Neil allowed it on 2026-12-29."
+   },
+   {
+    "sha256": "804c370e8408cc4fdc195ca514f83c7aa78b47677163b3073505b4318ac228bd",
+    "why": "Code text in the compiled iOS app (Runner), not a credential: checked against the project's private values, none inside. Neil allowed it on 2026-12-29."
+   },
+   {
+    "sha256": "cefcac98bb604c8d585ace867208508454cb641f910c31ec40602c87a50163a4",
+    "why": "Code text in the compiled iOS app (Runner), not a credential: checked against the project's private values, none inside. Neil allowed it on 2026-12-29."
+   }
+  ],
+  "google_api_key": [
+   {
+    "sha256": "453cfb76433f04429bb14ae81a1bb8c8ff17d04d6b617ef967cdba56fff673a6",
+    "why": "The iOS Firebase client key in the app's own config: public by design. Neil allowed it on 2026-12-29."
+   }
   ]
  }
 }
