@@ -280,6 +280,7 @@ def sidestore_source(a, latest, entry, ipa, old=None, repo=REPO):
         kept = [v for v in old["apps"][0]["versions"] if v["buildVersion"] != new["buildVersion"]]
     except (TypeError, KeyError, IndexError):
         kept = []
+    news = old.get("news", []) if isinstance(old, dict) else []  # tools/announce writes it; a release keeps it
     icon = f"https://raw.githubusercontent.com/{repo}/{BRANCH}/apps/{a['id']}/logo.png"
     return {"name": a["name"], "subtitle": s["subtitle"], "description": s["description"], "iconURL": icon,
             "website": s["website"], "tintColor": s["tint"],
@@ -287,7 +288,7 @@ def sidestore_source(a, latest, entry, ipa, old=None, repo=REPO):
                       "subtitle": s["subtitle"], "localizedDescription": s["description"], "iconURL": icon,
                       "tintColor": s["tint"], "category": "games", "versions": ([new] + kept)[:SIDESTORE_KEPT],
                       "appPermissions": {"entitlements": [], "privacy": ipa["privacy"]}}],
-            "news": []}
+            "news": news}
 
 
 def check_sidestore(doc, a, latest):

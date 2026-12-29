@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""announce: write one announcement for an iPhone app's players (docs/RELEASES.md). It commits and pushes nothing.
+
+  tools/announce <app-id> "Title" "Message" [--until YYYY-MM-DD] [--dry-run]
+  tools/announce <app-id> --clear [--dry-run]
+
+Writes apps/<app-id>/announcements.json (its id goes up by one; the app shows it as a notification and a card) and
+the same words as a news item in sidestore.json, which SideStore shows as a notification. The app's mirror feeds get
+the same. --until is the last day (UTC) to show it, 14 days from now unless given. --clear withdraws the current one:
+nothing more is shown, but a notification already seen cannot be taken back.
+Announcements go out only when the owner asks for that message: then commit the files it names and push.
+"""
+import argparse
+import datetime
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import applib as L  # noqa: E402
+
+TITLE_MAX, BODY_MAX = 80, 240  # the app cuts longer ones
+
+
+def main():
+    p = argparse.ArgumentParser(usage=__doc__.split("\n\n")[1])
+    p.add_argument("app_id")
+    p.add_argument("title", nargs="?")
+    p.add_argument("body", nargs="?")
+    p.add_argument("--until")
+    p.add_argument("--clear", action="store_true")
+    p.add_argument("--dry-run", action="store_true")
+    a = p.parse_args()
+    root = os.environ.get("APP_RELEASES_ROOT") or L.ROOT
+    app = L.load_app(a.app_id, root)
+    if app.get("superseded_by"):
+        raise L.Problem(f"{a.app_id} is an old feed: announce {app['superseded_by']} instead")
+    if not app.get("sidestore"):
+        raise L.Problem(f"{a.app_id} has no announcements")
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    if a.clear:
+        if a.title or a.body or a.until:
+            raise L.Problem("--clear takes no message")
+        title = body = ""
+        until = None
+    else:
+        title, body = (a.title or "").strip(), (a.body or "").strip()
+        if not title or not body:
+            raise L.Problem("give a title and a message")
+        if len(title) > TITLE_MAX or len(body) > BODY_MAX:
+            raise L.Problem(f"too long: title {len(title)} of {TITLE_MAX}, message {len(body)} of {BODY_MAX} characters")
+        try:
+            until = datetime.date.fromisoformat(a.until) if a.until else today + datetime.timedelta(days=14)
+        except ValueError:
+            raise L.Problem("--until must be a date, YYYY-MM-DD") from None
+        if until < today:
+            raise L.Problem("--until is in the past")
+
+    files = {}
+    path = os.path.join("apps", a.app_id, "announcements.json")
+    now = L.read_json(os.path.join(root, path))
+    # Withdrawing keeps the id, so copies that have not seen it stay quiet and the next one is still higher.
+    new = {"id": now["id"] + (0 if a.clear else 1), "title": title, "body": body}
+    if until:
+        new["until"] = until.isoformat()
+    for i in [a.app_id, *app.get("mirror", [])]:
+        files[os.path.join("apps", i, "announcements.json")] = new
+        sp = os.path.join("apps", i, "sidestore.json")
+        if os.path.exists(os.path.join(root, sp)):
+            src = L.read_json(os.path.join(root, sp))
+            src["news"] = [] if a.clear else [{
+                "title": title, "identifier": f"{a.app_id}-news-{new['id']}", "caption": body,
+                "date": today.isoformat(), "tintColor": app["sidestore"]["tint"], "notify": True,
+                "appID": app["sidestore"]["bundle_id"]}]
+            files[sp] = src
+    for f, doc in files.items():
+        print(("would write " if a.dry_run else "wrote ") + f)
+        if not a.dry_run:
+            L.write_json(os.path.join(root, f), doc)
+    print(f"announcement {new['id']}: " + ("withdrawn" if a.clear else f"{title!r}, until {new['until']}"))
+    if not a.dry_run:
+        print("Nothing is sent yet. To send: git commit those files by name and push to main.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (L.Problem, OSError, ValueError, KeyError) as e:
+        print(f"announce: {e}", file=sys.stderr)
+        sys.exit(1)

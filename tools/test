@@ -295,6 +295,35 @@ class Publish(unittest.TestCase):
             got = [v["buildVersion"] for v in r.json(f"apps/{a}/sidestore.json")["apps"][0]["versions"]]
             self.assertEqual(got[:2], ["1000000", "999999"])  # real releases follow
 
+    def test_announce_writes_every_feed_and_a_release_keeps_it(self):
+        r = self.r
+        both = ("neils-nonsense-ios", "family-game-night-ios")
+        before = r.json("apps/neils-nonsense-ios/announcements.json")["id"]
+        p = r.run("announce", both[0], "Hello", "Some news", "--dry-run")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(r.json(f"apps/{both[0]}/announcements.json")["id"], before)
+        p = r.run("announce", both[0], "Hello", "Some news", "--until", "2999-01-31")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        for a in both:
+            self.assertEqual(r.json(f"apps/{a}/announcements.json"),
+                             {"id": before + 1, "title": "Hello", "body": "Some news", "until": "2999-01-31"})
+            n = r.json(f"apps/{a}/sidestore.json")["news"]
+            self.assertEqual([(x["title"], x["caption"], x["notify"]) for x in n], [("Hello", "Some news", True)])
+        sh("git", "commit", "-qam", "news", cwd=r.root)
+        p = r.run("publish", both[0], "999999", self.ipa(), "--changelog", r.changelog("i", ["999999"]))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        for a in both:
+            self.assertEqual(r.json(f"apps/{a}/sidestore.json")["news"][0]["title"], "Hello")
+        self.assertEqual(r.run("announce", both[0], "--clear").returncode, 0)
+        self.assertEqual(r.json(f"apps/{both[0]}/announcements.json"), {"id": before + 1, "title": "", "body": ""})
+        self.assertEqual(r.json(f"apps/{both[1]}/sidestore.json")["news"], [])
+
+    def test_announce_refuses_a_message_that_would_not_show(self):
+        for args in (["neils-nonsense-ios", "Hello"], ["neils-nonsense-ios", "x" * 81, "b"],
+                     ["neils-nonsense-ios", "a", "b", "--until", "2020-01-01"], ["neils-nonsense-ios", "a", "b", "--until", "soon"],
+                     ["neils-nonsense", "a", "b"], ["family-game-night-ios", "a", "b"]):
+            self.assertNotEqual(self.r.run("announce", *args).returncode, 0, args)
+
     def test_an_announcement_must_reach_older_copies_too(self):
         r = self.r
         self.assertEqual(r.run("check", "neils-nonsense-ios").returncode, 0)
