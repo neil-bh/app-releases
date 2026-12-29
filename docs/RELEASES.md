@@ -39,7 +39,8 @@ moved to the uniform scheme with build numbers as versions, ADR-0020 in its proj
 
 An app id has one kind of file, so an iPhone version is its own app id. Its `app.json` has `"listed_with": "<main id>"`: no
 row of its own, its download shows in the main app's row. `"download_label"` is the text of a download link, and
-`"download_links"` (`[{label, url, note?}]`) adds places that are not releases here, such as Google Play.
+`"download_links"` (`[{label, url, note?}]`) adds places that are not releases here, such as Google Play,
+and `"play_links"` ways to use the app without installing it, listed last.
 
 `"sidestore": {bundle_id, developer, subtitle, description, tint, website}` makes `tools/publish` write `sidestore.json`,
 the source SideStore and AltStore Classic read, with the newest five versions. The version, build, oldest iOS and

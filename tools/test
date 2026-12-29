@@ -276,7 +276,7 @@ class Publish(unittest.TestCase):
         with open(os.path.join(r.root, "README.md")) as f:
             t = f.read()
         at = [t.index(x) for x in ("Download for Android (.apk)</a>", "Download via Google Play</a>",
-                                   "Download for iOS/iPadOS (.ipa)</a>")]
+                                   "Download for iOS/iPadOS (.ipa)</a>", "Play in a browser</a>")]
         self.assertEqual(at, sorted(at))
         self.assertNotIn('<b><a href="apps/family-game-night-ios/', t)
         l, s = r.json("apps/family-game-night-ios/latest.json"), r.json("apps/family-game-night-ios/sidestore.json")

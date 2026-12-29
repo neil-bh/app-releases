@@ -115,6 +115,7 @@ def check_app(a, app_id):
         errs.append("mirror must be a list of other app ids")
     errs += check_links(a.get("links", []), "links")
     errs += check_links(a.get("download_links", []), "download_links")
+    errs += check_links(a.get("play_links", []), "play_links")
     for k in ("download_label", "listed_with"):
         if k in a and (not isinstance(a[k], str) or not a[k].strip()):
             errs.append(f"{k} must be a non-empty string")
@@ -414,7 +415,10 @@ def index_table(root=ROOT):
             for b in partners.get(app_id, []):
                 bl, label = latest_of(b["id"]), b.get("download_label", "Download ." + b["ext"])
                 body += "<br>" + (link(bl["url"], label, "download") if bl else f"{esc(label)}: coming soon")
-            body += ("<br>" if a.get("download_links") or partners.get(app_id) else " · ")
+            for x in a.get("play_links", []):
+                body += f'<br>{link(x["url"], x["label"], "play")}'
+            many = a.get("download_links") or a.get("play_links") or partners.get(app_id)
+            body += "<br><br>" if many else " · "
             body += link(f"apps/{app_id}/CHANGELOG.json", "What's new", "whats-new")
         else:
             body = f'{esc(a["summary"])}<br><br>not published yet'

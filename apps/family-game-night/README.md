@@ -4,12 +4,13 @@
 
 A party phrase game for family and friends, on Android, iPhone, iPad and [in the browser](https://fgn-party-game.web.app/).
 
-**[How to install it](INSTALL.md)**, step by step, for every device.
+**[How to install it](INSTALL.md)**: short steps for every device.
 
 | | |
 |---|---|
 | Android | the `.apk` below, or [Google Play](https://play.google.com/apps/testing/app.onedevelopment.neilsnonsense) (testers only for now) |
 | iPhone and iPad | [its own page](../family-game-night-ios/README.md) |
+| Any device | [play in a browser](https://fgn-party-game.web.app/), nothing to install |
 | Releases | tag `family-game-night-v<build>`, file `FamilyGameNight-<build>.apk` |
 | What's new | [CHANGELOG.json](CHANGELOG.json) |
 | For the app's updater | [latest.json](latest.json) (`https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/family-game-night/latest.json`) |
