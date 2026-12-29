@@ -48,7 +48,7 @@ the source SideStore and AltStore Classic read, with the newest five versions. T
 permission texts come from the `.ipa` itself, because those apps refuse a file that differs. `version` here is the build
 number (`CFBundleVersion`). Never add a `marketplaceID`: SideStore then refuses the source.
 
-`apps/neils-nonsense-ios/announcements.json` (`{"id", "title", "body", "until"?}`) is what the app shows its players, as a
+`apps/neils-nonsense-ios/announcements.json` (`{"id", "title", "body", "until"?, "image"?}`) is what the app shows its players, as a
 notification on iPhone and a card on the home screen: a message whose `id` is higher than the last one seen.
 `tools/announce neils-nonsense-ios "Title" "Message"` writes it, the same words as `"news"` in `sidestore.json`, and the
 copies for older apps in `apps/family-game-night-ios/`. It commits nothing. Use it only when the owner asks for that message,

@@ -318,6 +318,25 @@ class Publish(unittest.TestCase):
         self.assertEqual(r.json(f"apps/{both[0]}/announcements.json"), {"id": before + 1, "title": "", "body": ""})
         self.assertEqual(r.json(f"apps/{both[1]}/sidestore.json")["news"], [])
 
+    def test_announce_with_a_picture(self):
+        r = self.r
+        app = "neils-nonsense-ios"
+        jpg, png = os.path.join(r.tmp, "x.jpg"), os.path.join(r.tmp, "y.jpg")
+        for path, data in ((jpg, b"\xff\xd8\xffpicture"), (png, b"\x89PNG")):
+            with open(path, "wb") as f:
+                f.write(data)
+        p = r.run("announce", app, "Hello", "News", "--picture", jpg, "--picture-name", "easter-1.jpg")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        url = r.json(f"apps/{app}/announcements.json")["image"]
+        self.assertTrue(url.endswith(f"/main/apps/{app}/pictures/easter-1.jpg"))
+        self.assertEqual(r.json(f"apps/{app}/sidestore.json")["news"][0]["imageURL"], url)
+        with open(os.path.join(r.root, "apps", app, "pictures", "easter-1.jpg"), "rb") as f:
+            self.assertEqual(f.read(), b"\xff\xd8\xffpicture")
+        for bad in (["--picture", png], ["--picture", jpg, "--picture-name", "../x.jpg"]):
+            self.assertNotEqual(r.run("announce", app, "Hello", "News", *bad).returncode, 0)
+        r.run("announce", app, "Plain", "News")
+        self.assertNotIn("image", r.json(f"apps/{app}/announcements.json"))
+
     def test_a_release_keeps_news_pushed_from_another_clone_and_drops_old_news(self):
         r = self.r
         app = "neils-nonsense-ios"

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """announce: write one announcement for an iPhone app's players (docs/RELEASES.md). It commits and pushes nothing.
 
-  tools/announce <app-id> "Title" "Message" [--until YYYY-MM-DD] [--dry-run]
+  tools/announce <app-id> "Title" "Message" [--until YYYY-MM-DD] [--picture FILE.jpg] [--dry-run]
   tools/announce <app-id> --clear [--dry-run]
 
 Writes apps/<app-id>/announcements.json (its id goes up by one; the app shows it as a notification and a card) and
 the same words as a news item in sidestore.json, which SideStore shows as a notification. The app's mirror feeds get
 the same. --until is the last day (UTC) to show it, 14 days from now unless given;
+--picture is copied to apps/<app-id>/pictures/ and shown with the words (a JPEG under 1 MB, twice as wide as high).
 SideStore has no end date, so there it stays until --clear, the next announcement or the next release after that day. --clear withdraws the current one:
 nothing more is shown, but a notification already seen cannot be taken back.
 Announcements go out only when the owner asks for that message: then commit the files it names and push.
@@ -14,11 +15,13 @@ Announcements go out only when the owner asks for that message: then commit the 
 import argparse
 import datetime
 import os
+import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import applib as L  # noqa: E402
 
+RAW = "https://raw.githubusercontent.com/neil-bh/app-releases/main"
 TITLE_MAX, BODY_MAX = 40, 140  # longer ones push the ways to play off a small screen (the app cuts at 80 and 240)
 
 
@@ -28,6 +31,8 @@ def main():
     p.add_argument("title", nargs="?")
     p.add_argument("body", nargs="?")
     p.add_argument("--until")
+    p.add_argument("--picture")
+    p.add_argument("--picture-name", help="its name in pictures/, when not the file's own")
     p.add_argument("--clear", action="store_true")
     p.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
@@ -39,7 +44,7 @@ def main():
         raise L.Problem(f"{a.app_id} has no announcements")
     today = datetime.datetime.now(datetime.timezone.utc).date()
     if a.clear:
-        if a.title or a.body or a.until:
+        if a.title or a.body or a.until or a.picture:
             raise L.Problem("--clear takes no message")
         title = body = ""
         until = None
@@ -56,6 +61,17 @@ def main():
         if until < today:
             raise L.Problem("--until is in the past")
 
+    picture = None
+    if a.picture:
+        name = a.picture_name or os.path.basename(a.picture)
+        with open(a.picture, "rb") as f:
+            head = f.read(3)
+        if head != b"\xff\xd8\xff" or not name.endswith(".jpg") or os.path.basename(name) != name:
+            raise L.Problem("the picture must be a .jpg")
+        if os.path.getsize(a.picture) > 1_000_000:
+            raise L.Problem("the picture is over 1 MB")
+        picture = os.path.join("apps", a.app_id, "pictures", name)
+
     files = {}
     path = os.path.join("apps", a.app_id, "announcements.json")
     now = L.read_json(os.path.join(root, path))
@@ -63,6 +79,8 @@ def main():
     new = {"id": now["id"] + (0 if a.clear else 1), "title": title, "body": body}
     if until:
         new["until"] = until.isoformat()
+    if picture:
+        new["image"] = f"{RAW}/{picture}"
     for i in [a.app_id, *app.get("mirror", [])]:
         files[os.path.join("apps", i, "announcements.json")] = new
         sp = os.path.join("apps", i, "sidestore.json")
@@ -71,8 +89,13 @@ def main():
             src["news"] = [] if a.clear else [{
                 "title": title, "identifier": f"{a.app_id}-news-{new['id']}", "caption": body,
                 "date": today.isoformat(), "tintColor": app["sidestore"]["tint"], "notify": True,
-                "appID": app["sidestore"]["bundle_id"]}]
+                "appID": app["sidestore"]["bundle_id"], **({"imageURL": new["image"]} if picture else {})}]
             files[sp] = src
+    if picture:
+        print(("would write " if a.dry_run else "wrote ") + picture)
+        if not a.dry_run:
+            os.makedirs(os.path.dirname(os.path.join(root, picture)), exist_ok=True)
+            shutil.copyfile(a.picture, os.path.join(root, picture))
     for f, doc in files.items():
         print(("would write " if a.dry_run else "wrote ") + f)
         if not a.dry_run:
