@@ -2,6 +2,15 @@
  "app": "neils-nonsense",
  "entries": [
   {
+   "version": "522341",
+   "date": "2026-12-29",
+   "title": "Fixes and improvements",
+   "notes": [
+    "New web address: neils-nonsense.web.app (the old one still works)",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "522232",
    "date": "2026-12-29",
    "title": "Fixes and improvements",
