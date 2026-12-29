@@ -128,13 +128,17 @@ def publish(a):
             raise L.Problem(f"the mirror feed {mid} would not pass tools/check: " + "; ".join(merrs)
                             + " (its app.json tag/asset templates must match this app's)")
         mcl = L.normalise_changelog(cl, mid)
-        mirrors.append((mid, mlatest, mcl))
+        msource = None
+        if source and mapp.get("sidestore"):  # sources added under the old id go on working
+            mp = os.path.join(L.app_dir(mid), "sidestore.json")
+            msource = L.sidestore_source(app, latest, newest, ipa, L.read_json(mp) if os.path.exists(mp) else None)
+        mirrors.append((mid, mlatest, mcl, msource))
     rel = {p: os.path.join(L.ROOT, p) for p in (f"apps/{app['id']}/latest.json", f"apps/{app['id']}/CHANGELOG.json",
                                                  f"apps/{app['id']}/README.md", "README.md")}
     if source:
         rel[f"apps/{app['id']}/sidestore.json"] = os.path.join(L.ROOT, f"apps/{app['id']}/sidestore.json")
-    for mid, _l, _c in mirrors:
-        for f in ("latest.json", "CHANGELOG.json"):
+    for mid, _l, _c, msource in mirrors:
+        for f in ("latest.json", "CHANGELOG.json") + (("sidestore.json",) if msource else ()):
             rel[f"apps/{mid}/{f}"] = os.path.join(L.ROOT, f"apps/{mid}/{f}")
     dirty = git("status", "--porcelain", "--", *rel).stdout.strip()
     if dirty and not dry:
@@ -194,7 +198,9 @@ def publish(a):
         else:
             L.write_json(rel[f"apps/{app['id']}/latest.json"], latest)
             idx_root = L.ROOT
-        for mid, mlatest, mcl in mirrors:
+        for mid, mlatest, mcl, msource in mirrors:
+            if msource:
+                new[f"apps/{mid}/sidestore.json"] = msource
             new[f"apps/{mid}/latest.json"] = mlatest
             new[f"apps/{mid}/CHANGELOG.json"] = mcl
             if not dry:

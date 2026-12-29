@@ -1,0 +1,15 @@
+{
+ "app": "neils-nonsense-ios",
+ "entries": [
+  {
+   "version": "521487",
+   "date": "2026-12-29",
+   "title": "Fixes and improvements",
+   "notes": [
+    "First version for iPhone and iPad",
+    "Invite links open the app",
+    "News about the game, if you want it"
+   ]
+  }
+ ]
+}

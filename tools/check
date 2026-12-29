@@ -52,6 +52,13 @@ def check_one(app_id, root=L.ROOT):
                      L.check_sidestore(L.read_json(os.path.join(d, "sidestore.json")), app, L.read_json(lp))]
         except (OSError, ValueError) as e:
             errs.append(f"sidestore.json cannot be read: {e}")
+    for mid in app.get("mirror", []):
+        try:
+            texts = [open(os.path.join(x, "announcements.json"), "rb").read() for x in (d, L.app_dir(mid, root))]
+        except FileNotFoundError:
+            continue
+        if texts[0] != texts[1]:
+            errs.append(f"announcements.json differs from apps/{mid}/: older copies read that one, so copy it there too")
     for dp, _dn, fn in os.walk(d):
         for f in fn:
             if f.lower().endswith(BINARY_EXT):

@@ -32,8 +32,9 @@ moved to the uniform scheme with build numbers as versions, ADR-0020 in its proj
 | `cc-companion` | old feed of the above, not listed (`superseded_by`) | Android |
 | `tunnel-control` | Tunnel Control | Windows |
 | `rbv-control` | RBV Control | Windows |
-| `family-game-night` | Neil's Nonsense | Android |
-| `family-game-night-ios` | Neil's Nonsense, in the same table row | iPhone and iPad |
+| `neils-nonsense` | Neil's Nonsense | Android |
+| `neils-nonsense-ios` | Neil's Nonsense, in the same table row | iPhone and iPad |
+| `family-game-night`, `family-game-night-ios` | old feeds of the two above, not listed (`superseded_by`) | Android; iPhone and iPad |
 
 ## One app on several systems
 
@@ -47,16 +48,20 @@ the source SideStore and AltStore Classic read, with the newest five versions. T
 permission texts come from the `.ipa` itself, because those apps refuse a file that differs. `version` here is the build
 number (`CFBundleVersion`). Never add a `marketplaceID`: SideStore then refuses the source.
 
-`apps/family-game-night-ios/announcements.json` is written by hand, only when the owner sends an announcement:
-`{"id", "title", "body", "until"?}`. The iPhone app shows a message whose `id` is higher than the last one it saw.
+`apps/neils-nonsense-ios/announcements.json` is written by hand, only when the owner sends an announcement:
+`{"id", "title", "body", "until"?}`. The iPhone app shows a message whose `id` is higher than the last one it saw. Copy it to `apps/family-game-night-ios/` too:
+copies older than 2.2.0 read that one, and `tools/check` fails when the two differ.
 
 ## Renamed apps: `mirror` and `superseded_by`
 
 When an app changes id (CC Companion became Claude Control for Android) copies already installed keep reading their
 old feed. The new app's `app.json` lists the old id under `"mirror"`; each `tools/publish` of the new app then also
-writes `apps/<old-id>/latest.json` and `CHANGELOG.json` (`app` = the old id, the same release and file), so the old
+writes `apps/<old-id>/latest.json` and `CHANGELOG.json` (`app` = the old id, the same release and file; `sidestore.json` too when the old app.json has `sidestore`), so the old
 copy can update straight to the new app. The old app's `app.json` carries `"superseded_by"` and the tag/asset
 templates of the new one: it is not listed in the home table and `tools/publish` refuses to publish it directly.
+
+`"earlier": [{tag, asset}]` in both app.json files lets the feeds go on naming the last release made under the old tag until
+the next one is published. It can go after that.
 
 ## latest.json
 
@@ -107,7 +112,5 @@ once the push lands. A version is never re-published: publish a new version inst
 
 `tools/check` validates every app folder offline; `tools/test` tests both tools with a fake `gh` (never GitHub).
 
-Neil's Nonsense still publishes with its own `scripts/release_apk.sh` and lists `api.github.com/.../releases?per_page=50`
-filtered by its tag prefix; it does not read `latest.json` yet. Its folder here is kept for the index and changelog.
-Because that list is shared by every app, once this repo has more than about 45 other releases newer than the
-game's latest, the game would stop seeing its own: moving it to `latest.json` removes that limit.
+Neil's Nonsense publishes with its own `scripts/release_apk.sh` and `scripts/release_ipa.sh`, which build the changelog entry and call
+`tools/publish`.

@@ -1,0 +1,39 @@
+{
+ "name": "Neil's Nonsense",
+ "subtitle": "A party phrase game for family and friends.",
+ "description": "Read the nonsense out loud until somebody hears the real phrase. A party phrase game for family and friends: pass one phone round, play online, or play on your own.\n\nMade for players aged 13 and over. Mature 18+ cards are included and are off until an adult turns them on.",
+ "iconURL": "https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/neils-nonsense-ios/logo.png",
+ "website": "https://neils-nonsense.web.app/",
+ "tintColor": "#0E756B",
+ "apps": [
+  {
+   "name": "Neil's Nonsense",
+   "bundleIdentifier": "app.onedevelopment.neilsnonsense",
+   "developerName": "One Development",
+   "subtitle": "A party phrase game for family and friends.",
+   "localizedDescription": "Read the nonsense out loud until somebody hears the real phrase. A party phrase game for family and friends: pass one phone round, play online, or play on your own.\n\nMade for players aged 13 and over. Mature 18+ cards are included and are off until an adult turns them on.",
+   "iconURL": "https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/neils-nonsense-ios/logo.png",
+   "tintColor": "#0E756B",
+   "category": "games",
+   "versions": [
+    {
+     "version": "2.1.0",
+     "buildVersion": "521487",
+     "date": "2026-12-29",
+     "localizedDescription": "First version for iPhone and iPad\nInvite links open the app\nNews about the game, if you want it",
+     "downloadURL": "https://github.com/neil-bh/app-releases/releases/download/family-game-night-ios-v521487/NeilsNonsense-521487.ipa",
+     "size": 33344666,
+     "minOSVersion": "15.0"
+    }
+   ],
+   "appPermissions": {
+    "entitlements": [],
+    "privacy": {
+     "NSMicrophoneUsageDescription": "Say your answer out loud in solo play.",
+     "NSSpeechRecognitionUsageDescription": "Turns your spoken answer into words to check it in solo play."
+    }
+   }
+  }
+ ],
+ "news": []
+}

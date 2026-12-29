@@ -1,5 +1,5 @@
 {
- "family-game-night": {
+ "neils-nonsense": {
   "google_api_key": [
    {
     "sha256": "3a7d9eabea3fb84f58d8ea10219fe88105a24e242c2a9b574bbe2db49e466ad2",
@@ -7,7 +7,7 @@
    }
   ]
  },
- "family-game-night-ios": {
+ "neils-nonsense-ios": {
   "password_assignment": [
    {
     "sha256": "0dcd4858b3cc0d452263e6720561fa614a0b30fbe1ae8c983d28619b836d48ea",

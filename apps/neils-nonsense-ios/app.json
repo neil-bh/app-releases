@@ -1,0 +1,27 @@
+{
+ "id": "neils-nonsense-ios",
+ "name": "Neil's Nonsense",
+ "platform": "iPhone and iPad (iOS/iPadOS 15 or newer)",
+ "ext": "ipa",
+ "asset_name": "NeilsNonsense",
+ "summary": "The iPhone and iPad version, for sideloading.",
+ "listed_with": "neils-nonsense",
+ "download_label": "Download for iOS/iPadOS (.ipa)",
+ "sidestore": {
+  "bundle_id": "app.onedevelopment.neilsnonsense",
+  "developer": "One Development",
+  "subtitle": "A party phrase game for family and friends.",
+  "description": "Read the nonsense out loud until somebody hears the real phrase. A party phrase game for family and friends: pass one phone round, play online, or play on your own.\n\nMade for players aged 13 and over. Mature 18+ cards are included and are off until an adult turns them on.",
+  "tint": "#0E756B",
+  "website": "https://neils-nonsense.web.app/"
+ },
+ "mirror": [
+  "family-game-night-ios"
+ ],
+ "earlier": [
+  {
+   "tag": "family-game-night-ios-v{version}",
+   "asset": "NeilsNonsense-{version}.ipa"
+  }
+ ]
+}

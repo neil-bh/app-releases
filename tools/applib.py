@@ -110,6 +110,9 @@ def check_app(a, app_id):
             errs.append(f"{k} must be a template containing {{version}}")
     if "min_os" in a and not isinstance(a["min_os"], str):
         errs.append("min_os must be a string")
+    e = a.get("earlier", [])
+    if not isinstance(e, list) or not all(isinstance(x, dict) and all("{version}" in str(x.get(k, "")) for k in ("tag", "asset")) for x in e):
+        errs.append("earlier must be a list of {tag, asset} templates containing {version}")
     m = a.get("mirror", [])
     if not isinstance(m, list) or not all(isinstance(x, str) and ID_RE.fullmatch(x) and x != app_id for x in m):
         errs.append("mirror must be a list of other app ids")
@@ -218,10 +221,13 @@ def check_latest(l, a, changelog=None, repo=REPO):
     if not VER_RE.fullmatch(v):
         errs.append(f"version {v!r} is not numbers and dots")
         return errs
-    if l["tag"] != tag_for(a, v):
-        errs.append(f"tag must be {tag_for(a, v)!r}")
-    if l["asset"] != asset_for(a, v):
-        errs.append(f"asset must be {asset_for(a, v)!r}")
+    # a release made before the app changed id keeps its tag and file name (app.json "earlier")
+    before = [(e["tag"].format(version=v), e["asset"].format(version=v)) for e in a.get("earlier", [])]
+    if (l["tag"], l["asset"]) not in before:
+        if l["tag"] != tag_for(a, v):
+            errs.append(f"tag must be {tag_for(a, v)!r}")
+        if l["asset"] != asset_for(a, v):
+            errs.append(f"asset must be {asset_for(a, v)!r}")
     if l["url"] != url_for(l["tag"], l["asset"], repo):
         errs.append(f"url must be {url_for(l['tag'], l['asset'], repo)}")
     if not SHA_RE.fullmatch(str(l["sha256"])):

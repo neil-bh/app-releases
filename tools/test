@@ -49,18 +49,18 @@ class Repo:
         self.tmp = tempfile.mkdtemp(prefix="app-releases-test-")
         self.root = os.path.join(self.tmp, "repo")
         shutil.copytree(HERE, self.root, ignore=shutil.ignore_patterns(".git", "__pycache__"))
-        # The tests must not depend on what is published today: no latest.json except a Family Game Night one.
+        # The tests must not depend on what is published today: no latest.json except a Neil's Nonsense one.
         for a in sorted(os.listdir(os.path.join(self.root, "apps"))):
             f = os.path.join(self.root, "apps", a, "latest.json")
             if os.path.exists(f):
                 os.remove(f)
-        with open(os.path.join(self.root, "apps/family-game-night/CHANGELOG.json")) as f:
+        with open(os.path.join(self.root, "apps/neils-nonsense/CHANGELOG.json")) as f:
             top = json.load(f)["entries"][0]
         v = top["version"]
-        with open(os.path.join(self.root, "apps/family-game-night/latest.json"), "w") as f:
-            json.dump({"app": "family-game-night", "version": v, "tag": f"family-game-night-v{v}",
-                       "asset": f"FamilyGameNight-{v}.apk",
-                       "url": f"https://github.com/neil-bh/app-releases/releases/download/family-game-night-v{v}/FamilyGameNight-{v}.apk",
+        with open(os.path.join(self.root, "apps/neils-nonsense/latest.json"), "w") as f:
+            json.dump({"app": "neils-nonsense", "version": v, "tag": f"neils-nonsense-v{v}",
+                       "asset": f"NeilsNonsense-{v}.apk",
+                       "url": f"https://github.com/neil-bh/app-releases/releases/download/neils-nonsense-v{v}/NeilsNonsense-{v}.apk",
                        "sha256": "ab" * 32, "size": 26889119, "date": top["date"], "notes_title": top["title"]}, f)
         sh(sys.executable, os.path.join(self.root, "tools", "check"), "--fix-index", cwd=self.root,
            env=dict(os.environ, APP_RELEASES_ROOT=self.root))
@@ -218,13 +218,13 @@ class Publish(unittest.TestCase):
         r = self.r
         key = b"AIza" + b"Ab1_-" * 6 + b"Ab1_X"
         with open(os.path.join(r.root, "tools/scan-allow.json"), "w") as f:
-            json.dump({"family-game-night": {"google_api_key": [{"sha256": hashlib.sha256(key).hexdigest(), "why": "t"}]}}, f)
+            json.dump({"neils-nonsense": {"google_api_key": [{"sha256": hashlib.sha256(key).hexdigest(), "why": "t"}]}}, f)
         apk = r.file("f.apk", b"PK\x05\x06" + b"\x00" * 18 + b"\x00" + key + b"\x00" + b"AIza" + b"Zy9_-" * 6 + b"Zy9_X")
-        p = r.run("publish", "family-game-night", "999999", apk, "--changelog", r.changelog("f", ["999999", "454186"]), "--dry-run")
+        p = r.run("publish", "neils-nonsense", "999999", apk, "--changelog", r.changelog("f", ["999999", "454186"]), "--dry-run")
         self.assertNotEqual(p.returncode, 0)              # a second, different key still blocks
         self.assertEqual(p.stdout.count("google_api_key at"), 1)
         apk = r.file("g.apk", b"PK\x05\x06" + b"\x00" * 18 + b"\x00" + key + b"\x00")
-        p = r.run("publish", "family-game-night", "999999", apk, "--changelog", r.changelog("f", ["999999", "454186"]), "--dry-run")
+        p = r.run("publish", "neils-nonsense", "999999", apk, "--changelog", r.changelog("f", ["999999", "454186"]), "--dry-run")
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)   # the allowed key alone passes
         apk = r.file("c.apk", b"PK\x05\x06" + b"\x00" * 18 + b"\x00" + key + b"\x00")
         p = r.run("publish", "claude-control-android", "9.0.0", apk, "--changelog", r.changelog("c", ["9.0.0"]), "--dry-run")
@@ -270,16 +270,16 @@ class Publish(unittest.TestCase):
         with open(os.path.join(r.root, "README.md")) as f:
             t = f.read()
         self.assertIn("Download for iOS/iPadOS (.ipa): coming soon", t)
-        self.assertNotIn('<b><a href="apps/family-game-night-ios/', t)
-        p = r.run("publish", "family-game-night-ios", "999999", self.ipa(), "--changelog", r.changelog("i", ["999999"]))
+        self.assertNotIn('<b><a href="apps/neils-nonsense-ios/', t)
+        p = r.run("publish", "neils-nonsense-ios", "999999", self.ipa(), "--changelog", r.changelog("i", ["999999"]))
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         with open(os.path.join(r.root, "README.md")) as f:
             t = f.read()
         at = [t.index(x) for x in ("Download for Android (.apk)</a>", "Download via Google Play</a>",
                                    "Download for iOS/iPadOS (.ipa)</a>", "Play in a browser</a>")]
         self.assertEqual(at, sorted(at))
-        self.assertNotIn('<b><a href="apps/family-game-night-ios/', t)
-        l, s = r.json("apps/family-game-night-ios/latest.json"), r.json("apps/family-game-night-ios/sidestore.json")
+        self.assertNotIn('<b><a href="apps/neils-nonsense-ios/', t)
+        l, s = r.json("apps/neils-nonsense-ios/latest.json"), r.json("apps/neils-nonsense-ios/sidestore.json")
         app = s["apps"][0]
         self.assertNotIn("marketplaceID", app)
         self.assertEqual(app["appPermissions"], {"entitlements": [], "privacy": {"NSMicrophoneUsageDescription": "Mic."}})
@@ -288,16 +288,26 @@ class Publish(unittest.TestCase):
                          ("2.1.0", "999999", l["url"], l["size"], "15.0"))
         self.assertEqual(r.run("check").returncode, 0)
         # the next version goes first and the last one stays
-        p = r.run("publish", "family-game-night-ios", "1000000", self.ipa(build="1000000"),
+        p = r.run("publish", "neils-nonsense-ios", "1000000", self.ipa(build="1000000"),
                   "--changelog", r.changelog("i", ["1000000", "999999"]))
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
-        got = [v["buildVersion"] for v in r.json("apps/family-game-night-ios/sidestore.json")["apps"][0]["versions"]]
-        self.assertEqual(got[:2], ["1000000", "999999"])  # real releases follow
+        for a in ("neils-nonsense-ios", "family-game-night-ios"):  # a source added under the old id goes on working
+            got = [v["buildVersion"] for v in r.json(f"apps/{a}/sidestore.json")["apps"][0]["versions"]]
+            self.assertEqual(got[:2], ["1000000", "999999"])  # real releases follow
+
+    def test_an_announcement_must_reach_older_copies_too(self):
+        r = self.r
+        self.assertEqual(r.run("check", "neils-nonsense-ios").returncode, 0)
+        with open(os.path.join(r.root, "apps/neils-nonsense-ios/announcements.json"), "w") as f:
+            json.dump({"id": 1, "title": "t", "body": "b"}, f)
+        p = r.run("check", "neils-nonsense-ios")
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn("announcements.json differs", p.stdout)
 
     def test_refuses_an_ipa_that_is_another_app_or_build(self):
         r = self.r
         for kw, said in (({"bundle": "com.example.other"}, "not app.onedevelopment.neilsnonsense"), ({"build": "5"}, "is build 5")):
-            p = r.run("publish", "family-game-night-ios", "999999", self.ipa(**kw), "--changelog", r.changelog("i", ["999999"]))
+            p = r.run("publish", "neils-nonsense-ios", "999999", self.ipa(**kw), "--changelog", r.changelog("i", ["999999"]))
             self.assertNotEqual(p.returncode, 0)
             self.assertIn(said, p.stderr)
         self.assertEqual(r.calls(), [])
@@ -326,9 +336,9 @@ class Publish(unittest.TestCase):
     def test_fgn_keeps_its_own_tag_scheme(self):
         r = self.r
         cl = r.changelog("f", ["999999", "454186"])
-        p = r.run("publish", "family-game-night", "999999", r.file("f.apk", b"PK\x05\x06" + b"\x00" * 18), "--changelog", cl, "--dry-run")
+        p = r.run("publish", "neils-nonsense", "999999", r.file("f.apk", b"PK\x05\x06" + b"\x00" * 18), "--changelog", cl, "--dry-run")
         self.assertEqual(p.returncode, 0, p.stderr)
-        self.assertIn("tag family-game-night-v999999, asset FamilyGameNight-999999.apk", p.stdout)
+        self.assertIn("tag neils-nonsense-v999999, asset NeilsNonsense-999999.apk", p.stdout)
 
 
 class Check(unittest.TestCase):
@@ -351,14 +361,14 @@ class Check(unittest.TestCase):
             json.dump(d, f)
 
     def test_latest_not_newest_changelog(self):
-        self.edit("apps/family-game-night/latest.json", lambda d: d.update(version="1"))
-        p = self.r.run("check", "family-game-night")
+        self.edit("apps/neils-nonsense/latest.json", lambda d: d.update(version="1"))
+        p = self.r.run("check", "neils-nonsense")
         self.assertNotEqual(p.returncode, 0)
         self.assertIn("not the newest CHANGELOG entry", p.stdout)
 
     def test_bad_url(self):
-        self.edit("apps/family-game-night/latest.json", lambda d: d.update(url="https://example.com/x.apk"))
-        p = self.r.run("check", "family-game-night")
+        self.edit("apps/neils-nonsense/latest.json", lambda d: d.update(url="https://example.com/x.apk"))
+        p = self.r.run("check", "neils-nonsense")
         self.assertNotEqual(p.returncode, 0)
         self.assertIn("url must be https://github.com/", p.stdout)
 
@@ -377,7 +387,7 @@ class Check(unittest.TestCase):
         self.assertIn("binaries are release assets", p.stdout)
 
     def test_stale_index(self):
-        self.edit("apps/family-game-night/latest.json", lambda d: d.update(date="2026-11-13"))
+        self.edit("apps/neils-nonsense/latest.json", lambda d: d.update(date="2026-11-13"))
         p = self.r.run("check")
         self.assertIn("README.md index is out of date", p.stdout)
 

@@ -2,8 +2,8 @@
  "name": "Neil's Nonsense",
  "subtitle": "A party phrase game for family and friends.",
  "description": "Read the nonsense out loud until somebody hears the real phrase. A party phrase game for family and friends: pass one phone round, play online, or play on your own.\n\nMade for players aged 13 and over. Mature 18+ cards are included and are off until an adult turns them on.",
- "iconURL": "https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/family-game-night-ios/logo.png",
- "website": "https://fgn-party-game.web.app/",
+ "iconURL": "https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/neils-nonsense-ios/logo.png",
+ "website": "https://neils-nonsense.web.app/",
  "tintColor": "#0E756B",
  "apps": [
   {
@@ -12,7 +12,7 @@
    "developerName": "One Development",
    "subtitle": "A party phrase game for family and friends.",
    "localizedDescription": "Read the nonsense out loud until somebody hears the real phrase. A party phrase game for family and friends: pass one phone round, play online, or play on your own.\n\nMade for players aged 13 and over. Mature 18+ cards are included and are off until an adult turns them on.",
-   "iconURL": "https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/family-game-night-ios/logo.png",
+   "iconURL": "https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/neils-nonsense-ios/logo.png",
    "tintColor": "#0E756B",
    "category": "games",
    "versions": [
