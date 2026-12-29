@@ -292,7 +292,7 @@ class Publish(unittest.TestCase):
                   "--changelog", r.changelog("i", ["1000000", "999999"]))
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         got = [v["buildVersion"] for v in r.json("apps/family-game-night-ios/sidestore.json")["apps"][0]["versions"]]
-        self.assertEqual(got, ["1000000", "999999"])
+        self.assertEqual(got[:2], ["1000000", "999999"])  # real releases follow
 
     def test_refuses_an_ipa_that_is_another_app_or_build(self):
         r = self.r

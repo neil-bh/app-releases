@@ -33,7 +33,7 @@ with your scores.
 
 1. **On the computer,** install [Sideloadly](https://sideloadly.io). On Windows, install
    [iTunes from Apple](https://www.apple.com/itunes/download/win64) first.
-2. **On the computer,** open [this page](https://github.com/neil-bh/app-releases#the-apps-and-projects) and click **Download for iOS/iPadOS (.ipa)**. *(If it says "coming soon", play in your browser for now.)*
+2. **On the computer,** open [this page](https://github.com/neil-bh/app-releases#the-apps-and-projects) and click **Download for iOS/iPadOS (.ipa)**.
 3. **Plug in** your iPhone or iPad. Unlock it and tap **Trust**.
 4. **Open Sideloadly,** drag the downloaded file into it, type in your Apple Account email and click **Start**.
 5. **On the iPhone or iPad,** allow the app to open (you only do this once):
