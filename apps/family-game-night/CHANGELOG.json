@@ -2,6 +2,15 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "522377",
+   "date": "2026-12-29",
+   "title": "Fixes and improvements",
+   "notes": [
+    "Our latest news now shows on the home screen",
+    "Fixes and improvements"
+   ]
+  },
+  {
    "version": "522341",
    "date": "2026-12-29",
    "title": "Fixes and improvements",

@@ -16,7 +16,7 @@ A party phrase game for family and friends, on Android, iPhone, iPad and [in the
 | For the app's updater | [latest.json](latest.json) (`https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/neils-nonsense/latest.json`) |
 
 <!-- latest:start (tools/publish writes this line) -->
-**Latest:** [Neil's Nonsense 522341](https://github.com/neil-bh/app-releases/releases/download/neils-nonsense-v522341/NeilsNonsense-522341.apk) (2026-12-29, 36.2 MB, SHA-256 `f1d9609226eba159dc91b3796e209b1ddc7f5ac175ee806e5a257791eb51f2d0`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=neils-nonsense&expanded=true)
+**Latest:** [Neil's Nonsense 522377](https://github.com/neil-bh/app-releases/releases/download/neils-nonsense-v522377/NeilsNonsense-522377.apk) (2026-12-29, 36.3 MB, SHA-256 `c334b1d01b1b806db673823b1807ebaf368baf83d9592425e6e258b62aeac600`) · [all releases](https://github.com/neil-bh/app-releases/releases?q=neils-nonsense&expanded=true)
 <!-- latest:end -->
 
 **Watch the trailer:**
