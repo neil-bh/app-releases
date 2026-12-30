@@ -4,6 +4,12 @@
 
 [About Claude Control for Windows](README.md) · [All apps](../../README.md#the-apps-and-projects)
 
+## 1.7.16 · 30 December 2026
+
+**The original icon, full size**
+
+- The app's icon is Claude Control's own again, large and clear, without the Windows badge in the corner. If Windows still shows the old one on a pinned button, unpin it and pin it again.
+
 ## 1.7.15 · 29 December 2026
 
 **Send wake signal**
