@@ -436,6 +436,20 @@ class Publish(unittest.TestCase):
         self.assertIn("version_name", p.stderr)
         self.assertEqual(r.calls(), [])
 
+    def test_a_changelog_without_names_keeps_the_published_ones(self):
+        r = self.r
+        had = {e["version"]: e["version_name"] for e in r.json("apps/neils-nonsense/CHANGELOG.json")["entries"] if "version_name" in e}
+        self.assertTrue(had)
+        p = r.run("publish", "neils-nonsense", "999999", r.file("g.apk", b"PK" + EXE), "--changelog", r.changelog("n", ["999999", *had]))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        now = {e["version"]: e.get("version_name") for e in r.json("apps/neils-nonsense/CHANGELOG.json")["entries"]}
+        self.assertEqual(now, {"999999": None, **had})
+
+    def test_a_web_address_in_a_note_stays_whole(self):
+        import applib
+        self.assertEqual(applib.md_text("a_b <i> https://example.com/a_b/#top, c*d"),
+                         "a\\_b \\<i\\> https://example.com/a_b/#top, c\\*d")
+
     def test_an_ipa_names_its_own_version(self):
         r = self.r
         p = r.run("publish", "neils-nonsense-ios", "999999", self.ipa(), "--changelog", r.changelog("i", ["999999"]))

@@ -76,6 +76,7 @@ def publish(a):
     except (OSError, ValueError) as e:
         raise L.Problem(f"cannot read the changelog {src}: {e}")
     cl = L.normalise_changelog(cl, app["id"])
+    L.keep_names(cl, os.path.join(d, "CHANGELOG.json"))
     errs = L.check_changelog(cl, app["id"])
     if errs:
         raise L.Problem(f"the changelog {src} is not right: " + "; ".join(errs[:5]))

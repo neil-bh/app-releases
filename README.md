@@ -97,7 +97,8 @@ Neil's Nonsense has its own short [install guide](apps/neils-nonsense/INSTALL.md
 - **The apps are not part of the MIT licence.** The licence covers this repository's own files (`tools/`, `docs/`, the page
   text). Each app's page says what it is and under what terms it is offered.
 - **A small project, looked after in spare time.** Answers may take a few days.
-- Windows apps are 64-bit Windows 10/11 only; the Android apps need Android 10 or newer (see each app's page).
+- Windows apps are 64-bit Windows 10/11 only; Claude Control for Android needs Android 10 or newer, and
+  Neil's Nonsense Android 7 or newer.
 
 ## How it works
 

@@ -211,6 +211,18 @@ def normalise_changelog(doc, app_id):
     return out
 
 
+def keep_names(changelog, published):
+    """Gives entries the version_name the published CHANGELOG.json has for them, when the caller's changelog has none."""
+    try:
+        old = read_json(published)
+    except (OSError, ValueError):
+        return
+    for e in changelog["entries"]:
+        name = version_name(old, e["version"])
+        if name and "version_name" not in e:
+            e["version_name"] = name
+
+
 def version_name(changelog, version):
     """The name people know a version by (a CHANGELOG entry's optional "version_name"), or None. The feed's own
     `version` is what installed apps compare, so it may be a build number that means nothing to a person."""
@@ -270,7 +282,11 @@ def changelog_page(a, changelog, others=()):
 
 
 def md_text(s):
-    """Plain words made safe inside Markdown: nothing in a release note may turn into markup."""
+    """Plain words made safe inside Markdown: nothing in a release note may turn into markup. A web address made only
+    of harmless characters stays as it is, because GitHub would put the backslashes into its link."""
+    url = r"(https?://[A-Za-z0-9./_#?=&%+~-]+)"
+    if re.search(url, s):
+        return "".join(x if i % 2 else md_text(x) for i, x in enumerate(re.split(url, s)))
     return re.sub(r"([\\`*_\[\]<>|~#])", r"\\\1", html.escape(s, quote=False).replace("&lt;", "<").replace("&gt;", ">"))
 
 
