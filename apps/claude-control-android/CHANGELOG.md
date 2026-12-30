@@ -4,6 +4,12 @@
 
 [About Claude Control for Android](README.md) · [All apps](../../README.md#the-apps-and-projects)
 
+## 1.15.1 · 30 December 2026
+
+**The original icon, full size**
+
+- The app's icon is Claude Control's own again, large and clear, without the phone badge in the corner. Themed icons and the car use it too.
+
 ## 1.15.0 · 29 December 2026
 
 **Shared file links open in the app**

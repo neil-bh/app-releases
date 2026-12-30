@@ -1,12 +1,12 @@
 {
  "app": "cc-companion",
- "version": "1.15.0",
- "tag": "claude-control-android-v1.15.0",
- "asset": "ClaudeControlAndroid-1.15.0.apk",
- "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.15.0/ClaudeControlAndroid-1.15.0.apk",
- "sha256": "44cbe2f7f657bf0ccc0f6c7dfd488166610f895b70c0a97e475d0357fc6937c9",
- "size": 27007764,
- "date": "2026-12-29",
- "notes_title": "Shared file links open in the app",
+ "version": "1.15.1",
+ "tag": "claude-control-android-v1.15.1",
+ "asset": "ClaudeControlAndroid-1.15.1.apk",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.15.1/ClaudeControlAndroid-1.15.1.apk",
+ "sha256": "c7644a0d5d996f23d1c6516ce67ce4915b8e911d58bf300460daf339a90941e3",
+ "size": 26990624,
+ "date": "2026-12-30",
+ "notes_title": "The original icon, full size",
  "min_os": "Android 10"
 }
