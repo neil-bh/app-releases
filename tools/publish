@@ -14,8 +14,9 @@ Then, in this order (so latest.json never names an asset that is not there):
   1. gh release create <tag> with the file named <asset> (app.json templates; default <id>-v<version> and
      <asset_name>-<version>.<ext>), not marked as the repo's Latest (the repo is shared by several apps),
   2. reads the release back and checks the asset's name and size,
-  3. writes apps/<id>/latest.json, CHANGELOG.json, the README's Latest line and the root README's index (and, for an
-     iPhone app with "sidestore" in its app.json, sidestore.json from what the .ipa says about itself),
+  3. writes apps/<id>/latest.json, CHANGELOG.json, CHANGELOG.md (the same, as a page to read), the README's Latest
+     line and the root README's index (and, for an iPhone app with "sidestore" in its app.json, sidestore.json from
+     what the .ipa says about itself),
   4. commits those paths (by name) and pushes to main.
 --dry-run does every check and prints the commands and the files it would write; it creates no release, writes
 nothing in the repo, commits nothing and pushes nothing. APP_RELEASES_REPO overrides the GitHub repo (tests).
@@ -113,6 +114,8 @@ def publish(a):
         raise L.Problem("the record would not pass tools/check: " + "; ".join(errs))
 
     ipa = L.read_ipa(a.file) if app.get("sidestore") else None
+    if ipa and "version_name" not in newest and L.VNAME_RE.fullmatch(str(ipa["version"])):
+        newest["version_name"] = ipa["version"]  # the pages show the version people know; the .ipa says what it is
 
     def source_for(aid):
         """The SideStore source of feed <aid> as its files are now: read again after the pull, which may bring news."""
@@ -138,7 +141,8 @@ def publish(a):
             msource = source_for(mid)
         mirrors.append((mid, mlatest, mcl, msource))
     rel = {p: os.path.join(L.ROOT, p) for p in (f"apps/{app['id']}/latest.json", f"apps/{app['id']}/CHANGELOG.json",
-                                                 f"apps/{app['id']}/README.md", "README.md")}
+                                                 f"apps/{app['id']}/CHANGELOG.md", f"apps/{app['id']}/README.md",
+                                                 "README.md")}
     if source:
         rel[f"apps/{app['id']}/sidestore.json"] = os.path.join(L.ROOT, f"apps/{app['id']}/sidestore.json")
     for mid, _l, _c, msource in mirrors:
@@ -148,9 +152,9 @@ def publish(a):
     if dirty and not dry:
         raise L.Problem("these files have uncommitted changes; commit or discard them first:\n" + dirty)
     notes = L.notes_text(newest, a.notes_from_changelog)
-    title = f"{app['name']} {version}"
+    title = L.release_title(app, version, cl)
 
-    say(f"{'DRY RUN: ' if dry else ''}{app['name']} {version}")
+    say(f"{'DRY RUN: ' if dry else ''}{title}")
     say(f"  file     {a.file} ({size} bytes, {size / 1048576:.1f} MB)")
     say(f"  sha256   {sha}")
     say(f"  release  {L.REPO} tag {tag}, asset {asset}")
@@ -192,16 +196,20 @@ def publish(a):
         if source:
             new[f"apps/{app['id']}/sidestore.json"] = source_for(app["id"])
         with open(rel[f"apps/{app['id']}/README.md"], encoding="utf-8") as f:
-            new[f"apps/{app['id']}/README.md"] = L.app_readme(f.read(), app, latest)
+            new[f"apps/{app['id']}/README.md"] = L.app_readme(f.read(), app, latest, cl)
+        new[f"apps/{app['id']}/CHANGELOG.md"] = L.changelog_page(app, cl, L.row_mates(app))
         if dry:
             # the index as it would be: computed against a scratch copy of apps/ with the new latest.json in it
             shadow = os.path.join(tmp, "shadow")
             shutil.copytree(os.path.join(L.ROOT, "apps"), os.path.join(shadow, "apps"))
-            L.write_json(os.path.join(shadow, "apps", app["id"], "latest.json"), latest)
             idx_root = shadow
         else:
-            L.write_json(rel[f"apps/{app['id']}/latest.json"], latest)
             idx_root = L.ROOT
+        # the index reads these three (the version's name, and which what's-new page is there), so they go first
+        L.write_json(os.path.join(idx_root, "apps", app["id"], "latest.json"), latest)
+        L.write_json(os.path.join(idx_root, "apps", app["id"], "CHANGELOG.json"), cl)
+        with open(os.path.join(idx_root, "apps", app["id"], "CHANGELOG.md"), "w", encoding="utf-8") as f:
+            f.write(new[f"apps/{app['id']}/CHANGELOG.md"])
         for mid, mlatest, mcl, msource in mirrors:
             if msource:
                 new[f"apps/{mid}/sidestore.json"] = source_for(mid)

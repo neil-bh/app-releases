@@ -33,5 +33,6 @@
    "tag": "family-game-night-v{version}",
    "asset": "FamilyGameNight-{version}.apk"
   }
- ]
+ ],
+ "featured": true
 }

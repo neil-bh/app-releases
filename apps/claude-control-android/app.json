@@ -5,7 +5,7 @@
  "ext": "apk",
  "asset_name": "ClaudeControlAndroid",
  "min_os": "Android 10",
- "summary": "Claude Control on your Android phone: your sessions, usage, widgets and approvals, and Claude Control in Android Auto.",
+ "summary": "Claude Control on your Android phone: your Claude Code sessions, usage, widgets and approvals, and Claude Control in Android Auto. The maintainer's own build: to set up your own, start at the project's GitHub page.",
  "mirror": [
   "cc-companion"
  ],

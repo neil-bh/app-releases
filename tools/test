@@ -11,6 +11,7 @@ import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, os.path.join(HERE, "tools"))
 
 FAKE_GH = r'''#!/usr/bin/env python3
 import json, os, shutil, sys
@@ -162,11 +163,18 @@ class Publish(unittest.TestCase):
         self.assertEqual(l["notes_title"], "Title 9.0.0")
         self.assertEqual(r.json("apps/claude-control-windows/CHANGELOG.json")["app"], "claude-control-windows")
         with open(os.path.join(r.root, "README.md")) as f:
-            self.assertIn("<b>9.0.0</b> · 2026-11-18 · 0.0 MB<br><a href=\"https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v9.0.0/", f.read())
+            self.assertIn("<b>9.0.0</b> · 18 Nov 2026<br><a href=\"https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v9.0.0/", f.read())
         with open(os.path.join(r.root, "README.md")) as f:
             self.assertIn("https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v9.0.0/", f.read())
         with open(os.path.join(r.root, "apps/claude-control-windows/README.md")) as f:
             self.assertIn("Claude Control for Windows 9.0.0", f.read())
+        # the release notes as a page to read, committed with the rest, and the table links to it
+        with open(os.path.join(r.root, "apps/claude-control-windows/CHANGELOG.md")) as f:
+            page = f.read()
+        self.assertIn("## 9.0.0 · 18 November 2026", page)
+        self.assertIn("**Title 9.0.0**\n\n- note 9.0.0", page)
+        with open(os.path.join(r.root, "README.md")) as f:
+            self.assertIn('<a href="apps/claude-control-windows/CHANGELOG.md">', f.read())
         # committed and pushed: origin has it, the tree is clean, and tools/check passes on the result
         self.assertEqual(sh("git", "rev-parse", "main", cwd=r.origin).stdout.strip(), r.head())
         self.assertEqual(sh("git", "status", "--porcelain", cwd=r.root).stdout, "")
@@ -384,6 +392,59 @@ class Publish(unittest.TestCase):
             self.assertIn(said, p.stderr)
         self.assertEqual(r.calls(), [])
 
+    def named_changelog(self, name):
+        p = os.path.join(self.r.tmp, "cl-named.json")
+        with open(p, "w") as f:
+            json.dump({"app": "x", "entries": [
+                {"version": "999999", "date": "2026-12-29", "title": "Fixes and improvements",
+                 "notes": ["A <new> *thing*", "Fixes and improvements"], "version_name": name},
+                {"version": "999000", "date": "2026-12-01", "title": "Older", "notes": []}]}, f)
+        return p
+
+    def test_version_name_is_what_people_see_and_the_feed_keeps_the_build(self):
+        r = self.r
+        p = r.run("publish", "neils-nonsense", "999999", r.file("g.apk", b"PK" + EXE), "--changelog", self.named_changelog("7.8.9"))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        l = r.json("apps/neils-nonsense/latest.json")
+        self.assertEqual(l["version"], "999999")  # installed copies compare this: never the name
+        self.assertNotIn("version_name", l)
+        self.assertEqual(sorted(l), sorted(r.json("apps/family-game-night/latest.json")))
+        self.assertEqual(r.json("apps/neils-nonsense/CHANGELOG.json")["entries"][0]["version_name"], "7.8.9")
+        with open(os.path.join(r.root, "README.md")) as f:
+            t = f.read()
+        self.assertIn("<b>7.8.9</b> · 29 Dec 2026<br>", t)
+        self.assertNotIn("<b>999999</b>", t)
+        self.assertIn("neils-nonsense-v999999/NeilsNonsense-999999.apk", t)  # the tag and the file keep the build
+        with open(os.path.join(r.root, "apps/neils-nonsense/README.md")) as f:
+            t = f.read()
+        self.assertIn("[Download Neil's Nonsense 7.8.9 (.apk)]", t)
+        self.assertIn("Build 999999. To check the download", t)
+        with open(os.path.join(r.root, "apps/neils-nonsense/CHANGELOG.md")) as f:
+            t = f.read()
+        self.assertIn("## 7.8.9 · 29 December 2026\n\n- A \\<new\\> \\*thing\\*\n- Fixes and improvements\n\nBuild 999999.", t)
+        self.assertNotIn("**Fixes and improvements**", t)  # a title that is also a note is said once
+        self.assertIn("## 999000 · 1 December 2026\n\n**Older**", t)  # no name: the version, as before
+        create = [c for c in r.calls() if c[:2] == ["release", "create"]][0]
+        self.assertEqual(create[create.index("--title") + 1], "Neil's Nonsense 7.8.9 (build 999999)")
+        self.assertEqual(sh("git", "status", "--porcelain", cwd=r.root).stdout, "")
+        self.assertEqual(r.run("check").returncode, 0)
+
+    def test_a_bad_version_name_is_refused(self):
+        r = self.r
+        p = r.run("publish", "neils-nonsense", "999999", r.file("g.apk", b"PK" + EXE), "--changelog", self.named_changelog("two point four"))
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn("version_name", p.stderr)
+        self.assertEqual(r.calls(), [])
+
+    def test_an_ipa_names_its_own_version(self):
+        r = self.r
+        p = r.run("publish", "neils-nonsense-ios", "999999", self.ipa(), "--changelog", r.changelog("i", ["999999"]))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertEqual(r.json("apps/neils-nonsense-ios/CHANGELOG.json")["entries"][0]["version_name"], "2.1.0")
+        with open(os.path.join(r.root, "apps/neils-nonsense-ios/README.md")) as f:
+            self.assertIn("[Download Neil's Nonsense 2.1.0 (.ipa)]", f.read())
+        self.assertEqual(r.json("apps/neils-nonsense-ios/latest.json")["version"], "999999")
+
     def test_wrong_kind_of_file(self):
         r = self.r
         p = r.run("publish", "claude-control-android", "9.0.0", r.file("c.exe", EXE), "--changelog", r.changelog("c", ["9.0.0"]), "--dry-run")
@@ -457,6 +518,59 @@ class Check(unittest.TestCase):
             f.write(EXE)
         p = self.r.run("check", "rbv-control")
         self.assertIn("binaries are release assets", p.stdout)
+
+    def index(self):
+        import re
+        with open(os.path.join(self.r.root, "README.md")) as f:
+            t = f.read()
+        return t[t.index("<!-- index:start"):t.index("<!-- index:end -->")], re
+
+    def test_the_table_fits_a_phone_and_the_featured_app_is_first(self):
+        t, re = self.index()
+        for row in t.split("<tr>")[1:]:
+            self.assertEqual(row.count("<td"), 2)  # the logo, then everything else: a third column ran off a phone
+            self.assertEqual(re.findall(r'<td width="(\d+)"', row), ["64"])  # only the logo column has a fixed width
+        names = re.findall(r'<td valign="top"><b>(?:<a [^>]*>)?([^<]+)', t)
+        self.assertEqual(names[0], "Neil's Nonsense")  # app.json "featured"
+        self.assertEqual(names[1:5], ["Claude Control for Android", "Claude Control for Windows", "RBV Control", "Tunnel Control"])
+        self.assertNotIn("Family Game Night", t)
+        self.assertNotIn("CC Companion", t)
+        self.edit("apps/neils-nonsense/app.json", lambda d: d.pop("featured"))
+        sh(sys.executable, os.path.join(self.r.root, "tools", "check"), "--fix-index", cwd=self.r.root)
+        t, re = self.index()
+        self.assertEqual(re.findall(r'<td valign="top"><b>(?:<a [^>]*>)?([^<]+)', t)[0], "Claude Control for Android")
+
+    def test_whats_new_page_is_optional_but_never_stale(self):
+        r = self.r
+        md = os.path.join(r.root, "apps/neils-nonsense/CHANGELOG.md")
+        os.remove(md)  # an app that has not been published since the page existed
+        sh(sys.executable, os.path.join(r.root, "tools", "check"), "--fix-index", cwd=r.root)
+        os.remove(md)
+        p = r.run("check")
+        self.assertIn("README.md index is out of date", p.stdout)  # the table must not link to a page that is gone
+        with open(os.path.join(r.root, "README.md")) as f:
+            t = f.read()
+        import applib
+        with open(os.path.join(r.root, "README.md"), "w") as f:
+            f.write(applib.root_readme(t, r.root))
+        with open(os.path.join(r.root, "README.md")) as f:
+            self.assertIn('<a href="apps/neils-nonsense/CHANGELOG.json">', f.read())
+        self.assertEqual(r.run("check").returncode, 0)
+        with open(md, "w") as f:
+            f.write("# edited by hand\n")
+        p = r.run("check", "neils-nonsense")
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn("CHANGELOG.md is out of date", p.stdout)
+
+    def test_stale_latest_line(self):
+        p = os.path.join(self.r.root, "apps/neils-nonsense/README.md")
+        with open(p) as f:
+            t = f.read()
+        with open(p, "w") as f:
+            f.write(t.replace("**Latest:** [Download", "**Latest:** [Get"))
+        c = self.r.run("check", "neils-nonsense")
+        self.assertNotEqual(c.returncode, 0)
+        self.assertIn("README.md is out of date", c.stdout)
 
     def test_stale_index(self):
         self.edit("apps/neils-nonsense/latest.json", lambda d: d.update(date="2026-11-13"))

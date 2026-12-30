@@ -5,7 +5,7 @@
  "ext": "exe",
  "asset_name": "TunnelControl",
  "min_os": "Windows 10",
- "summary": "Keeps the SSH forwards from a Windows PC to the Dell up (Rojo, Studio MCP and friends), from the notification area.",
+ "summary": "A Windows tray app that keeps SSH port forwards to a server running and checks that each one really works. The maintainer's own build: to set up your own, start at the project's GitHub page.",
  "links": [
   {
    "label": "GitHub",

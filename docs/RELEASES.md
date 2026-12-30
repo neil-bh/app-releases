@@ -11,7 +11,8 @@ apps/<app-id>/
   app.json        who the app is: id, name, platform, ext, asset_name, summary, min_os?, links?, tag?, asset?
   logo.png        128 px logo, shown in the root README's table and on the app's page
   README.md       what it is, how to install and update it; its "Latest" line is written by tools/publish
-  CHANGELOG.json  {app: <app-id>, entries: [{version, date, title, notes[]}]}, newest first
+  CHANGELOG.json  {app: <app-id>, entries: [{version, date, title, notes[], version_name?}]}, newest first
+  CHANGELOG.md    the same as a page people can read ("What's new"), written by tools/publish
   latest.json     what an app reads to update itself (below); present once something is published
   sidestore.json  an iPhone app's source for SideStore and AltStore (below), written by tools/publish
   ...             any other release document (install guide, screenshots, known issues) may sit beside these
@@ -35,6 +36,23 @@ moved to the uniform scheme with build numbers as versions, ADR-0020 in its proj
 | `neils-nonsense` | Neil's Nonsense | Android |
 | `neils-nonsense-ios` | Neil's Nonsense, in the same table row | iPhone and iPad |
 | `family-game-night`, `family-game-night-ios` | old feeds of the two above, not listed (`superseded_by`) | Android; iPhone and iPad |
+
+## What people see: `version_name`, `CHANGELOG.md`, `featured`
+
+All three are optional and change nothing an installed app reads.
+
+- **`version_name`** is for an app whose feed `version` is a build number. `latest.json` keeps the build number, because
+  installed copies compare it. Give the newest entry of the changelog you pass to `tools/publish` one more field,
+  `"version_name": "2.4.0"` (letters, digits, dots, `+` and `-`), and the home table, the app's "Latest" line, its
+  "What's new" page and the GitHub release title show 2.4.0, with the build number beside it where it helps. Without
+  it they show `version`, as before. For an `.ipa` with `sidestore`, `tools/publish` fills it in from the file itself.
+- **`CHANGELOG.md`** is `CHANGELOG.json` as a page, written and committed by `tools/publish` on every release; the
+  table's "What's new" links to it, or to `CHANGELOG.json` while there is none. Never edit it.
+  `tools/check --fix-index` rewrites it, the "Latest" lines and the table from the files as they are.
+- **`"featured": true`** in `app.json` lists that app first in the home table; the rest follow in order of id.
+
+A download link reads "Download for Android (.apk)", "Download for Windows (.exe)" or "Download for iPhone and iPad
+(.ipa)" unless `app.json` has its own `download_label`.
 
 ## One app on several systems
 
@@ -94,11 +112,11 @@ the next one is published. It can go after that.
 6. Install as the app already does (swap and restart on Windows, the package installer on Android).
 
 Never put a token in an app: the repo is public and needs none. If GitHub cannot be reached, an app may fall back
-to its old source (the Dell, over Tailscale) and say where the update came from.
+to its old source (the maintainer's private server) and say where the update came from.
 
 ## Publishing a release
 
-Only from the Dell, by the owner (or with his go-ahead): it is an outward publication.
+Only by the maintainer (or with his go-ahead): it is an outward publication.
 
 ```
 tools/publish <app-id> <version> <file> --changelog <the app's own CHANGELOG.json> --notes-from-changelog --dry-run
@@ -109,7 +127,7 @@ It refuses unless the changelog's newest entry is `<version>`, the file is the a
 (ASCII and UTF-16, and every member of an APK/zip) finds no private key, GitHub/Tailscale/Anthropic/OpenAI/AWS/Slack/
 Google token, JWT, bearer token or `password=`-style assignment (it prints only the pattern's name and offset). Then
 it creates the release (not marked as the repo's Latest: the repo serves several apps), reads it back to check the
-asset, writes `latest.json`, `CHANGELOG.json` and both READMEs, commits those paths and pushes. Apps see the release
+asset, writes `latest.json`, `CHANGELOG.json`, `CHANGELOG.md` and both READMEs, commits those paths and pushes. Apps see the release
 once the push lands. A version is never re-published: publish a new version instead.
 
 `tools/check` validates every app folder offline; `tools/test` tests both tools with a fake `gh` (never GitHub).

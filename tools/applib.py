@@ -3,7 +3,8 @@
 Every app lives in apps/<id>/:
   app.json        who it is: {id, name, platform, ext, asset_name, tag?, asset?, min_os?, summary}
   README.md       what it is and how to install it; its "Latest" line is written by tools/publish
-  CHANGELOG.json  {app: <id>, entries: [{version, date, title, notes[]}]}, newest first
+  CHANGELOG.json  {app: <id>, entries: [{version, date, title, notes[], version_name?}]}, newest first
+  CHANGELOG.md    the same as a page people can read, written by tools/publish
   latest.json     {app, version, tag, asset, url, sha256, size, date, notes_title, min_os?} once something is published
   sidestore.json  an iPhone app's SideStore/AltStore source (app.json "sidestore"), written by tools/publish
 The binaries themselves are GitHub Release assets, never committed.
@@ -27,6 +28,7 @@ VER_RE = re.compile(r"\d{1,9}(\.\d{1,6}){0,3}")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 SHA_RE = re.compile(r"[0-9a-f]{64}")
 EXT_RE = re.compile(r"[a-z0-9]{1,8}")
+VNAME_RE = re.compile(r"[0-9A-Za-z][0-9A-Za-z.+-]{0,23}")  # a version as people know it: 2.4.0
 NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,60}")
 DEFAULT_TAG = "{id}-v{version}"
 DEFAULT_ASSET = "{asset_name}-{version}.{ext}"
@@ -35,6 +37,7 @@ INDEX_START, INDEX_END = "<!-- index:start (tools/publish writes this table) -->
 LATEST_START, LATEST_END = "<!-- latest:start (tools/publish writes this line) -->", "<!-- latest:end -->"
 MAX_SIZE = 500 * 1048576
 SIDESTORE_KEYS = ("bundle_id", "developer", "subtitle", "description", "tint", "website")
+LOGO_PX = 64  # the logo column of the home table: small enough to leave a phone its words
 SIDESTORE_KEPT = 5  # versions kept in a source, so a player can go back
 
 
@@ -119,6 +122,8 @@ def check_app(a, app_id):
     errs += check_links(a.get("links", []), "links")
     errs += check_links(a.get("download_links", []), "download_links")
     errs += check_links(a.get("play_links", []), "play_links")
+    if "featured" in a and not isinstance(a["featured"], bool):
+        errs.append("featured must be true or false")
     for k in ("download_label", "listed_with"):
         if k in a and (not isinstance(a[k], str) or not a[k].strip()):
             errs.append(f"{k} must be a non-empty string")
@@ -186,6 +191,8 @@ def check_changelog(doc, app_id):
         n = e.get("notes")
         if not isinstance(n, list) or not all(isinstance(x, str) for x in n):
             errs.append(f"{where} ({v}): notes must be a list of strings")
+        if "version_name" in e and not (isinstance(e["version_name"], str) and VNAME_RE.fullmatch(e["version_name"])):
+            errs.append(f"{where} ({v}): version_name must be a short version such as 2.4.0")
     return errs
 
 
@@ -199,7 +206,72 @@ def normalise_changelog(doc, app_id):
         if isinstance(e, dict):
             out["entries"].append({"version": str(e.get("version", "")), "date": str(e.get("date", "")),
                                    "title": e.get("title"), "notes": e.get("notes") if e.get("notes") is not None else []})
+            if e.get("version_name") is not None:  # optional: the version as people know it (docs/RELEASES.md)
+                out["entries"][-1]["version_name"] = e["version_name"]
     return out
+
+
+def version_name(changelog, version):
+    """The name people know a version by (a CHANGELOG entry's optional "version_name"), or None. The feed's own
+    `version` is what installed apps compare, so it may be a build number that means nothing to a person."""
+    for e in (changelog or {}).get("entries") or []:
+        if isinstance(e, dict) and str(e.get("version")) == str(version):
+            n = e.get("version_name")
+            return n if isinstance(n, str) and VNAME_RE.fullmatch(n) and n != str(version) else None
+    return None
+
+
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December")
+
+
+def nice_date(d, short=True):
+    """2026-12-29 as "29 Dec 2026" ("29 December 2026" when not short); anything else comes back as it is."""
+    if not DATE_RE.fullmatch(str(d)):
+        return str(d)
+    y, m, day = (int(x) for x in d.split("-"))
+    if not 1 <= m <= 12:
+        return d
+    return f"{day} {MONTHS[m - 1][:3] if short else MONTHS[m - 1]} {y}"
+
+
+def release_title(a, version, changelog=None):
+    """The title of a GitHub release: the app and the version people know, with the feed's number when they differ."""
+    n = version_name(changelog, version)
+    return f"{a['name']} {n} (build {version})" if n else f"{a['name']} {version}"
+
+
+def changelog_page(a, changelog, others=()):
+    """apps/<id>/CHANGELOG.md: CHANGELOG.json as a page people can read. `others` are the apps that share its row
+    (the same app for another system), each with its own page."""
+    out = [f"# What's new in {a['name']}", "",
+           "<!-- Written by tools/publish from CHANGELOG.json. Do not edit: the next release replaces it. -->", ""]
+    nav = [f"[About {a['name']}](README.md)", "[All apps](../../README.md#the-apps-and-projects)"]
+    out += [" · ".join(nav), ""]
+    if others:
+        system = lambda x: DOWNLOAD_FOR.get(x["ext"], x["platform"])
+        out += [f"These are the {system(a)} releases. " + " ".join(
+            f"{system(o)}: [what's new](../{o['id']}/CHANGELOG.md)." for o in others), ""]
+    entries = [e for e in changelog.get("entries") or [] if isinstance(e, dict)]
+    if not entries:
+        out += ["Nothing published yet.", ""]
+    for e in entries:
+        v, n = str(e.get("version", "")), version_name(changelog, e.get("version"))
+        out += [f"## {n or v} · {nice_date(str(e.get('date', '')), short=False)}", ""]
+        notes = [x.strip() for x in e.get("notes") or [] if isinstance(x, str) and x.strip()]
+        title = (e.get("title") or "").strip()
+        if title and title not in notes:
+            out += [f"**{md_text(title)}**", ""]
+        out += [f"- {md_text(x)}" for x in notes]
+        if n:
+            out += ["" if notes else None, f"Build {v}."]
+        out += [""]
+    return "\n".join(x for x in out if x is not None).rstrip("\n") + "\n"
+
+
+def md_text(s):
+    """Plain words made safe inside Markdown: nothing in a release note may turn into markup."""
+    return re.sub(r"([\\`*_\[\]<>|~#])", r"\\\1", html.escape(s, quote=False).replace("&lt;", "<").replace("&gt;", ">"))
 
 
 def notes_text(entry, full):
@@ -303,11 +375,26 @@ def check_sidestore(doc, a, latest):
 
 
 # ------------------------------------------------------------------------------------------------ READMEs
-def latest_line(a, l):
+DOWNLOAD_FOR = {"apk": "Android", "exe": "Windows", "ipa": "iPhone and iPad"}
+
+
+def download_label(a):
+    """The words on an app's download link: app.json "download_label", or one that names the system."""
+    if a.get("download_label"):
+        return a["download_label"]
+    return f"Download for {DOWNLOAD_FOR[a['ext']]} (.{a['ext']})" if a["ext"] in DOWNLOAD_FOR else f"Download .{a['ext']}"
+
+
+def latest_line(a, l, changelog=None):
+    """The "Latest" block of an app's page: the download first, in words a person can act on, then what is needed
+    to check the file by hand."""
     if not l:
         return "**Latest:** nothing published here yet."
-    return (f"**Latest:** [{a['name']} {l['version']}]({l['url']}) ({l['date']}, {l['size'] / 1048576:.1f} MB, "
-            f"SHA-256 `{l['sha256']}`) · [all releases](https://github.com/{REPO}/releases?q={a['id']}&expanded=true)")
+    n = version_name(changelog, l["version"])
+    return (f"**Latest:** [Download {a['name']} {n or l['version']} (.{a['ext']})]({l['url']}) · {nice_date(l['date'])} · "
+            f"{l['size'] / 1048576:.1f} MB · [What's new](CHANGELOG.md) · "
+            f"[all releases](https://github.com/{REPO}/releases?q={a['id']}&expanded=true)\n\n"
+            + (f"Build {l['version']}. " if n else "") + f"To check the download, its SHA-256 is `{l['sha256']}`")
 
 
 def with_block(text, start, end, body):
@@ -319,8 +406,8 @@ def with_block(text, start, end, body):
     return text.rstrip("\n") + "\n\n" + block + "\n"
 
 
-def app_readme(text, a, l):
-    return with_block(text, LATEST_START, LATEST_END, latest_line(a, l))
+def app_readme(text, a, l, changelog=None):
+    return with_block(text, LATEST_START, LATEST_END, latest_line(a, l, changelog))
 
 
 def check_links(links, where):
@@ -376,8 +463,9 @@ def logo_path(app_id, root=ROOT):
 
 def index_table(root=ROOT):
     """One table for the apps (with their latest build) and the public projects (with their links), as an HTML table:
-    GitHub squeezes the logo of a Markdown table's narrow first column to a sliver, but honours a td width. Columns:
-    the logo alone, the name with its platform or kind, then what it is, the latest build and the links."""
+    GitHub squeezes the logo of a Markdown table's narrow first column to a sliver, but honours a td width. Two
+    columns only, the logo and everything else, so that on a phone the words and the download links keep the width:
+    a third fixed column pushed them off the side of the screen. An app with "featured" in its app.json comes first."""
     esc = lambda s: html.escape(s, quote=False)
     rows = []
 
@@ -389,8 +477,8 @@ def index_table(root=ROOT):
         return f'<a href="{url}">{pic}{esc(label)}</a>'
 
     def row(img, name, kind, body):
-        rows.append(f'<tr>\n<td width="112" align="center" valign="middle">{img}</td>\n'
-                    f'<td width="220" valign="middle">{name}<br>{esc(kind)}</td>\n<td valign="middle">{body}</td>\n</tr>')
+        rows.append(f'<tr>\n<td width="{LOGO_PX}" align="center" valign="top">{img}</td>\n'
+                    f'<td valign="top">{name}<br>{esc(kind)}<br><br>{body}</td>\n</tr>')
 
     apps, partners = [], {}
     for app_id in app_ids(root):
@@ -404,40 +492,88 @@ def index_table(root=ROOT):
             partners.setdefault(a["listed_with"], []).append(a)  # the same app for another system: one row for both
         else:
             apps.append((app_id, a))
+    apps.sort(key=lambda x: (not x[1].get("featured"), x[0]))
 
-    def latest_of(app_id):
-        lp = os.path.join(app_dir(app_id, root), "latest.json")
-        return read_json(lp) if os.path.exists(lp) else None
+    def read(app_id, name):
+        p = os.path.join(app_dir(app_id, root), name)
+        try:
+            return read_json(p) if os.path.exists(p) else None
+        except ValueError:
+            return None
+
+    def size(l):
+        return f'{l["size"] / 1048576:.1f}&nbsp;MB'
 
     for app_id, a in apps:
-        l = latest_of(app_id)
+        l = read(app_id, "latest.json")
         logo = logo_path(app_id, root)
-        img = f'<a href="apps/{app_id}/README.md"><img src="{logo}" width="96" alt=""></a>' if logo else ""
+        img = f'<a href="apps/{app_id}/README.md"><img src="{logo}" width="{LOGO_PX}" alt=""></a>' if logo else ""
         name = f'<b><a href="apps/{app_id}/README.md">{esc(a["name"])}</a></b>'
         if l:
-            body = (f'{esc(a["summary"])}<br><br><b>{esc(l["version"])}</b> · {esc(l["date"])} · '
-                    f'{l["size"] / 1048576:.1f} MB<br>{link(l["url"], a.get("download_label", "Download ." + a["ext"]), "download")}')
+            shown = version_name(read(app_id, "CHANGELOG.json"), l["version"]) or l["version"]
+            many = a.get("download_links") or a.get("play_links") or partners.get(app_id)
+            body = f'{esc(a["summary"])}<br><br><b>{esc(shown)}</b> · {esc(nice_date(l["date"]))}'
+            # every download has a line of its own, then one line of the lesser links: nothing to hunt for on a phone
+            body += f'<br>{link(l["url"], download_label(a), "download")} · {size(l)}'
             for x in a.get("download_links", []):
                 body += f'<br>{link(x["url"], x["label"], "download")}' + (f' ({esc(x["note"])})' if x.get("note") else "")
             for b in partners.get(app_id, []):
-                bl, label = latest_of(b["id"]), b.get("download_label", "Download ." + b["ext"])
-                body += "<br>" + (link(bl["url"], label, "download") if bl else f"{esc(label)}: coming soon")
+                bl, label = read(b["id"], "latest.json"), download_label(b)
+                body += "<br>" + (f'{link(bl["url"], label, "download")} · {size(bl)}' if bl else f"{esc(label)}: coming soon")
             for x in a.get("play_links", []):
                 body += f'<br>{link(x["url"], x["label"], "play")}'
-            many = a.get("download_links") or a.get("play_links") or partners.get(app_id)
-            body += "<br><br>" if many else " · "
-            body += link(f"apps/{app_id}/CHANGELOG.json", "What's new", "whats-new")
+            body += "<br><br>" if many else "<br>"
+            page = "CHANGELOG.md" if os.path.isfile(os.path.join(app_dir(app_id, root), "CHANGELOG.md")) else "CHANGELOG.json"
+            body += link(f"apps/{app_id}/{page}", "What's new", "whats-new")
         else:
             body = f'{esc(a["summary"])}<br><br>not published yet'
         for x in a.get("links", []):
             body += f' · {link(x["url"], x["label"])}'
         row(img, name, a["platform"], body)
     for x in load_projects(root):
-        img = f'<img src="{x["logo"]}" width="96" alt="">' if x.get("logo") else ""
+        img = f'<img src="{x["logo"]}" width="{LOGO_PX}" alt="">' if x.get("logo") else ""
         links = " · ".join(link(k["url"], k["label"]) for k in x["links"])
         row(img, f"<b>{esc(x['name'])}</b>", x["kind"], f"{esc(x['summary'])}<br><br>{links}")
-    return ("<table>\n<thead><tr><th></th><th align=\"left\">Name</th><th align=\"left\">What it is, and where to get it</th></tr></thead>\n"
-            "<tbody>\n" + "\n".join(rows) + "\n</tbody>\n</table>")
+    return "<table>\n<tbody>\n" + "\n".join(rows) + "\n</tbody>\n</table>"
+
+
+def generated(app_id, root=ROOT):
+    """{path in the repo: text} of the pages tools/publish writes for one listed app, from its files as they are now:
+    the "Latest" block of its README (when it has one, or something is published) and CHANGELOG.md. {} for an old
+    feed (superseded_by), whose pages are left alone."""
+    a = load_app(app_id, root)
+    if a.get("superseded_by"):
+        return {}
+    d, out = app_dir(app_id, root), {}
+    try:
+        cl = read_json(os.path.join(d, "CHANGELOG.json"))
+    except (OSError, ValueError):
+        return {}
+    if check_changelog(cl, app_id):
+        return {}
+    lp, rp = os.path.join(d, "latest.json"), os.path.join(d, "README.md")
+    l = read_json(lp) if os.path.exists(lp) else None
+    if os.path.exists(rp):
+        with open(rp, encoding="utf-8") as f:
+            text = f.read()
+        if l or LATEST_START in text:
+            out[f"apps/{app_id}/README.md"] = app_readme(text, a, l, cl)
+    out[f"apps/{app_id}/CHANGELOG.md"] = changelog_page(a, cl, row_mates(a, root))
+    return out
+
+
+def row_mates(a, root=ROOT):
+    """The other apps in this app's row of the table: the same app for another system (app.json "listed_with")."""
+    main = a.get("listed_with") or a["id"]
+    out = []
+    for other in app_ids(root):
+        try:
+            o = load_app(other, root)
+        except Problem:
+            continue
+        if other != a["id"] and not o.get("superseded_by") and (other == main or o.get("listed_with") == main):
+            out.append(o)
+    return out
 
 
 def root_readme(text, root=ROOT):
