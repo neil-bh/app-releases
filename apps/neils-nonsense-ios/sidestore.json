@@ -53,5 +53,16 @@
    }
   }
  ],
- "news": []
+ "news": [
+  {
+   "title": "New year, same old nonsense",
+   "identifier": "neils-nonsense-ios-news-1",
+   "caption": "Pass the phone round and see the new year in talking nonsense.",
+   "date": "2026-12-31",
+   "tintColor": "#0E756B",
+   "notify": true,
+   "appID": "app.onedevelopment.neilsnonsense",
+   "imageURL": "https://raw.githubusercontent.com/neil-bh/app-releases/main/apps/neils-nonsense-ios/pictures/newYear-a963c2aa.jpg"
+  }
+ ]
 }
