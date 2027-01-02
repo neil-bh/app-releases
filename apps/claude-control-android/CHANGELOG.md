@@ -4,6 +4,15 @@
 
 [About Claude Control for Android](README.md) · [All apps](../../README.md#the-apps-and-projects)
 
+## 1.16.0 · 2 January 2027
+
+**Wake the Server, with a countdown**
+
+- Send wake signal is now Wake the Server. A ring counts down to when the server should be back, longer when it was probably switched off, and Claude Control opens as soon as it answers. It learns from each real wake, and Stop waiting ends the countdown.
+- Connection problems are explained in plain words, with one clear button. Wake the Server is only offered when nothing answers.
+- The Connection screen is reordered: how things stand first, then the server, how this phone reaches it, sign-in and help.
+- Long-press the app's icon for Wake the Server, Files, Usage and Connection.
+
 ## 1.15.1 · 30 December 2026
 
 **The original icon, full size**

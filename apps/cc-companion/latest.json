@@ -1,12 +1,12 @@
 {
  "app": "cc-companion",
- "version": "1.15.1",
- "tag": "claude-control-android-v1.15.1",
- "asset": "ClaudeControlAndroid-1.15.1.apk",
- "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.15.1/ClaudeControlAndroid-1.15.1.apk",
- "sha256": "c7644a0d5d996f23d1c6516ce67ce4915b8e911d58bf300460daf339a90941e3",
- "size": 26990624,
- "date": "2026-12-30",
- "notes_title": "The original icon, full size",
+ "version": "1.16.0",
+ "tag": "claude-control-android-v1.16.0",
+ "asset": "ClaudeControlAndroid-1.16.0.apk",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-android-v1.16.0/ClaudeControlAndroid-1.16.0.apk",
+ "sha256": "0a4f5796bbed7b30051dbf9d9e471fdeb5d2a1b87dfed7cf18faef57ff5f3af7",
+ "size": 27070793,
+ "date": "2027-01-02",
+ "notes_title": "Wake the Server, with a countdown",
  "min_os": "Android 10"
 }
