@@ -2,13 +2,25 @@
  "app": "family-game-night",
  "entries": [
   {
+   "version": "527075",
+   "date": "2027-01-02",
+   "title": "Fixes and improvements",
+   "notes": [
+    "New cards can now arrive without updating the app",
+    "Put the game's icon on your home screen from Settings",
+    "Fixes and improvements"
+   ],
+   "version_name": "2.5.0"
+  },
+  {
    "version": "522707",
    "date": "2026-12-29",
    "title": "Fixes and improvements",
    "notes": [
     "The game now dresses up for 21 seasons and special days through the year, starting with New Year",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "2.4.0"
   },
   {
    "version": "522377",
@@ -17,7 +29,8 @@
    "notes": [
     "Our latest news now shows on the home screen",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "2.3.0"
   },
   {
    "version": "522341",
@@ -26,7 +39,8 @@
    "notes": [
     "New web address: neils-nonsense.web.app (the old one still works)",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "2.2.0"
   },
   {
    "version": "522232",
@@ -35,7 +49,8 @@
    "notes": [
     "Invite links open the right game, even if you are on another screen",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "2.1.0"
   },
   {
    "version": "519956",
@@ -48,7 +63,8 @@
     "New results, scores and a seasonal December scene",
     "Tidier Settings, with a note from the developer",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "2.0.0"
   },
   {
    "version": "519859",
@@ -57,7 +73,8 @@
    "notes": [
     "Fixes and improvements",
     "A message from the developer in About, plain page titles, and fixes for short screens"
-   ]
+   ],
+   "version_name": "1.5.0"
   },
   {
    "version": "519259",
@@ -65,7 +82,8 @@
    "title": "Fixes and improvements",
    "notes": [
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "1.4.1"
   },
   {
    "version": "519029",
@@ -79,7 +97,8 @@
     "Protection against pressing Correct twice",
     "Christmas is now called Seasonal",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "1.4.0"
   },
   {
    "version": "518349",
@@ -87,7 +106,8 @@
    "title": "Fixes and improvements",
    "notes": [
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "1.3.5"
   },
   {
    "version": "518139",
@@ -96,7 +116,8 @@
    "notes": [
     "Tapping a reminder or the streak countdown now opens the Daily Nonsense.",
     "Fixes and improvements."
-   ]
+   ],
+   "version_name": "1.3.4"
   },
   {
    "version": "517528",
@@ -105,7 +126,8 @@
    "notes": [
     "Teams can now be different sizes, so nobody has to sit out.",
     "Fixes and improvements."
-   ]
+   ],
+   "version_name": "1.3.3"
   },
   {
    "version": "517032",
@@ -113,7 +135,8 @@
    "title": "Fixes and improvements",
    "notes": [
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "1.3.2"
   },
   {
    "version": "517016",
@@ -124,7 +147,8 @@
     "Pass the host role to another player, and the game carries on when the host leaves",
     "Better layouts with large text sizes",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "1.3.1"
   },
   {
    "version": "512114",
@@ -133,7 +157,8 @@
    "notes": [
     "A tidier Settings, with a Share the app option",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "1.3.0"
   },
   {
    "version": "512028",
@@ -142,7 +167,8 @@
    "notes": [
     "Invite friends from your contacts when you host an online game (Android 17)",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "1.2.0"
   },
   {
    "version": "511972",
@@ -150,7 +176,8 @@
    "title": "Fixes and improvements",
    "notes": [
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "1.1.3"
   },
   {
    "version": "511899",
@@ -159,7 +186,8 @@
    "notes": [
     "Streak countdown: now appears only in the last 6 hours of the day",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "1.1.2"
   },
   {
    "version": "511320",
@@ -168,7 +196,8 @@
    "notes": [
     "A bigger, clearer streak countdown on newer Android phones",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "1.1.1"
   },
   {
    "version": "511205",
@@ -177,7 +206,8 @@
    "notes": [
     "Streak countdown on Android 16: see the time left to play today's Daily",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "1.1.0"
   },
   {
    "version": "508253",
@@ -185,7 +215,8 @@
    "title": "Fixes and improvements",
    "notes": [
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "1.0.2"
   },
   {
    "version": "508177",
@@ -195,7 +226,8 @@
     "Notifications can now be on from the start (you choose when asked)",
     "Settings shows which edition you have",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "1.0.1"
   },
   {
    "version": "506861",
@@ -204,7 +236,8 @@
    "notes": [
     "Neil's Nonsense 1.0 is here!",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "1.0.0"
   },
   {
    "version": "504866",
@@ -213,7 +246,8 @@
    "notes": [
     "New: optional announcements, and a gentle come-back reminder if you have not played for a few days (both in Settings).",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "0.16.0"
   },
   {
    "version": "503936",
@@ -222,7 +256,8 @@
    "notes": [
     "34 new Christmas cards, free until 31 December",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "0.15.0"
   },
   {
    "version": "503612",
@@ -232,7 +267,8 @@
     "Christmas card pack, free from 1 to 31 December",
     "See your Google Play Games connection in Settings",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "0.14.0"
   },
   {
    "version": "503171",
@@ -241,7 +277,8 @@
    "notes": [
     "Connect Google Play Games for achievements and a Sprint leaderboard",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "0.11.0"
   },
   {
    "version": "499639",
@@ -250,7 +287,8 @@
    "notes": [
     "Rude guesses are hidden in online games",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "0.10.1"
   },
   {
    "version": "499494",
@@ -260,7 +298,8 @@
     "Remove or report a player in online games",
     "Delete my data, in Settings",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "0.10.0"
   },
   {
    "version": "498886",
@@ -269,7 +308,8 @@
    "notes": [
     "A smoother opening screen",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "0.9.1"
   },
   {
    "version": "498241",
@@ -277,7 +317,8 @@
    "title": "Fixes and improvements",
    "notes": [
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "0.9.0"
   },
   {
    "version": "498224",

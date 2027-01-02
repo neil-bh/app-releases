@@ -6,6 +6,14 @@
 
 These are the Android releases. iPhone and iPad: [what's new](../neils-nonsense-ios/CHANGELOG.md).
 
+## 2.5.0 · 2 January 2027
+
+- New cards can now arrive without updating the app
+- Put the game's icon on your home screen from Settings
+- Fixes and improvements
+
+Build 527075.
+
 ## 2.4.0 · 29 December 2026
 
 - The game now dresses up for 21 seasons and special days through the year, starting with New Year

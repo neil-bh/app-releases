@@ -13,9 +13,9 @@ phone round, play online, or play on your own.
 - **Any device:** [play in a browser](https://neils-nonsense.web.app/), nothing to install.
 
 <!-- latest:start (tools/publish writes this line) -->
-**Latest:** [Download Neil's Nonsense 2.4.0 (.apk)](https://github.com/neil-bh/app-releases/releases/download/neils-nonsense-v522707/NeilsNonsense-522707.apk) · 29 Dec 2026 · 36.5 MB · [What's new](CHANGELOG.md) · [all releases](https://github.com/neil-bh/app-releases/releases?q=neils-nonsense&expanded=true)
+**Latest:** [Download Neil's Nonsense 2.5.0 (.apk)](https://github.com/neil-bh/app-releases/releases/download/neils-nonsense-v527075/NeilsNonsense-527075.apk) · 2 Jan 2027 · 36.6 MB · [What's new](CHANGELOG.md) · [all releases](https://github.com/neil-bh/app-releases/releases?q=neils-nonsense&expanded=true)
 
-Build 522707. To check the download, its SHA-256 is `d96857929422e03721beadf54e66fb9dc39bcc1903e9357257916fae673e37aa`
+Build 527075. To check the download, its SHA-256 is `ab365c99dad9cc770d4c0b33f27ce7a939c68eea20870755bb9301620b833965`
 <!-- latest:end -->
 
 The game tells you when there is an update and offers *Update now*. It checks the download's size and SHA-256 before

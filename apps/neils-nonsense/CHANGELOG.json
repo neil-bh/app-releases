@@ -2,6 +2,17 @@
  "app": "neils-nonsense",
  "entries": [
   {
+   "version": "527075",
+   "date": "2027-01-02",
+   "title": "Fixes and improvements",
+   "notes": [
+    "New cards can now arrive without updating the app",
+    "Put the game's icon on your home screen from Settings",
+    "Fixes and improvements"
+   ],
+   "version_name": "2.5.0"
+  },
+  {
    "version": "522707",
    "date": "2026-12-29",
    "title": "Fixes and improvements",

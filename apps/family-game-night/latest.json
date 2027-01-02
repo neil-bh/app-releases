@@ -1,11 +1,11 @@
 {
  "app": "family-game-night",
- "version": "522707",
- "tag": "neils-nonsense-v522707",
- "asset": "NeilsNonsense-522707.apk",
- "url": "https://github.com/neil-bh/app-releases/releases/download/neils-nonsense-v522707/NeilsNonsense-522707.apk",
- "sha256": "d96857929422e03721beadf54e66fb9dc39bcc1903e9357257916fae673e37aa",
- "size": 38264786,
- "date": "2026-12-29",
+ "version": "527075",
+ "tag": "neils-nonsense-v527075",
+ "asset": "NeilsNonsense-527075.apk",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/neils-nonsense-v527075/NeilsNonsense-527075.apk",
+ "sha256": "ab365c99dad9cc770d4c0b33f27ce7a939c68eea20870755bb9301620b833965",
+ "size": 38332183,
+ "date": "2027-01-02",
  "notes_title": "Fixes and improvements"
 }
