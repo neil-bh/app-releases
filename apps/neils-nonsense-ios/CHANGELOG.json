@@ -2,6 +2,16 @@
  "app": "neils-nonsense-ios",
  "entries": [
   {
+   "version": "527064",
+   "date": "2027-01-02",
+   "title": "Fixes and improvements",
+   "notes": [
+    "New cards can now arrive without updating the app",
+    "Fixes and improvements"
+   ],
+   "version_name": "2.5.0"
+  },
+  {
    "version": "522702",
    "date": "2026-12-29",
    "title": "Fixes and improvements",

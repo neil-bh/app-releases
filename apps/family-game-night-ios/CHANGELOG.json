@@ -2,6 +2,16 @@
  "app": "family-game-night-ios",
  "entries": [
   {
+   "version": "527064",
+   "date": "2027-01-02",
+   "title": "Fixes and improvements",
+   "notes": [
+    "New cards can now arrive without updating the app",
+    "Fixes and improvements"
+   ],
+   "version_name": "2.5.0"
+  },
+  {
    "version": "522702",
    "date": "2026-12-29",
    "title": "Fixes and improvements",
@@ -9,7 +19,8 @@
     "The game now dresses up for 21 seasons and special days through the year, starting with New Year",
     "Announcements can show a picture",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "2.4.0"
   },
   {
    "version": "522375",
@@ -19,7 +30,8 @@
     "Our latest news now shows on the home screen",
     "The game now tells you when a new version is out",
     "Fixes and improvements"
-   ]
+   ],
+   "version_name": "2.3.0"
   },
   {
    "version": "521487",
@@ -29,7 +41,8 @@
     "First version for iPhone and iPad",
     "Invite links open the app",
     "News about the game, if you want it"
-   ]
+   ],
+   "version_name": "2.1.0"
   }
  ]
 }

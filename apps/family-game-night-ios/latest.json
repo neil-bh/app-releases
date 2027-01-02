@@ -1,11 +1,11 @@
 {
  "app": "family-game-night-ios",
- "version": "522702",
- "tag": "neils-nonsense-ios-v522702",
- "asset": "NeilsNonsense-522702.ipa",
- "url": "https://github.com/neil-bh/app-releases/releases/download/neils-nonsense-ios-v522702/NeilsNonsense-522702.ipa",
- "sha256": "57386d617277960a37c36e429aa2cd4fc9dbd60d20f38a60a42b613d296836c5",
- "size": 33444272,
- "date": "2026-12-29",
+ "version": "527064",
+ "tag": "neils-nonsense-ios-v527064",
+ "asset": "NeilsNonsense-527064.ipa",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/neils-nonsense-ios-v527064/NeilsNonsense-527064.ipa",
+ "sha256": "33e6522ff7aa1b005ac6693357fdb7a7838ece95a9890dcfeb7511442172a93d",
+ "size": 33464677,
+ "date": "2027-01-02",
  "notes_title": "Fixes and improvements"
 }

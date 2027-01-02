@@ -9,9 +9,9 @@ Needs iOS or iPadOS 15 or newer. Android, Google Play, the browser version and t
 [the game's main page](../neils-nonsense/README.md).
 
 <!-- latest:start (tools/publish writes this line) -->
-**Latest:** [Download Neil's Nonsense 2.4.0 (.ipa)](https://github.com/neil-bh/app-releases/releases/download/neils-nonsense-ios-v522702/NeilsNonsense-522702.ipa) · 29 Dec 2026 · 31.9 MB · [What's new](CHANGELOG.md) · [all releases](https://github.com/neil-bh/app-releases/releases?q=neils-nonsense-ios&expanded=true)
+**Latest:** [Download Neil's Nonsense 2.5.0 (.ipa)](https://github.com/neil-bh/app-releases/releases/download/neils-nonsense-ios-v527064/NeilsNonsense-527064.ipa) · 2 Jan 2027 · 31.9 MB · [What's new](CHANGELOG.md) · [all releases](https://github.com/neil-bh/app-releases/releases?q=neils-nonsense-ios&expanded=true)
 
-Build 522702. To check the download, its SHA-256 is `57386d617277960a37c36e429aa2cd4fc9dbd60d20f38a60a42b613d296836c5`
+Build 527064. To check the download, its SHA-256 is `33e6522ff7aa1b005ac6693357fdb7a7838ece95a9890dcfeb7511442172a93d`
 <!-- latest:end -->
 
 The file is unsigned: the tool you install it with signs it with your own Apple Account.
