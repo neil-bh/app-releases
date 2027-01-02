@@ -4,6 +4,15 @@
 
 [About Claude Control for Windows](README.md) · [All apps](../../README.md#the-apps-and-projects)
 
+## 1.8.0 · 2 January 2027
+
+**Wake the Server, with a countdown**
+
+- Send wake signal is now Wake the Server. A ring counts down to when the server should be back, longer when it was probably switched off, and Claude Control opens as soon as it answers. It learns from each real wake, and Stop waiting ends the countdown.
+- If the server goes to sleep while you are using the app, the window now says so and offers to wake it, then returns to the page you were on. If you have typed something you have not sent, the page stays where it is.
+- Connection problems are explained in plain words, with the technical details under Help with a problem. You can change the server's address there too, even while the server is down.
+- The tray menu is much shorter: Open Claude Control, Settings…, About and help… and Quit, with no submenus. Wake the Server, Sign in, a session that needs you and new files appear above them only when they apply. The switches are in Settings, and About and help… has them too, with Check for updates, Sign out, and Tunnel Control and RBV Control when they are installed, even while the server is asleep. Signing out while the server is away finishes as soon as Claude Control next opens, and the page says so until then. Right-clicking a page no longer brings up the browser's menu, except on selected text, in text boxes and in the terminal.
+
 ## 1.7.16 · 30 December 2026
 
 **The original icon, full size**

@@ -1,12 +1,12 @@
 {
  "app": "claude-control-windows",
- "version": "1.7.16",
- "tag": "claude-control-windows-v1.7.16",
- "asset": "ClaudeControl-1.7.16.exe",
- "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.16/ClaudeControl-1.7.16.exe",
- "sha256": "fef3b4f7cb6c066154f936a0007c996cb7abb842d9cd99990c91110dd62f3abc",
- "size": 14312448,
- "date": "2026-12-30",
- "notes_title": "The original icon, full size",
+ "version": "1.8.0",
+ "tag": "claude-control-windows-v1.8.0",
+ "asset": "ClaudeControl-1.8.0.exe",
+ "url": "https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.8.0/ClaudeControl-1.8.0.exe",
+ "sha256": "9fb642b3b6725eebd0dc283f3b1bf22cdf442a4888c6f565cd37dc718b3b60f2",
+ "size": 14403072,
+ "date": "2027-01-02",
+ "notes_title": "Wake the Server, with a countdown",
  "min_os": "Windows 10"
 }

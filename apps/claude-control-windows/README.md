@@ -8,9 +8,9 @@ Windows 10 and 11.
 This is the maintainer's own build of the open-source [Claude Control](https://github.com/neil-bh/claude-control-core) project (MIT), which has the server, this app and the Android app. To run it yourself, start from that project's page: it has the source and the set-up guide.
 
 <!-- latest:start (tools/publish writes this line) -->
-**Latest:** [Download Claude Control for Windows 1.7.16 (.exe)](https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.7.16/ClaudeControl-1.7.16.exe) · 30 Dec 2026 · 13.6 MB · [What's new](CHANGELOG.md) · [all releases](https://github.com/neil-bh/app-releases/releases?q=claude-control-windows&expanded=true)
+**Latest:** [Download Claude Control for Windows 1.8.0 (.exe)](https://github.com/neil-bh/app-releases/releases/download/claude-control-windows-v1.8.0/ClaudeControl-1.8.0.exe) · 2 Jan 2027 · 13.7 MB · [What's new](CHANGELOG.md) · [all releases](https://github.com/neil-bh/app-releases/releases?q=claude-control-windows&expanded=true)
 
-To check the download, its SHA-256 is `fef3b4f7cb6c066154f936a0007c996cb7abb842d9cd99990c91110dd62f3abc`
+To check the download, its SHA-256 is `9fb642b3b6725eebd0dc283f3b1bf22cdf442a4888c6f565cd37dc718b3b60f2`
 <!-- latest:end -->
 
 ## Install
